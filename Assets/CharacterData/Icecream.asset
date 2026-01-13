@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterName: "\uC544\uC774\uC2A4\uD06C\uB9BC"
   ingredientName: "\uC5BC\uC74C"
-  baseInterval: 2
-  baseMaxAccount: 5
+  defaultInterval: 2
+  defaultMaxAccount: 5

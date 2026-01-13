@@ -6,7 +6,9 @@ using UnityEngine;
 public class CharacterData : ScriptableObject
 {
     public string characterName;
+
     public string ingredientName;
-    public float baseInterval;
-    public int baseMaxAccount;
+
+    public float defaultInterval;
+    public int defaultMaxAccount;
 }

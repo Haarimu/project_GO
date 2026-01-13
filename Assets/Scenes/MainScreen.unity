@@ -508,7 +508,7 @@ GameObject:
   - component: {fileID: 198138529}
   - component: {fileID: 198138530}
   m_Layer: 0
-  m_Name: ZoneCollider_2
+  m_Name: ZoneCollider 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -828,7 +828,7 @@ GameObject:
   - component: {fileID: 336130845}
   - component: {fileID: 336130844}
   m_Layer: 0
-  m_Name: Character_1
+  m_Name: Character 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -914,7 +914,7 @@ GameObject:
   - component: {fileID: 340583229}
   - component: {fileID: 340583231}
   m_Layer: 0
-  m_Name: Ingredient_2
+  m_Name: Ingredient 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1022,6 +1022,52 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.5
+--- !u!1 &438431014
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 438431016}
+  - component: {fileID: 438431015}
+  m_Layer: 0
+  m_Name: IngredientGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &438431015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 438431014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcf25c5b1b2232e42ba4462e47c508d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterData: {fileID: 11400000, guid: c6bb3b512f064d24c8ad47148de57a46, type: 2}
+  IngredientAlarm: {fileID: 0}
+--- !u!4 &438431016
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 438431014}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.5547948, y: -0.5989812, z: 0.04705706}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &584582786
 GameObject:
   m_ObjectHideFlags: 0
@@ -1033,7 +1079,7 @@ GameObject:
   - component: {fileID: 584582788}
   - component: {fileID: 584582787}
   m_Layer: 0
-  m_Name: CharacterIcon_2
+  m_Name: CharacterIcon 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1211,7 +1257,7 @@ GameObject:
   - component: {fileID: 732824087}
   - component: {fileID: 732824089}
   m_Layer: 0
-  m_Name: Ingredient_1
+  m_Name: Ingredient 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1331,7 +1377,7 @@ GameObject:
   - component: {fileID: 734420279}
   - component: {fileID: 734420280}
   m_Layer: 0
-  m_Name: ZoneCollider_1
+  m_Name: ZoneCollider 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1422,7 +1468,7 @@ GameObject:
   - component: {fileID: 811516326}
   - component: {fileID: 811516325}
   m_Layer: 0
-  m_Name: Zone_2-1
+  m_Name: Zone 2-1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1595,7 +1641,7 @@ GameObject:
   - component: {fileID: 1012602517}
   - component: {fileID: 1012602516}
   m_Layer: 0
-  m_Name: CharacterIcon_1
+  m_Name: CharacterIcon 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1765,7 +1811,7 @@ GameObject:
   - component: {fileID: 1132564628}
   - component: {fileID: 1132564627}
   m_Layer: 0
-  m_Name: ZoneCollider_2-1
+  m_Name: ZoneCollider 2-1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1856,7 +1902,7 @@ GameObject:
   - component: {fileID: 1450567161}
   - component: {fileID: 1450567160}
   m_Layer: 0
-  m_Name: Zone_1
+  m_Name: Zone 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1942,7 +1988,7 @@ GameObject:
   - component: {fileID: 1454729547}
   - component: {fileID: 1454729546}
   m_Layer: 0
-  m_Name: Character_2
+  m_Name: Character 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2027,7 +2073,7 @@ GameObject:
   - component: {fileID: 2102313410}
   - component: {fileID: 2102313409}
   m_Layer: 0
-  m_Name: Zone_2
+  m_Name: Zone 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2113,3 +2159,4 @@ SceneRoots:
   - {fileID: 1450567161}
   - {fileID: 2102313410}
   - {fileID: 811516326}
+  - {fileID: 438431016}
