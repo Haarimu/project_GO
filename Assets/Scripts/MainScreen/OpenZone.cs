@@ -11,6 +11,23 @@ public class OpenZone : MonoBehaviour
     void OnMouseDown()
     {
         Debug.Log("클릭한 칸 열기");
+
+        //Hidding.GetComponent<Renderer>().enabled = false;
+
+        //if (Hidding.GetComponent<Collider2D>() != null)
+        //{
+        //    Hidding.GetComponent<Collider2D>().enabled = false;
+        //}
+
+
+        //Opening.GetComponent<Renderer>().enabled = true;
+
+        //if (Opening.GetComponent<Collider2D>() != null)
+        //{
+        //    Opening.GetComponent<Collider2D>().enabled = true;
+        //}
+
+
         Hidding.SetActive(false);
         Opening.SetActive(true);
     }

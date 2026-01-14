@@ -5,10 +5,10 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "CharacterData")]
 public class CharacterData : ScriptableObject
 {
+    public int ID;
     public string characterName;
-
     public string ingredientName;
 
-    public float defaultInterval;
+    public float defaultCooltime;
     public int defaultMaxAccount;
 }

@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad46552081bd63f4c97c4c633229ce25, type: 3}
   m_Name: Icecream
   m_EditorClassIdentifier: 
+  ID: 1
   characterName: "\uC544\uC774\uC2A4\uD06C\uB9BC"
   ingredientName: "\uC5BC\uC74C"
-  defaultInterval: 2
+  defaultCooltime: 3
   defaultMaxAccount: 5

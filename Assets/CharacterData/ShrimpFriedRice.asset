@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad46552081bd63f4c97c4c633229ce25, type: 3}
   m_Name: ShrimpFriedRice
   m_EditorClassIdentifier: 
+  ID: 2
   characterName: "\uC0C8\uC6B0\uBCF6\uC74C\uBC25"
   ingredientName: "\uC0C8\uC6B0"
-  defaultInterval: 2
+  defaultCooltime: 2
   defaultMaxAccount: 5

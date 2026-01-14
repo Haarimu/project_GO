@@ -10,6 +10,14 @@ public class CloseZone : MonoBehaviour
     void OnMouseDown()
     {
         Debug.Log("닫고 이전으로 돌아가기");
+
+        //Back.GetComponent<Renderer>().enabled = true;
+        //Back.GetComponent<Collider2D>().enabled = true;
+
+        //Closing.GetComponent<Renderer>().enabled = false;
+        //Closing.GetComponent<Collider2D>().enabled = false;
+
+
         Back.SetActive(true);
         Closing.SetActive(false);
     }

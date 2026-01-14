@@ -5,8 +5,9 @@ using UnityEngine;
 public class IngredientGenerator : MonoBehaviour
 {
     [SerializeField] CharacterData characterData;
-    
-    int currentAmount = 0;
+    public DataManager dataManager;
+
+    public int currentAmount = 0;
 
     // Start is called before the first frame update
     void Start()
@@ -18,7 +19,7 @@ public class IngredientGenerator : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(characterData.defaultInterval);
+            yield return new WaitForSeconds(characterData.defaultCooltime);
 
             if (currentAmount < characterData.defaultMaxAccount)
             {
@@ -28,6 +29,13 @@ public class IngredientGenerator : MonoBehaviour
         }
     }
 
+    public void SaveAndInitAmount()
+    {
+        Debug.Log(characterData.ingredientName + " " + currentAmount + "개 획득!");
+        // 데이터 저장소에 currentAmount값 옮기기
+        currentAmount = 0;
+
+    }
     // Update is called once per frame
     void Update()
     {
