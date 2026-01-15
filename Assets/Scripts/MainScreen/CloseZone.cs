@@ -9,17 +9,27 @@ public class CloseZone : MonoBehaviour
 
     void OnMouseDown()
     {
-        Debug.Log("닫고 이전으로 돌아가기");
+        Debug.Log("닫기");
 
-        //Back.GetComponent<Renderer>().enabled = true;
-        //Back.GetComponent<Collider2D>().enabled = true;
+        foreach (var renderer in Closing.GetComponentsInChildren<Renderer>())
+        {
+            renderer.enabled = false;
+        }
+        foreach (var collider in Closing.GetComponentsInChildren<Collider2D>())
+        {
+            collider.enabled = false;
+        }
 
-        //Closing.GetComponent<Renderer>().enabled = false;
-        //Closing.GetComponent<Collider2D>().enabled = false;
 
+        foreach (var renderer in Back.GetComponentsInChildren<Renderer>())
+        {
+            renderer.enabled = true;
+        }
+        foreach (var collider in Back.GetComponentsInChildren<Collider2D>())
+        {
+            collider.enabled = true;
+        }
 
-        Back.SetActive(true);
-        Closing.SetActive(false);
     }
 
     // Start is called before the first frame update

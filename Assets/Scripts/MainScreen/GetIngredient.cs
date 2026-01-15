@@ -11,7 +11,9 @@ public class GetIngredient : MonoBehaviour
     {
         Debug.Log("재료 아이콘 믈릭");
         ingredientGenerator.SaveAndInitAmount();
-        gameObject.SetActive(false);
+        //gameObject.SetActive(false);
+        gameObject.GetComponent<Renderer>().enabled = false;
+        gameObject.GetComponent<Collider2D>().enabled = false;
     }
 
     // Start is called before the first frame update

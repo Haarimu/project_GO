@@ -920,7 +920,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &340583229
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1441,7 +1441,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &811516325
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1520,6 +1520,7 @@ GameObject:
   m_Component:
   - component: {fileID: 893399817}
   - component: {fileID: 893399816}
+  - component: {fileID: 893399818}
   m_Layer: 0
   m_Name: Refrigerator
   m_TagString: Untagged
@@ -1598,6 +1599,22 @@ Transform:
   - {fileID: 584582788}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &893399818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 893399815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65c0a04afc10b6d47aff2fc987d3ee19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Zones:
+  - {fileID: 1450567159}
+  - {fileID: 2102313408}
+  - {fileID: 811516324}
 --- !u!1 &1012602515
 GameObject:
   m_ObjectHideFlags: 0
@@ -1919,7 +1936,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &1450567160
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2123,7 +2140,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &2102313409
 SpriteRenderer:
   m_ObjectHideFlags: 0

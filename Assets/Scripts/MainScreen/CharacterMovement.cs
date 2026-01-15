@@ -36,12 +36,21 @@ public class CharacterMovement : MonoBehaviour
         if (ingredientGenerator.currentAmount > 0)
         {
             moveSpeed = 0;
-            IngredientIcon.SetActive(true);
+
+            if (gameObject.GetComponent<Renderer>().enabled)
+            {
+
+                IngredientIcon.GetComponent<Renderer>().enabled = true;
+                IngredientIcon.GetComponent<Collider2D>().enabled = true;
+            }
+            
         }
-        else
+        
+        if (ingredientGenerator.currentAmount == 0)
         {
             moveSpeed = 0.5f;
-            IngredientIcon.SetActive(false);
+            IngredientIcon.GetComponent<Renderer>().enabled = false;
+            IngredientIcon.GetComponent<Collider2D>().enabled = false;
         }
     }
 }
