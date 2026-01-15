@@ -5,7 +5,7 @@ using UnityEngine;
 public class IngredientGenerator : MonoBehaviour
 {
     [SerializeField] CharacterData characterData;
-    public DataManager dataManager;
+    public IngredientStorage ingredientStorage;
 
     public int currentAmount = 0;
 
@@ -29,10 +29,12 @@ public class IngredientGenerator : MonoBehaviour
         }
     }
 
+    // 획득한 재료 저장하고 현재 생성 개수 0으로 초기화
     public void SaveAndInitAmount()
     {
         Debug.Log(characterData.ingredientName + " " + currentAmount + "개 획득!");
         // 데이터 저장소에 currentAmount값 옮기기
+        ingredientStorage.SaveIngredient(characterData.ingredientName, currentAmount);
         currentAmount = 0;
 
     }

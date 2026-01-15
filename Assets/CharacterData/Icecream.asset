@@ -15,5 +15,5 @@ MonoBehaviour:
   ID: 1
   characterName: "\uC544\uC774\uC2A4\uD06C\uB9BC"
   ingredientName: "\uC5BC\uC74C"
-  defaultCooltime: 3
+  defaultCooltime: 2
   defaultMaxAccount: 5
