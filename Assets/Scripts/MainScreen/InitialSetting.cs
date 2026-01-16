@@ -10,8 +10,12 @@ public class InitialSetting : MonoBehaviour
     void Start()
     {
        
+
         foreach (var zone in Zones)
         {
+          
+            zone.SetActive(true);
+
             foreach (var renderer in zone.GetComponentsInChildren<Renderer>())
             {
                 renderer.enabled = false;

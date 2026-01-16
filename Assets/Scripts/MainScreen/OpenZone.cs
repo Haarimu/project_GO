@@ -11,7 +11,7 @@ public class OpenZone : MonoBehaviour
 
     void OnMouseDown()
     {
-        Debug.Log("열기");
+        //Debug.Log("열기");
 
         foreach (var renderer in Hidding.GetComponentsInChildren<Renderer>())
         {

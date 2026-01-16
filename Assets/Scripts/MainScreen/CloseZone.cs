@@ -9,7 +9,7 @@ public class CloseZone : MonoBehaviour
 
     void OnMouseDown()
     {
-        Debug.Log("´Ý±â");
+        //Debug.Log("´Ý±â");
 
         foreach (var renderer in Closing.GetComponentsInChildren<Renderer>())
         {

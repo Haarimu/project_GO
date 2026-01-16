@@ -27,8 +27,7 @@ public class IngredientStorage : MonoBehaviour
         { 
             Destroy(gameObject); 
         }
-    }
-
+    } 
 
     public void SaveIngredientAmount(string argName, int argAmount)
     {

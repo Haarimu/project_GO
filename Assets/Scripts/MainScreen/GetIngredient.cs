@@ -9,7 +9,7 @@ public class GetIngredient : MonoBehaviour
 
     void OnMouseDown()
     {
-        Debug.Log("재료 아이콘 믈릭");
+        //Debug.Log("재료 아이콘 믈릭");
         gameObject.GetComponent<Renderer>().enabled = false;
         gameObject.GetComponent<Collider2D>().enabled = false;
 

@@ -23,13 +23,12 @@ public class CharacterMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // 좌우 이동
         transform.Translate(Vector3.right * direction * moveSpeed * Time.deltaTime);
 
         // 시작 지점에서 moveRange 거리만큼 이동하면 방향 전환
         if (Mathf.Abs(transform.position.x - startPosition.x) >= moveRange)
         {
-            direction *= -1; // 방향 반전
+            direction *= -1; 
         }
 
         // 재료가 생성되면 자리에서 멈추고 재료 아이콘 띄우기
