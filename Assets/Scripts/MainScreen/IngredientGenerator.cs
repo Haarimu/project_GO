@@ -34,7 +34,7 @@ public class IngredientGenerator : MonoBehaviour
     {
         Debug.Log(characterData.ingredientName + " " + currentAmount + "개 획득!");
         // 데이터 저장소에 currentAmount값 옮기기
-        ingredientStorage.SaveIngredient(characterData.ingredientName, currentAmount);
+        ingredientStorage.SaveIngredientAmount(characterData.ingredientName, currentAmount);
         currentAmount = 0;
 
     }

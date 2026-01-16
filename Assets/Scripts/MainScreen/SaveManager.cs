@@ -1,0 +1,90 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using JetBrains.Annotations;
+using UnityEngine;
+
+public class SaveManager : MonoBehaviour
+{
+    public static SaveManager Instance;
+    private string path;
+
+    public IngredientStorage ingredientStorage;
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+
+        path = Application.persistentDataPath + "/saveFile.json";
+    }
+
+    void OnApplicationQuit() 
+    {
+        Save();
+        Debug.Log("게임이 종료되어 데이터를 저장했습니다.");
+    }
+
+    private void OnApplicationPause(bool pause)
+    {
+        if (pause)
+        {
+            Save();
+            Debug.Log("게임이 정지되어 데이터를 저장했습니다.");
+        }
+    }
+
+    public void Save()
+    {
+        GameData data = new GameData();
+
+
+        // ===== 예시 =====
+        //data.itemCounts = inventory.GetData();
+        //playerStats.Save(data);
+        // ================
+
+        data.IngredientList = ingredientStorage.SaveData();
+
+        string json = JsonUtility.ToJson(data);
+        File.WriteAllText(path, json);
+    }
+
+    public void Load()
+    {
+        Debug.Log("세이브 파일 불러오기");
+
+        if (!File.Exists(path))
+        {
+            Debug.Log("세이브 파일이 존재하지 않습니다.");
+            return;
+        }
+
+        string json = File.ReadAllText(path);
+        GameData data = JsonUtility.FromJson<GameData>(json);
+
+        // ===== 예시 =====
+        //inventory.LoadData(data.itemCounts);
+        //playerStats.Load(data);
+        // ================
+    }
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
