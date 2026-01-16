@@ -74,6 +74,8 @@ public class SaveManager : MonoBehaviour
         //inventory.LoadData(data.itemCounts);
         //playerStats.Load(data);
         // ================
+
+        ingredientStorage.LoadData(data.IngredientList);
     }
 
     // Start is called before the first frame update
