@@ -1,0 +1,48 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+using UnityEngine.XR;
+
+public class OpenZone : MonoBehaviour
+{
+    public GameObject Opening;
+    public GameObject Hidding;
+
+    void OnMouseDown()
+    {
+        //Debug.Log("¿­±â");
+
+        foreach (var renderer in Hidding.GetComponentsInChildren<Renderer>())
+        {
+            renderer.enabled = false;
+        }
+        foreach (var collider in Hidding.GetComponentsInChildren<Collider2D>())
+        {
+            collider.enabled = false;
+        }
+
+
+        foreach (var renderer in Opening.GetComponentsInChildren<Renderer>())
+        {
+            renderer.enabled = true;
+        }
+        foreach (var collider in Opening.GetComponentsInChildren<Collider2D>())
+        {
+            collider.enabled = true;
+        }
+
+    }
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
