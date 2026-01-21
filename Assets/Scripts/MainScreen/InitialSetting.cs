@@ -9,7 +9,6 @@ public class InitialSetting : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-       
 
         foreach (var zone in Zones)
         {
