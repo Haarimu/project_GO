@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 using UnityEngine.XR;
 
@@ -11,27 +12,30 @@ public class OpenZone : MonoBehaviour
 
     void OnMouseDown()
     {
-        //Debug.Log("열기");
-
-        foreach (var renderer in Hidding.GetComponentsInChildren<Renderer>())
+        if (!EventSystem.current.IsPointerOverGameObject())
         {
-            renderer.enabled = false;
-        }
-        foreach (var collider in Hidding.GetComponentsInChildren<Collider2D>())
-        {
-            collider.enabled = false;
-        }
+            //Debug.Log("열기");
+
+            foreach (var renderer in Hidding.GetComponentsInChildren<Renderer>())
+            {
+                renderer.enabled = false;
+            }
+            foreach (var collider in Hidding.GetComponentsInChildren<Collider2D>())
+            {
+                collider.enabled = false;
+            }
 
 
-        foreach (var renderer in Opening.GetComponentsInChildren<Renderer>())
-        {
-            renderer.enabled = true;
+            foreach (var renderer in Opening.GetComponentsInChildren<Renderer>())
+            {
+                renderer.enabled = true;
+            }
+            foreach (var collider in Opening.GetComponentsInChildren<Collider2D>())
+            {
+                collider.enabled = true;
+            }
         }
-        foreach (var collider in Opening.GetComponentsInChildren<Collider2D>())
-        {
-            collider.enabled = true;
-        }
-
+        
     }
 
     // Start is called before the first frame update
