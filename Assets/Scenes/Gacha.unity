@@ -152,6 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aefcf98e162255b449aeed42906bdf4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+
 --- !u!212 &119297256
 SpriteRenderer:
   m_ObjectHideFlags: 0
