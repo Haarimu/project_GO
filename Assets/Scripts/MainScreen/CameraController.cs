@@ -1,0 +1,119 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public class CameraController : MonoBehaviour
+{
+    float directionForceReduceRate = 0.8f; // 감속 비율
+    float directionForceMin = 0.001f; // 설정치 이하일 경우 정지
+
+    bool _userMoveInput; // 현재 조작 하고있는지 아닌지
+    Vector3 _startPosition; // 조작 시작 위치
+    Vector3 _directionForce; // 조작을 멈췄을 때 서서히 감속하면서 이동
+
+    Camera myCamera;
+
+    SpriteRenderer background;
+
+    float minX, maxX, minY, maxY;
+    float cameraHalfWidth, cameraHalfHeight;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        myCamera = GetComponent<Camera>();
+        background = GameObject.Find("Background").GetComponent<SpriteRenderer>();
+
+        cameraHalfHeight = myCamera.orthographicSize;
+        cameraHalfWidth = cameraHalfHeight * myCamera.aspect;
+
+        var bgBounds = background.bounds;
+
+        minX = bgBounds.min.x + cameraHalfWidth;
+        maxX = bgBounds.max.x - cameraHalfWidth;
+        minY = bgBounds.min.y + cameraHalfHeight;
+        maxY = bgBounds.max.y - cameraHalfHeight;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        ControlCameraPosition(); // 카메라 위치 이동
+        ReduceDirectionForce(); // 조작 멈췄을 때 감속
+        UpdateCameraPosition(); // 카메라 위치 업데이트
+    }
+
+    void ControlCameraPosition()
+    {
+        var mouseWorldPosition = myCamera.ScreenToWorldPoint(Input.mousePosition);
+        
+        if (Input.GetMouseButtonDown(0)) // 터치하면 이동 시작
+        {
+            CameraPositionMoveStart(mouseWorldPosition);
+        }
+        else if (Input.GetMouseButton(0)) // 드래그 하면 이동 중
+        {
+            CameraPositionMoveProgress(mouseWorldPosition);
+        }
+        else // 이동 중지
+        {
+            CameraPositionMoveEnd();
+        }
+    }
+
+    void CameraPositionMoveStart(Vector3 startPosition)
+    {
+        _userMoveInput = true;
+        _startPosition = startPosition;
+        _directionForce = Vector2.zero; // (0, 0)
+    }
+
+    void CameraPositionMoveProgress(Vector3 targetPosition)
+    {
+        if (!_userMoveInput)
+        {
+            CameraPositionMoveStart(targetPosition);
+            return;
+        }
+
+        _directionForce = _startPosition - targetPosition;
+    }
+
+    void CameraPositionMoveEnd()
+    {
+        _userMoveInput = false;
+    }
+
+    void ReduceDirectionForce()
+    {
+        if (_userMoveInput)
+        {
+            return;
+        }
+
+        _directionForce *= directionForceReduceRate;
+
+        if (_directionForce.magnitude < directionForceMin)
+        {
+            _directionForce = Vector3.zero;
+        }
+    }
+
+    void UpdateCameraPosition()
+    {
+        if (_directionForce == Vector3.zero)
+        {
+            return;
+        }
+
+        var currentPosition = transform.position;
+        var targetPosition = currentPosition + _directionForce;
+
+        // 카메라가 배경 이미지 밖을 비추지 않도록 범위 제한
+        targetPosition.x = Mathf.Clamp(targetPosition.x, minX, maxX);
+        targetPosition.y = Mathf.Clamp(targetPosition.y, minY, maxY);
+
+        transform.position = Vector3.Lerp(currentPosition, targetPosition, 0.5f);
+    }
+}
