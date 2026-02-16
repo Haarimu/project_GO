@@ -10,32 +10,44 @@ public class OpenZone : MonoBehaviour
     public GameObject Opening;
     public GameObject Hidding;
 
+    Vector2 startPos;
+    float dragThreshold = 1f;
+
     void OnMouseDown()
     {
-        if (!EventSystem.current.IsPointerOverGameObject())
+        startPos = Input.mousePosition;
+    }
+
+    void OnMouseUp()
+    {
+        float distance = Vector2.Distance(startPos, Input.mousePosition);
+
+        if (distance < dragThreshold)
         {
-            //Debug.Log("열기");
+            if (!EventSystem.current.IsPointerOverGameObject())
+            {
+                //Debug.Log("열기");
 
-            foreach (var renderer in Hidding.GetComponentsInChildren<Renderer>())
-            {
-                renderer.enabled = false;
-            }
-            foreach (var collider in Hidding.GetComponentsInChildren<Collider2D>())
-            {
-                collider.enabled = false;
-            }
+                foreach (var renderer in Hidding.GetComponentsInChildren<Renderer>())
+                {
+                    renderer.enabled = false;
+                }
+                foreach (var collider in Hidding.GetComponentsInChildren<Collider2D>())
+                {
+                    collider.enabled = false;
+                }
 
 
-            foreach (var renderer in Opening.GetComponentsInChildren<Renderer>())
-            {
-                renderer.enabled = true;
-            }
-            foreach (var collider in Opening.GetComponentsInChildren<Collider2D>())
-            {
-                collider.enabled = true;
+                foreach (var renderer in Opening.GetComponentsInChildren<Renderer>())
+                {
+                    renderer.enabled = true;
+                }
+                foreach (var collider in Opening.GetComponentsInChildren<Collider2D>())
+                {
+                    collider.enabled = true;
+                }
             }
         }
-        
     }
 
     // Start is called before the first frame update

@@ -7,7 +7,7 @@ public class GetIngredient : MonoBehaviour
 {
     public IngredientGenerator ingredientGenerator;
 
-    void OnMouseDown()
+    void OnMouseUp()
     {
         //Debug.Log("재료 아이콘 믈릭");
         Get();

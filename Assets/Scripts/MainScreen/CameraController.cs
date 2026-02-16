@@ -13,18 +13,25 @@ public class CameraController : MonoBehaviour
     Vector3 _directionForce; // 조작을 멈췄을 때 서서히 감속하면서 이동
 
     Camera myCamera;
-
     SpriteRenderer background;
 
     float minX, maxX, minY, maxY;
     float cameraHalfWidth, cameraHalfHeight;
+
+    //줌 속도 변수
+    private float perspectiveZoomSpeed = 0.005f;
+    private float orthoZoomSpeed = 0.005f;
 
     // Start is called before the first frame update
     void Start()
     {
         myCamera = GetComponent<Camera>();
         background = GameObject.Find("Background").GetComponent<SpriteRenderer>();
+    }
 
+    // Update is called once per frame
+    void Update()
+    {
         cameraHalfHeight = myCamera.orthographicSize;
         cameraHalfWidth = cameraHalfHeight * myCamera.aspect;
 
@@ -34,14 +41,15 @@ public class CameraController : MonoBehaviour
         maxX = bgBounds.max.x - cameraHalfWidth;
         minY = bgBounds.min.y + cameraHalfHeight;
         maxY = bgBounds.max.y - cameraHalfHeight;
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
         ControlCameraPosition(); // 카메라 위치 이동
         ReduceDirectionForce(); // 조작 멈췄을 때 감속
         UpdateCameraPosition(); // 카메라 위치 업데이트
+        
+        if (Input.touchCount == 2) 
+        {
+            Zoom();
+        }
     }
 
     void ControlCameraPosition()
@@ -115,5 +123,41 @@ public class CameraController : MonoBehaviour
         targetPosition.y = Mathf.Clamp(targetPosition.y, minY, maxY);
 
         transform.position = Vector3.Lerp(currentPosition, targetPosition, 0.5f);
+    }
+
+    void Zoom()
+    {
+        //첫번째 터치 정보 저장
+        Touch touchZero = Input.GetTouch(0);
+        //두번째 터치 정보 저장
+        Touch touchOne = Input.GetTouch(1);
+
+        //각각 터치의 이전 위치를 계산한다.
+        Vector2 touchZeroPrevPos = touchZero.position - touchZero.deltaPosition;
+        Vector2 touchOnePrevPos = touchOne.position - touchOne.deltaPosition;
+
+        //(목적지-현재위치).magnitude : 남은 거리
+        //이전 위치와 현재 위치간의 거리를 계산한다
+        float prevTouchDeltaMag = (touchZeroPrevPos - touchOnePrevPos).magnitude;
+        float touchDeltaMag = (touchZero.position - touchOne.position).magnitude;
+
+        //두 손가락 간의 거리를 계산한다
+        float deltaMagnitudeDiff = prevTouchDeltaMag - touchDeltaMag;
+
+        //orthographic모드일때
+        if (GetComponent<Camera>().orthographic)
+        {
+            GetComponent<Camera>().orthographicSize += deltaMagnitudeDiff * orthoZoomSpeed;
+            GetComponent<Camera>().orthographicSize = Mathf.Max(GetComponent<Camera>().orthographicSize, 2f);
+            GetComponent<Camera>().orthographicSize = Mathf.Min(GetComponent<Camera>().orthographicSize, 5f);
+        }
+        //fieldOfView모드일때
+        else
+        {
+            GetComponent<Camera>().fieldOfView += deltaMagnitudeDiff * perspectiveZoomSpeed;
+            GetComponent<Camera>().fieldOfView = Mathf.Clamp(GetComponent<Camera>().fieldOfView, 0.1f, 179.9f);
+        }
+
+        
     }
 }
