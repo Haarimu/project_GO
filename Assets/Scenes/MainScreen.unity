@@ -4142,11 +4142,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 701029493}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1235337584}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 540, y: 1191}
+  m_AnchoredPosition: {x: 0, y: 231}
   m_SizeDelta: {x: 133.2749, y: 26.5141}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &843231086
@@ -5404,6 +5404,7 @@ RectTransform:
   - {fileID: 459853668}
   - {fileID: 946210189}
   - {fileID: 1630350217}
+  - {fileID: 843231085}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -7806,5 +7807,4 @@ SceneRoots:
   - {fileID: 825046136}
   - {fileID: 1383398124}
   - {fileID: 1235337584}
-  - {fileID: 843231085}
   - {fileID: 1490688831}
