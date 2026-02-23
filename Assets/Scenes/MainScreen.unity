@@ -914,6 +914,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9565bdb6154afbf4c82c5172a15bf68c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  refrigerator: {fileID: 893399815}
 --- !u!1 &734420277
 GameObject:
   m_ObjectHideFlags: 0
@@ -2394,9 +2395,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Butter
       objectReference: {fileID: 0}
+    - target: {fileID: 5759575381296123167, guid: cb96367f0e66f8b409776419ddca715f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438419735995808183, guid: cb96367f0e66f8b409776419ddca715f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6951674516982259132, guid: cb96367f0e66f8b409776419ddca715f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.22222225
+      objectReference: {fileID: 0}
+    - target: {fileID: 6951674516982259132, guid: cb96367f0e66f8b409776419ddca715f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.22222224
+      objectReference: {fileID: 0}
     - target: {fileID: 6951674516982259132, guid: cb96367f0e66f8b409776419ddca715f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.29
+      value: -0.25
       objectReference: {fileID: 0}
     - target: {fileID: 6951674516982259132, guid: cb96367f0e66f8b409776419ddca715f, type: 3}
       propertyPath: m_LocalPosition.y

@@ -10,8 +10,8 @@ public class OpenZone : MonoBehaviour
     public GameObject Opening;
     public GameObject Hidding;
 
-    Vector2 startPos;
-    float dragThreshold = 1f;
+    Vector2 startPos;  // 터치 시작 위치
+    float dragThreshold = 1f;  // 클릭으로 판정하지 않을 드래그 범위
 
     void OnMouseDown()
     {
@@ -22,7 +22,7 @@ public class OpenZone : MonoBehaviour
     {
         float distance = Vector2.Distance(startPos, Input.mousePosition);
 
-        if (distance < dragThreshold)
+        if (distance < dragThreshold)  // 드래그한 거리가 dragThreshold보다 작다면 클릭으로 판정
         {
             if (!EventSystem.current.IsPointerOverGameObject())
             {

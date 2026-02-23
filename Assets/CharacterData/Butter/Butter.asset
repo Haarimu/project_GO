@@ -15,5 +15,5 @@ MonoBehaviour:
   ID: 0
   characterName: "\uBC84\uD130"
   ingredientName: "\uBC84\uD130"
-  defaultCooltime: 7
+  defaultCooltime: 5
   defaultMaxAccount: 5

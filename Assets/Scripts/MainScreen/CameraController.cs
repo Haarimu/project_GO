@@ -22,6 +22,8 @@ public class CameraController : MonoBehaviour
     private float perspectiveZoomSpeed = 0.005f;
     private float orthoZoomSpeed = 0.005f;
 
+    public GameObject refrigerator;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -42,14 +44,24 @@ public class CameraController : MonoBehaviour
         minY = bgBounds.min.y + cameraHalfHeight;
         maxY = bgBounds.max.y - cameraHalfHeight;
 
-        ControlCameraPosition(); // 카메라 위치 이동
-        ReduceDirectionForce(); // 조작 멈췄을 때 감속
-        UpdateCameraPosition(); // 카메라 위치 업데이트
-        
-        if (Input.touchCount == 2) 
+
+        if (refrigerator.GetComponent<SpriteRenderer>().enabled)  // 냉장고 창 열면 카메라 이동, 확대 축소 안 됨
         {
-            Zoom();
+            ControlCameraPosition(); // 카메라 위치 이동
+            ReduceDirectionForce(); // 조작 멈췄을 때 감속
+            UpdateCameraPosition(); // 카메라 위치 업데이트
+
+            if (Input.touchCount == 2) // 두 손가락으로 터치했을 때 줌 인/아웃
+            {
+                Zoom();
+            }
         }
+        else  // 냉장고 창 열면 창이 UI처럼 화면 가운데에 오도록
+        {
+            transform.position = new Vector3(0, 0, transform.position.z);
+        }
+       
+        
     }
 
     void ControlCameraPosition()
@@ -127,31 +139,33 @@ public class CameraController : MonoBehaviour
 
     void Zoom()
     {
-        //첫번째 터치 정보 저장
+        //첫 번째 터치 정보 저장
         Touch touchZero = Input.GetTouch(0);
-        //두번째 터치 정보 저장
+        //두 번째 터치 정보 저장
         Touch touchOne = Input.GetTouch(1);
 
-        //각각 터치의 이전 위치를 계산한다.
+        //각각 터치의 이전 위치를 계산
         Vector2 touchZeroPrevPos = touchZero.position - touchZero.deltaPosition;
         Vector2 touchOnePrevPos = touchOne.position - touchOne.deltaPosition;
 
         //(목적지-현재위치).magnitude : 남은 거리
-        //이전 위치와 현재 위치간의 거리를 계산한다
+        //이전 위치와 현재 위치간의 거리를 계산
         float prevTouchDeltaMag = (touchZeroPrevPos - touchOnePrevPos).magnitude;
         float touchDeltaMag = (touchZero.position - touchOne.position).magnitude;
 
-        //두 손가락 간의 거리를 계산한다
+        //두 손가락 간의 거리를 계산
         float deltaMagnitudeDiff = prevTouchDeltaMag - touchDeltaMag;
 
-        //orthographic모드일때
+        //orthographic모드일 때
         if (GetComponent<Camera>().orthographic)
         {
             GetComponent<Camera>().orthographicSize += deltaMagnitudeDiff * orthoZoomSpeed;
+            
+            // 최소, 최대 범위 제한
             GetComponent<Camera>().orthographicSize = Mathf.Max(GetComponent<Camera>().orthographicSize, 2f);
             GetComponent<Camera>().orthographicSize = Mathf.Min(GetComponent<Camera>().orthographicSize, 5f);
         }
-        //fieldOfView모드일때
+        //fieldOfView모드일 때
         else
         {
             GetComponent<Camera>().fieldOfView += deltaMagnitudeDiff * perspectiveZoomSpeed;
