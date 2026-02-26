@@ -11,7 +11,7 @@ public class OpenZone : MonoBehaviour
     public GameObject Hidding;
 
     Vector2 startPos;  // 터치 시작 위치
-    float dragThreshold = 1f;  // 클릭으로 판정하지 않을 드래그 범위
+    float dragThreshold = 5f;  // 클릭으로 판정하지 않을 드래그 범위
 
     void OnMouseDown()
     {
