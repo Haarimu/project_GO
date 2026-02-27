@@ -8,7 +8,7 @@ public class CloseZone : MonoBehaviour
     public GameObject Closing;
     public GameObject Back;
 
-    void OnMouseDown()
+    void OnMouseUp()
     {
         if (!EventSystem.current.IsPointerOverGameObject())
         {
