@@ -26,7 +26,8 @@ public class StartSceneManager : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("MainScreen");
+        LoadingManager.Instance.LoadScene("MainScreen");
+        //SceneManager.LoadScene("MainScreen");
     }
 
     public void QuitGame()
