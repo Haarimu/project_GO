@@ -5,7 +5,7 @@ using UnityEngine;
 public class IngredientGenerator : MonoBehaviour
 {
     [SerializeField] CharacterData characterData;
-    public IngredientStorage ingredientStorage;
+    [SerializeField] IngredientStorage ingredientStorage;
 
     public int currentAmount = 0;
 
@@ -13,6 +13,7 @@ public class IngredientGenerator : MonoBehaviour
     void Start()
     {
         StartCoroutine(IncreaseAmount());
+        ingredientStorage = GameObject.Find("IngredientStorage").GetComponent<IngredientStorage>();
     }
 
     IEnumerator IncreaseAmount()
