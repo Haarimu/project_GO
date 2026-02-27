@@ -13,7 +13,7 @@ public class CameraController : MonoBehaviour
     Vector3 _directionForce; // 조작을 멈췄을 때 서서히 감속하면서 이동
 
     Camera myCamera;
-    SpriteRenderer background;
+    [SerializeField] SpriteRenderer background;
 
     float minX, maxX, minY, maxY;
     float cameraHalfWidth, cameraHalfHeight;
@@ -28,7 +28,7 @@ public class CameraController : MonoBehaviour
     void Start()
     {
         myCamera = GetComponent<Camera>();
-        background = GameObject.Find("Background").GetComponent<SpriteRenderer>();
+        background = GameObject.Find("MainScreenBackground").GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
