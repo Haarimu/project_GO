@@ -25,7 +25,7 @@ public class IngredientGenerator : MonoBehaviour
             if (currentAmount < characterData.defaultMaxAccount)
             {
                 currentAmount++;
-                Debug.Log(characterData.characterName + "의 " + characterData.ingredientName + " 증가! 현재 " + currentAmount + "개");
+                //Debug.Log(characterData.characterName + "의 " + characterData.ingredientName + " 증가! 현재 " + currentAmount + "개");
             }
         }
     }
