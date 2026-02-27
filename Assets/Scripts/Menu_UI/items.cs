@@ -29,23 +29,20 @@ public class items : MonoBehaviour
         line_buffer = Instantiate(line) as GameObject;
         line_buffer.transform.SetParent(item_ui.transform, false);
         lines.Add(line_buffer);
-        Debug.Log(line.transform.ToString());
-
 
         foreach(Transform child in line_buffer.transform)
         {
             if(item_index < itemDatas.Count)
+                Debug.Log("설정 중..");
                 item_adapter(child.gameObject, item_index++);
         }
 
-        item_list_renewal();
     }
 
     //item 버튼에 정보 업데이트 하는 역할.
     void item_adapter(GameObject item, int index)
     {
-        GameObject temp;
-        
+        GameObject temp;       
         temp = item.transform.GetChild(0).gameObject;
         temp.SetActive(true);
         temp.GetComponent<UnityEngine.UI.Image>().sprite = dummy.icon;
