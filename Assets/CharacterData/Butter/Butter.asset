@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad46552081bd63f4c97c4c633229ce25, type: 3}
   m_Name: Butter
   m_EditorClassIdentifier: 
-  ID: 0
+  ID: 1003
   characterName: "\uBC84\uD130"
   ingredientName: "\uBC84\uD130"
+  rarity: 3
   defaultCooltime: 5
   defaultMaxAccount: 5
