@@ -8,6 +8,7 @@ public class CharacterData : ScriptableObject
     public int ID;
     public string characterName;
     public string ingredientName;
+    public int rarity; //가챠시스템에 필요해 추가했습니다
 
     public float defaultCooltime;
     public int defaultMaxAccount;
