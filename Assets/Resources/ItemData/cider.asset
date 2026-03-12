@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d0e1a4104073fd46b38bd2b258dba46, type: 3}
-  m_Name: butter
+  m_Name: cider
   m_EditorClassIdentifier: 
-  itemName: Butter
-  description: "\uC120\uC120\uD55C \uC6B0\uC720\uC758 \uC720\uC9C0\uBC29\uB9CC\uC744
-    \uAD73\uD600 \uB9CC\uB4E0 \uBC84\uD130\uB2E4. \n\uC0B4\uCC0C\uC9C0\uB9CC \uB9DB\uC788\uB294
-    \uB9DB\uC774\uB2E4. \uC704\uD5D8\uD558\uAD70. "
-  icon: {fileID: 21300000, guid: dadbf3c4e4299a14aad6a445fba5065b, type: 3}
-  count: 20
+  itemName: "\uC0AC\uC774\uB2E4"
+  description: "\uC220 \uC0AC\uC774\uB2E4\uAC00 \uC544\uB2C8\uB77C \uC74C\uB8CC\uC218
+    \uC0AC\uC774\uB2E4\uB2E4. \n\uCF5C\uB77C\uBCF4\uB2E4 \uC8C4\uCC45\uAC10\uC774
+    \uB35C \uB290\uAEF4\uC9C0\uB294 \uC74C\uB8CC\uC218\uB2E4."
+  icon: {fileID: 21300000, guid: efcde42283d5c23498fb1f52ca98c4cd, type: 3}
+  count: 10
