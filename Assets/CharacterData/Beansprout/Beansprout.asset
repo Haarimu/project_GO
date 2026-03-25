@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad46552081bd63f4c97c4c633229ce25, type: 3}
   m_Name: Beansprout
   m_EditorClassIdentifier: 
-  ID: 0
+  ID: 30
   characterName: "\uCF69\uB098\uBB3C"
   ingredientName: "\uCF69\uB098\uBB3C"
+  rarity: 0
   defaultCooltime: 5
   defaultMaxAccount: 5
