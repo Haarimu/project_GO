@@ -2,9 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class GachaManager : MonoBehaviour
 {
+    public GameObject resultPanel;
+    public Transform gridParent;
+    public GameObject cardPrefab;
     public List<CharacterData> characters;
 
     public GameObject fiveStarCutscene;
@@ -13,39 +18,64 @@ public class GachaManager : MonoBehaviour
     private int mileage = 0;
     private int fourStarStack = 0;
     private int fiveStarStack = 0;
-    private HashSet<string> ownedFiveStars = new HashSet<string>();
+   private HashSet<string> ownedCharacters = new HashSet<string>();
     void UpdateMileageUI()
     {
         if (mileageText != null)
             mileageText.text = "Mileage : " + mileage;
     }
-    void CheckFiveStarDuplicate(CharacterData character)
+   void CheckDuplicate(CharacterData character)
     {
-        if (character.rarity != 5)
+        if (character == null)
             return;
 
-        if (ownedFiveStars.Contains(character.characterName))
+        string name = character.characterName;
+
+        if (ownedCharacters.Contains(name))
         {
-            mileage += 1;
-            Debug.Log("5성 중복! 마일리지 +1");
+            int add = 0;
+
+            if (character.rarity == 3) add = 1;
+            else if (character.rarity == 4) add = 3;
+            else if (character.rarity == 5) add = 10;
+
+            mileage += add;
+
+            Debug.Log($"중복! {character.rarity}성 → 마일리지 +{add}");
 
             UpdateMileageUI();
         }
         else
         {
-            ownedFiveStars.Add(character.characterName);
+            ownedCharacters.Add(name);
         }
     }
     void Start()
     {
         Debug.Log("가챠 시스템 시작");
+        UpdateMileageUI();
+    }
+    void CreateCard(CharacterData data)
+    {
+        GameObject card = Instantiate(cardPrefab, gridParent);
+
+        TMP_Text text = card.GetComponentInChildren<TMP_Text>();
+
+        text.text = $"{data.characterName}\n{data.rarity}★";
+    }
+    void ClearCards()
+    {
+        foreach (Transform child in gridParent)
+        {
+            Destroy(child.gameObject);
+        }
     }
 
     // 단챠
     public void DrawOne()
     {
         CharacterData result = GetRandomCharacter();
-        CheckFiveStarDuplicate(result);
+        CheckDuplicate(result);
 
         if (result == null)
         {
@@ -53,23 +83,36 @@ public class GachaManager : MonoBehaviour
             return;
         }
 
-        Debug.Log($"[{result.rarity}성] {result.characterName} | 4★Stack:{fourStarStack} | 5★Stack:{fiveStarStack}");
-
-        if (result.rarity == 5)
+        // ⭐ 5성이면 컷신 먼저
+        if (result.rarity == 5 && fiveStarCutscene != null)
         {
-            Debug.Log("⭐⭐⭐⭐⭐ 5성 캐릭터 획득!");
-
-            if (fiveStarCutscene != null)
-            {
-                fiveStarCutscene.SetActive(true);
-                StartCoroutine(HideCutscene());
-            }
+            fiveStarCutscene.SetActive(true);
+            StartCoroutine(ShowOneAfterCutscene(result));
+            return;
         }
+
+        // ⭐ 여기로 이동
+        ClearCards();
+        resultPanel.SetActive(true);
+        CreateCard(result);
+
+        Debug.Log($"[{result.rarity}성] {result.characterName}");
+    }
+    public void CloseResult()
+    {
+        resultPanel.SetActive(false);
+    }
+    public void GoToMileageScene()
+    {
+        SceneManager.LoadScene("MileStore");
     }
 
     // 10연차
     public void DrawTen()
     {
+        
+        List<CharacterData> results = new List<CharacterData>();
+
         bool hasFourStar = false;
         bool hasFiveStar = false;
 
@@ -78,10 +121,13 @@ public class GachaManager : MonoBehaviour
         for (int i = 0; i < 10; i++)
         {
             CharacterData result = GetRandomCharacter();
-            CheckFiveStarDuplicate(result);
+            CheckDuplicate(result);
 
             if (result == null)
                 continue;
+
+            
+            results.Add(result);
 
             resultLog += $"{i + 1}번째: {result.rarity}성 {result.characterName} | 4★:{fourStarStack} | 5★:{fiveStarStack}\n";
 
@@ -99,18 +145,32 @@ public class GachaManager : MonoBehaviour
 
             resultLog += ">> 4성 보장 발동!\n";
             resultLog += $"보장 캐릭터: {guaranteed.characterName}\n";
+
+            
+            results.Add(guaranteed);
         }
 
         resultLog += "====================";
         Debug.Log(resultLog);
 
+        // ⭐ 5성 있으면 컷신 먼저
         if (hasFiveStar && fiveStarCutscene != null)
         {
             fiveStarCutscene.SetActive(true);
-            StartCoroutine(HideCutscene());
+            StartCoroutine(ShowTenAfterCutscene(results));
+            return;
+        }
+
+        // ⭐ 여기서 UI 출력
+        ClearCards();
+        resultPanel.SetActive(true);
+
+        foreach (var r in results)
+        {
+            CreateCard(r);
         }
     }
-
+    
     // 가챠 로직
     CharacterData GetRandomCharacter()
     {
@@ -183,5 +243,27 @@ public class GachaManager : MonoBehaviour
 
         if (fiveStarCutscene != null)
             fiveStarCutscene.SetActive(false);
+    }
+    IEnumerator ShowOneAfterCutscene(CharacterData result)
+    {
+        yield return new WaitForSeconds(3f);
+
+        fiveStarCutscene.SetActive(false);
+
+        ClearCards();
+        resultPanel.SetActive(true);
+        CreateCard(result);
+    }
+    IEnumerator ShowTenAfterCutscene(List<CharacterData> results)
+    {
+        yield return new WaitForSeconds(3f);
+
+        fiveStarCutscene.SetActive(false);
+
+        ClearCards();
+        resultPanel.SetActive(true);
+
+        foreach (var r in results)
+            CreateCard(r);
     }
 }
