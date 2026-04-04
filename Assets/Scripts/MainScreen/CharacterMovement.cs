@@ -6,12 +6,11 @@ using UnityEngine.TestTools;
 public class CharacterMovement : MonoBehaviour
 {
     Animator animator;
+    SpriteRenderer charSprite;
     IngredientGenerator ingredientGenerator;
     public GameObject IngredientIcon;
-
     public float moveSpeed = 0.5f;   
     int direction = 1;
-
     float minX = -1.4f;
     float maxX = 1.4f;
 
@@ -19,8 +18,9 @@ public class CharacterMovement : MonoBehaviour
     void Start()
     {
         Application.targetFrameRate = 60;
-        ingredientGenerator = GetComponent<IngredientGenerator>();
+        charSprite  = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+        ingredientGenerator = GetComponent<IngredientGenerator>();
     }
 
     // Update is called once per frame
@@ -32,7 +32,6 @@ public class CharacterMovement : MonoBehaviour
             float move = direction * moveSpeed * Time.deltaTime;
             transform.Translate(Vector3.left * move);
             animator.SetBool("isWalking", true);
-
             IngredientIcon.GetComponent<Renderer>().enabled = false;
             IngredientIcon.GetComponent<Collider2D>().enabled = false;
         }
@@ -43,7 +42,6 @@ public class CharacterMovement : MonoBehaviour
 
             if (gameObject.GetComponent<Renderer>().enabled)
             {
-
                 IngredientIcon.GetComponent<Renderer>().enabled = true;
                 IngredientIcon.GetComponent<Collider2D>().enabled = true;
             }
@@ -55,11 +53,8 @@ public class CharacterMovement : MonoBehaviour
 
         if (pos.x <= minX || pos.x >= maxX)
         {
-            direction *= -1;
-
-            Vector3 scale = transform.localScale;
-            scale.x *= -1;
-            transform.localScale = scale;
+            direction *= -1; // 이동 방향 반전
+            charSprite.flipX = !charSprite.flipX; // 이동 방향에 따라 스프라이트 반전
         }
     }
 }
