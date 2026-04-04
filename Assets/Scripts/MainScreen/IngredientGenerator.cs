@@ -9,7 +9,7 @@ public class IngredientGenerator : MonoBehaviour
 {
     [SerializeField] CharacterData characterData;
     [SerializeField] IngredientStorage ingredientStorage;
-    int currentAmount = 0; // 생성됐으나 아직 획득하지 않은 아이템 개수
+    public int currentAmount = 0; // 생성됐으나 아직 획득하지 않은 아이템 개수
     string lastTimeData, currentAmountData; // 각 아이템의 마지막 생성 시간, currentAmount를 저장하는 PlayerPrefs 데이터의 이름
 
     void Start()
