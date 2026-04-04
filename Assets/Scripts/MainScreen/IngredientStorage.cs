@@ -60,7 +60,7 @@ public class IngredientStorage : MonoBehaviour
 
         element.amount += argAmount;
 
-        Debug.Log($"{argName} 누적: {element.amount}");
+        //Debug.Log($"{argName} 누적: {element.amount}");
     }
 
     public List<IngredientNameAndAccount> SaveData()
