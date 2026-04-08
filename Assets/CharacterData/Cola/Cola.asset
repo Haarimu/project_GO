@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad46552081bd63f4c97c4c633229ce25, type: 3}
   m_Name: Cola
   m_EditorClassIdentifier: 
-  ID: 0
+  ID: 8
   characterName: "\uCF5C\uB77C"
   ingredientName: "\uCF5C\uB77C"
-  defaultCooltime: 5
-  defaultMaxAccount: 5
+  rarity: 0
+  defaultCooltime: 10
+  defaultMaxAccount: 10
