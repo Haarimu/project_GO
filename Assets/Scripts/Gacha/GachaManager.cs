@@ -18,6 +18,8 @@ public class GachaManager : MonoBehaviour
     private int mileage = 0;
     private int fourStarStack = 0;
     private int fiveStarStack = 0;
+    public TMP_Text ticketText;   
+    private int ticket = 0;
    private HashSet<string> ownedCharacters = new HashSet<string>();
     void UpdateMileageUI()
     {
@@ -40,6 +42,8 @@ public class GachaManager : MonoBehaviour
             else if (character.rarity == 5) add = 10;
 
             mileage += add;
+            PlayerPrefs.SetInt("Mileage", mileage);
+            PlayerPrefs.Save();
 
             Debug.Log($"중복! {character.rarity}성 → 마일리지 +{add}");
 
@@ -53,7 +57,32 @@ public class GachaManager : MonoBehaviour
     void Start()
     {
         Debug.Log("가챠 시스템 시작");
+        mileage = PlayerPrefs.GetInt("Mileage", 0);
         UpdateMileageUI();
+        ticket = PlayerPrefs.GetInt("Ticket", 100); 
+        UpdateTicketUI();
+    }
+    void UpdateTicketUI()
+    {
+        if (ticketText != null)
+            ticketText.text = "Ticket : " + ticket;
+    }
+    bool UseTicket(int amount)
+    {
+        if (ticket < amount)
+        {
+            Debug.Log("티켓 부족!");
+            return false;
+        }
+
+        ticket -= amount;
+
+        PlayerPrefs.SetInt("Ticket", ticket);
+        PlayerPrefs.Save();
+
+        UpdateTicketUI();
+
+        return true;
     }
     void CreateCard(CharacterData data)
     {
@@ -74,6 +103,7 @@ public class GachaManager : MonoBehaviour
     // 단챠
     public void DrawOne()
     {
+        if (!UseTicket(1)) return;
         CharacterData result = GetRandomCharacter();
         CheckDuplicate(result);
 
@@ -110,7 +140,7 @@ public class GachaManager : MonoBehaviour
     // 10연차
     public void DrawTen()
     {
-        
+        if (!UseTicket(10)) return;
         List<CharacterData> results = new List<CharacterData>();
 
         bool hasFourStar = false;
@@ -265,5 +295,12 @@ public class GachaManager : MonoBehaviour
 
         foreach (var r in results)
             CreateCard(r);
+    }
+    public void AddTickets()
+    {
+        ticket += 10; // 10개씩 충전
+        PlayerPrefs.SetInt("Ticket", ticket);
+        PlayerPrefs.Save();
+        UpdateTicketUI();
     }
 }
