@@ -10,6 +10,7 @@ public class SaveManager : MonoBehaviour
     private string path;
 
     public IngredientStorage ingredientStorage;
+    public BackgroundStyleChange backgroundStyleChange;
 
     private void Awake()
     {
@@ -53,6 +54,7 @@ public class SaveManager : MonoBehaviour
         // ================
 
         data.IngredientList = ingredientStorage.SaveData();
+        data.bgStyleData = backgroundStyleChange.SaveData();
 
         string json = JsonUtility.ToJson(data);
         File.WriteAllText(path, json);
@@ -60,8 +62,6 @@ public class SaveManager : MonoBehaviour
 
     public void Load()
     {
-        Debug.Log("세이브 파일 불러오기");
-
         if (!File.Exists(path))
         {
             Debug.Log("세이브 파일이 존재하지 않습니다.");
@@ -77,6 +77,9 @@ public class SaveManager : MonoBehaviour
         // ================
 
         ingredientStorage.LoadData(data.IngredientList);
+        backgroundStyleChange.LoadData(data.bgStyleData);
+
+        Debug.Log("세이브 파일 불러오기 완료");
     }
 
     // Start is called before the first frame update
