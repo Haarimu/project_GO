@@ -1,18 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
-public class BackgroundStyleChange : MonoBehaviour
+public class BackgroundStyleManager : MonoBehaviour
 {
-    public static BackgroundStyleChange Instance;
+    public static BackgroundStyleManager Instance;
 
-    [SerializeField]
-    int[] bgStyleData; // {배경색상, 배경패턴, 냉장고스킨}
-
-    SpriteRenderer background;
+    [SerializeField] int[] bgStyleData; // {배경색상, 배경패턴, 냉장고스킨}
+    [SerializeField] SpriteRenderer background;
+    [SerializeField] int colorIndex;
     Color color;
     string[] colorArray = {"#F5DAD4", "#FCF9D2", "#C6D8CA", "#E6D4ED", "#E8FED2", "#DCDCDC", "#1E1E1E", "#272B43", "#541D17"};
-    int colorIndex;
 
     private void Awake()
     {
@@ -24,6 +24,33 @@ public class BackgroundStyleChange : MonoBehaviour
         else
         {
             Destroy(gameObject);
+        }
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        string sceneName = SceneManager.GetActiveScene().name;
+
+        if (sceneName == "MainScreen")
+        {
+            background = GameObject.FindWithTag("background").GetComponent<SpriteRenderer>();
+
+            // 씬 이동하면 버튼이랑 스크립트 연결이 끊겨서 작성한 코드
+            Button button = GameObject.Find("BackgroundTestButton").GetComponent<Button>(); 
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(ColorChange);
+
+            ApplyBackground();
         }
     }
 
@@ -40,7 +67,6 @@ public class BackgroundStyleChange : MonoBehaviour
 
         ColorUtility.TryParseHtmlString(colorArray[colorIndex], out color);
         background.color = color;
-
         bgStyleData[0] = colorIndex;
     }
 
@@ -82,8 +108,6 @@ public class BackgroundStyleChange : MonoBehaviour
             ColorUtility.TryParseHtmlString(colorArray[bgStyleData[0]], out color);
             background.color = color;
         }
-
-        Debug.Log("---------------");
     }
 
     // Update is called once per frame

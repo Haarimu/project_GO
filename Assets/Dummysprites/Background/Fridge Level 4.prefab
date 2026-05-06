@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3981509395217504557}
   - component: {fileID: 5971438386410794751}
   m_Layer: 0
-  m_Name: ZoneCollider 4
+  m_Name: ZoneCollider 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -90,7 +90,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3841dfadc4097db4bb38ce61f9beafd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Opening: {fileID: 2068607512152040688}
+  Opening: {fileID: 7898586614973251497}
 --- !u!1 &1440544673906575362
 GameObject:
   m_ObjectHideFlags: 0
@@ -246,7 +246,7 @@ GameObject:
   - component: {fileID: 4086596420303907487}
   - component: {fileID: 6461664598534611972}
   m_Layer: 0
-  m_Name: ZoneCollider 3
+  m_Name: ZoneCollider 4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -324,7 +324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3841dfadc4097db4bb38ce61f9beafd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Opening: {fileID: 7898586614973251497}
+  Opening: {fileID: 2068607512152040688}
 --- !u!1 &2068607512152040688
 GameObject:
   m_ObjectHideFlags: 0
@@ -1309,8 +1309,8 @@ Transform:
   m_Children:
   - {fileID: 5512013839416084180}
   - {fileID: 7074069709303843388}
-  - {fileID: 6394168869462393279}
   - {fileID: 1774187606705575529}
+  - {fileID: 6394168869462393279}
   - {fileID: 3113211741224781914}
   - {fileID: 6713750556159963134}
   - {fileID: 1525110768817949000}

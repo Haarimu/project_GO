@@ -182,5 +182,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46972ca6be1b3b04db4276d979939b14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ingredientGenerator: {fileID: 1093482337566987645, guid: 0b5a9beddee2e1545a8293dfa7b0ec99, type: 3}
+  characterData: {fileID: 11400000, guid: 47697c67a67a798448dac060b55d0b1a, type: 2}
   alarmIcon: {fileID: 8099176171927870712}
