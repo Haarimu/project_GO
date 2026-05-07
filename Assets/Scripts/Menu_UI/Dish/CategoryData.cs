@@ -2,17 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CategoryData : MonoBehaviour
+[CreateAssetMenu(fileName ="New Item")]
+public class CategoryData : ScriptableObject
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public string catagoryName;
+    public List<dishData> dishes = new List<dishData>();
+    // 보상...이 뭘까요.
+    public List<ItemData> rewards = new List<ItemData>();
 }

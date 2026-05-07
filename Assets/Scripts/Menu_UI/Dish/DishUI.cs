@@ -38,7 +38,7 @@ public class DishUI : MonoBehaviour
 
             VisualElement icon = newSlot.Q<VisualElement>("ItemIcon");
 
-            icon.style.backgroundImage = new StyleBackground(dish.icon);
+            icon.style.backgroundImage = new StyleBackground(dish.item.icon);
 
             itemGrid.Add(newSlot);
         }

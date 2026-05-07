@@ -6,7 +6,8 @@ using UnityEngine;
 
 
 [CreateAssetMenu(fileName = "New Item")]
-public class dishData : recipeData
+public class dishData : ScriptableObject
 {
-    public bool isMaked = false;
+    public ItemData item;
+    bool isMade;
 }
