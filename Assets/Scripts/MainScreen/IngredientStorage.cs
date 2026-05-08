@@ -41,18 +41,19 @@ public class IngredientStorage : MonoBehaviour
                     , "토마토", "버섯", "청경채", "샤인머스캣", "파", "고사리", "콩나물", "오이", "포도", "김"
                     , "바나나", "김치", "빵가루", "밥", "오징어", "얼음", "치즈", "딸기잼", "새우", "면"
                     , "종합베리", "고기완자", "생선", "돼지고기", "설탕", "견과류", "나초", "랍스터", "초콜릿", "쿠키"};
-        for (int i = 0; i < allIngredients.Length; i++)
+        
+        for (int i = 0; i < allIngredients.Length; i++)  // 위 allIngredients 배열의 요소들을 IngredientList 리스트의 name으로 넣어줌
         {
             IngredientNameAndAccount e = new IngredientNameAndAccount(allIngredients[i], 0);
             IngredientList.Add(e);
         }
     } 
 
-    public void SaveIngredientAmount(string argName, int argAmount)
+    public void SaveIngredientAmount(string argName, int argAmount)  // argName(재료 이름)의 개수를 argAmount만큼 증가시킴
     {
         IngredientNameAndAccount element = IngredientList.Find(x =>  x.name == argName);
 
-        if (element == null)
+        if (element == null)  // argName이 allIngredients에 없다면 새로 만들어주기
         {
             element = new IngredientNameAndAccount(argName, argAmount);
             IngredientList.Add(element);

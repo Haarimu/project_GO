@@ -13,7 +13,8 @@ public class CameraController : MonoBehaviour
     Vector3 _directionForce; // 조작을 멈췄을 때 서서히 감속하면서 이동
 
     Camera myCamera;
-    [SerializeField] SpriteRenderer background;
+    GameObject fridge;
+    SpriteRenderer background;
 
     float minX, maxX, minY, maxY;
     float cameraHalfWidth, cameraHalfHeight;
@@ -22,13 +23,14 @@ public class CameraController : MonoBehaviour
     private float perspectiveZoomSpeed = 0.005f;
     private float orthoZoomSpeed = 0.005f;
 
-    public GameObject refrigerator;
+    
 
     // Start is called before the first frame update
     void Start()
     {
         myCamera = GetComponent<Camera>();
-        background = GameObject.Find("MainScreenBackground").GetComponent<SpriteRenderer>();
+        fridge = GameObject.FindWithTag("fridge");
+        background = GameObject.FindWithTag("background").GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -44,24 +46,24 @@ public class CameraController : MonoBehaviour
         minY = bgBounds.min.y + cameraHalfHeight;
         maxY = bgBounds.max.y - cameraHalfHeight;
 
-
-        if (refrigerator.GetComponent<SpriteRenderer>().enabled)  // 냉장고 창 열면 카메라 이동, 확대 축소 안 됨
+        if (fridge != null)
         {
-            ControlCameraPosition(); // 카메라 위치 이동
-            ReduceDirectionForce(); // 조작 멈췄을 때 감속
-            UpdateCameraPosition(); // 카메라 위치 업데이트
-
-            if (Input.touchCount == 2) // 두 손가락으로 터치했을 때 줌 인/아웃
+            if (fridge.GetComponent<SpriteRenderer>().enabled)  // 냉장고 창 열면 카메라 이동, 확대 축소 안 됨
             {
-                Zoom();
+                ControlCameraPosition(); // 카메라 위치 이동
+                ReduceDirectionForce(); // 조작 멈췄을 때 감속
+                UpdateCameraPosition(); // 카메라 위치 업데이트
+
+                if (Input.touchCount == 2) // 두 손가락으로 터치했을 때 줌 인/아웃
+                {
+                    Zoom();
+                }
+            }
+            else  // 냉장고 창 열면 창이 UI처럼 화면 가운데에 오도록
+            {
+                transform.position = new Vector3(0, 0, transform.position.z);
             }
         }
-        else  // 냉장고 창 열면 창이 UI처럼 화면 가운데에 오도록
-        {
-            transform.position = new Vector3(0, 0, transform.position.z);
-        }
-       
-        
     }
 
     void ControlCameraPosition()

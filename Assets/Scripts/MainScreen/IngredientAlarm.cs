@@ -5,13 +5,15 @@ using UnityEngine.XR;
 
 public class IngredientAlarm : MonoBehaviour
 {
-    public IngredientGenerator ingredientGenerator;
+    [SerializeField] CharacterData characterData;
+    IngredientGenerator ingredientGenerator;
     public GameObject alarmIcon;
 
     // Start is called before the first frame update
     void Start()
     {
         alarmIcon.SetActive(true);
+        ingredientGenerator = GameObject.Find(characterData.name).GetComponent<IngredientGenerator>();
     }
 
     // Update is called once per frame

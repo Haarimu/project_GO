@@ -98,7 +98,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46972ca6be1b3b04db4276d979939b14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ingredientGenerator: {fileID: 4809774900448488595, guid: 3971507f2490d3f4dada073cf5d95c79, type: 3}
+  characterData: {fileID: 11400000, guid: 5fe085707612b074cbc1184f4a747d26, type: 2}
   alarmIcon: {fileID: 8003004226968672616}
 --- !u!1 &8003004226968672616
 GameObject:
