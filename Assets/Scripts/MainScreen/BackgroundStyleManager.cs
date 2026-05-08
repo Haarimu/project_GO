@@ -79,7 +79,7 @@ public class BackgroundStyleManager : MonoBehaviour
 
         if (bgStyleData[0] != -1)
         {
-            Debug.Log(bgStyleData[0]);
+            //Debug.Log(bgStyleData[0]);
             ColorUtility.TryParseHtmlString(colorArray[bgStyleData[0]], out color);
             background.color = color;
         } 
@@ -104,7 +104,7 @@ public class BackgroundStyleManager : MonoBehaviour
 
         if (bgStyleData[0] != -1)
         {
-            Debug.Log(bgStyleData[0]);
+            //Debug.Log(bgStyleData[0]);
             ColorUtility.TryParseHtmlString(colorArray[bgStyleData[0]], out color);
             background.color = color;
         }

@@ -53,7 +53,7 @@ public class IngredientGenerator : MonoBehaviour
     {
         string time = DateTime.Now.ToString(); // 메서드 호출 시간을 time에 저장
         PlayerPrefs.SetString(lastTimeData, time); // "lastTimeData" + characterData.ID 이름으로 time을 저장
-        Debug.Log(characterData.ingredientName + " 마지막 생성 시간 갱신: " + time);
+        //Debug.Log(characterData.ingredientName + " 마지막 생성 시간 갱신: " + time);
     }
 
 
@@ -88,7 +88,7 @@ public class IngredientGenerator : MonoBehaviour
         DateTime newLastTime = lastTime.AddSeconds(updateAmount * characterData.defaultCooltime);
         PlayerPrefs.SetString(lastTimeData, newLastTime.ToString());
 
-        Debug.Log(lastTimeData + "->" + "마지막 생성 시간: " + lastTime + ", 현재 시각: " + nowTime + ", 그동안 생성된 " + characterData.ingredientName + ": " + updateAmount + ", 현재 생성 수량: " + currentAmount);
+        //Debug.Log(lastTimeData + "->" + "마지막 생성 시간: " + lastTime + ", 현재 시각: " + nowTime + ", 그동안 생성된 " + characterData.ingredientName + ": " + updateAmount + ", 현재 생성 수량: " + currentAmount);
     }
 
 
