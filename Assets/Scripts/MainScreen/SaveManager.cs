@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using JetBrains.Annotations;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 public class SaveManager : MonoBehaviour
 {
@@ -11,6 +13,7 @@ public class SaveManager : MonoBehaviour
 
     public IngredientStorage ingredientStorage;
     public BackgroundStyleManager backgroundStyleManager;
+    public FridgeManager fridgeManager;
 
     private void Awake()
     {
@@ -43,6 +46,7 @@ public class SaveManager : MonoBehaviour
         }
     }
 
+
     public void Save()
     {
         GameData data = new GameData();
@@ -55,6 +59,7 @@ public class SaveManager : MonoBehaviour
 
         data.IngredientList = ingredientStorage.SaveData();
         data.bgStyleData = backgroundStyleManager.SaveData();
+        data.fridgeData = fridgeManager.SaveData();
 
         string json = JsonUtility.ToJson(data);
         File.WriteAllText(path, json);
@@ -78,6 +83,7 @@ public class SaveManager : MonoBehaviour
 
         ingredientStorage.LoadData(data.IngredientList);
         backgroundStyleManager.LoadData(data.bgStyleData);
+        fridgeManager.LoadData(data.fridgeData);
 
         Debug.Log("세이브 파일 불러오기 완료");
     }

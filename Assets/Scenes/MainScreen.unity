@@ -151,6 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac27c309f0809a94e92046e85714ea33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fridge_1: {fileID: 6461180991673678989, guid: b44a416eb12d8394a912cc654e6145c8, type: 3}
   fridge_2: {fileID: 5390801665231679907, guid: 8cfe7fb947052ba4ba260b8e911c02c0, type: 3}
   fridge_3: {fileID: 3046403509219534787, guid: d6d78bdcc38ceb846b72eb283135cc7b, type: 3}
   fridge_4: {fileID: 5248731790046702147, guid: 87d58a1243d1d3a458e09603ae0182e2, type: 3}
@@ -1100,19 +1101,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 733982293}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 37870423}
-        m_TargetAssemblyTypeName: FridgeLevelManager, Assembly-CSharp
-        m_MethodName: FridgeLevelUp
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &733982293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1910,63 +1899,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1260730910}
   m_CullTransparentMesh: 1
---- !u!1001 &1281992332
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5718569500735586068, guid: b44a416eb12d8394a912cc654e6145c8, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5718569500735586068, guid: b44a416eb12d8394a912cc654e6145c8, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5718569500735586068, guid: b44a416eb12d8394a912cc654e6145c8, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5718569500735586068, guid: b44a416eb12d8394a912cc654e6145c8, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5718569500735586068, guid: b44a416eb12d8394a912cc654e6145c8, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5718569500735586068, guid: b44a416eb12d8394a912cc654e6145c8, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5718569500735586068, guid: b44a416eb12d8394a912cc654e6145c8, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5718569500735586068, guid: b44a416eb12d8394a912cc654e6145c8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5718569500735586068, guid: b44a416eb12d8394a912cc654e6145c8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5718569500735586068, guid: b44a416eb12d8394a912cc654e6145c8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6461180991673678989, guid: b44a416eb12d8394a912cc654e6145c8, type: 3}
-      propertyPath: m_Name
-      value: Fridge Level 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: b44a416eb12d8394a912cc654e6145c8, type: 3}
 --- !u!1 &1326385236
 GameObject:
   m_ObjectHideFlags: 0
@@ -2042,6 +1974,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ingredientStorage: {fileID: 825046135}
   backgroundStyleManager: {fileID: 172625208}
+  fridgeManager: {fileID: 37870423}
 --- !u!4 &1383398124
 Transform:
   m_ObjectHideFlags: 0
@@ -2650,18 +2583,75 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1887868514}
   m_CullTransparentMesh: 1
+--- !u!1001 &1986010067
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5193692696908120252, guid: 1c5ec84abfd0c394ca7a8afcc68d7378, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5193692696908120252, guid: 1c5ec84abfd0c394ca7a8afcc68d7378, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5193692696908120252, guid: 1c5ec84abfd0c394ca7a8afcc68d7378, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5193692696908120252, guid: 1c5ec84abfd0c394ca7a8afcc68d7378, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5193692696908120252, guid: 1c5ec84abfd0c394ca7a8afcc68d7378, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5193692696908120252, guid: 1c5ec84abfd0c394ca7a8afcc68d7378, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5193692696908120252, guid: 1c5ec84abfd0c394ca7a8afcc68d7378, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5193692696908120252, guid: 1c5ec84abfd0c394ca7a8afcc68d7378, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5193692696908120252, guid: 1c5ec84abfd0c394ca7a8afcc68d7378, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5193692696908120252, guid: 1c5ec84abfd0c394ca7a8afcc68d7378, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7606407572819095079, guid: 1c5ec84abfd0c394ca7a8afcc68d7378, type: 3}
+      propertyPath: m_Name
+      value: Fridge Level 8
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1c5ec84abfd0c394ca7a8afcc68d7378, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 719943915}
   - {fileID: 1070590402}
-  - {fileID: 1281992332}
+  - {fileID: 1986010067}
   - {fileID: 1235337584}
   - {fileID: 1490688831}
   - {fileID: 1383398124}
   - {fileID: 825046136}
   - {fileID: 301081599}
   - {fileID: 1326385237}
-  - {fileID: 172625209}
   - {fileID: 37870424}
+  - {fileID: 172625209}

@@ -7,6 +7,7 @@ public class GameData
 {
     public List<IngredientNameAndAccount> IngredientList;
     public int[] bgStyleData;
+    public int[] fridgeData;
     // 나중에 게임 데이터 종류 추가하기!!
     // ===== 예시 =====
     //public int gold;

@@ -6,19 +6,21 @@ using UnityEngine.UI;
 
 public class BackgroundStyleManager : MonoBehaviour
 {
-    public static BackgroundStyleManager Instance;
+    public static BackgroundStyleManager instance;
 
     [SerializeField] int[] bgStyleData; // {배경색상, 배경패턴, 냉장고스킨}
+
     [SerializeField] SpriteRenderer background;
+
     [SerializeField] int colorIndex;
     Color color;
     string[] colorArray = {"#F5DAD4", "#FCF9D2", "#C6D8CA", "#E6D4ED", "#E8FED2", "#DCDCDC", "#1E1E1E", "#272B43", "#541D17"};
 
     private void Awake()
     {
-        if (Instance == null)
+        if (instance == null)
         {
-            Instance = this;
+            instance = this;
             DontDestroyOnLoad(gameObject);
         }
         else
