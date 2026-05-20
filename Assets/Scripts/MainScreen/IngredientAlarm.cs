@@ -6,7 +6,7 @@ using UnityEngine.XR;
 public class IngredientAlarm : MonoBehaviour
 {
     [SerializeField] CharacterData characterData;
-    IngredientGenerator ingredientGenerator;
+    [SerializeField] IngredientGenerator ingredientGenerator;
     public GameObject alarmIcon;
 
     // Start is called before the first frame update

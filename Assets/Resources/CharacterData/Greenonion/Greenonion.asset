@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad46552081bd63f4c97c4c633229ce25, type: 3}
+  m_Name: Greenonion
+  m_EditorClassIdentifier: 
+  ID: 1009
+  characterName: "\uD30C"
+  ingredientName: "\uD30C"
+  rarity: 3
+  defaultCooltime: 0
+  defaultMaxAccount: 0
+  characterPrefab: {fileID: 3947573192174215126, guid: 638548827485e95469eada50695fa3df, type: 3}
+  iconPrefab: {fileID: 2409999659000625016, guid: 7978ecb84f487d541835b5dd7e23cff9, type: 3}

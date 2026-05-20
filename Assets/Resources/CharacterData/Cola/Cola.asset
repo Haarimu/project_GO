@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad46552081bd63f4c97c4c633229ce25, type: 3}
+  m_Name: Cola
+  m_EditorClassIdentifier: 
+  ID: 8
+  characterName: "\uCF5C\uB77C"
+  ingredientName: "\uCF5C\uB77C"
+  rarity: 0
+  defaultCooltime: 10
+  defaultMaxAccount: 10
+  characterPrefab: {fileID: 4461036610566892373, guid: c7444140b7beee944b851e4969e1d96d, type: 3}
+  iconPrefab: {fileID: 8154377180684324062, guid: b8e4cb05c5c439a49a432c3d111a4333, type: 3}
