@@ -9,5 +9,5 @@ using UnityEngine;
 public class dishData : ScriptableObject
 {
     public ItemData item;
-    bool isMade;
+    public bool isMade;
 }

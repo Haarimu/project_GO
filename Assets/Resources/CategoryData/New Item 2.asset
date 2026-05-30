@@ -14,14 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   catagoryName: "\uC138\uBC88\uC9F8 \uCE74\uD14C\uACE0\uB9AC"
   dishes:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 934fb90bc02dc664e8c29f281c98a225, type: 2}
   rewards: []

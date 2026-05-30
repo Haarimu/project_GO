@@ -12,12 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1085fcc2456dcaf4aa8fbb1d28dc7c6a, type: 3}
   m_Name: New Item
   m_EditorClassIdentifier: 
-  itemName: test
-  description: desription
-  icon: {fileID: 21300000, guid: 842f1a39abd60c14abc27b6befda2cc4, type: 3}
-  count: 0
-  ingredients:
-  - item: {fileID: 11400000, guid: d3ef0cbe647042d4e9618b854ed4ec4e, type: 2}
-    count: 1
-  - item: {fileID: 11400000, guid: 00bc91fc9692f0a4b9a45a46264336e9, type: 2}
-    count: 2
+  item: {fileID: 11400000, guid: d3ef0cbe647042d4e9618b854ed4ec4e, type: 2}
+  isMade: 0

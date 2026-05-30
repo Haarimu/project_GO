@@ -18,5 +18,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 24fb6abdd4909b94f8ffff8ea2f212b6, type: 2}
   - {fileID: 11400000, guid: 25952678472b3e544a1d841475e1e063, type: 2}
   - {fileID: 11400000, guid: 934fb90bc02dc664e8c29f281c98a225, type: 2}
-  - {fileID: 0}
   rewards: []
