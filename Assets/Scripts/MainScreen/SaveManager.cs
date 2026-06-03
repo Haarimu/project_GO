@@ -59,7 +59,8 @@ public class SaveManager : MonoBehaviour
 
         data.IngredientList = ingredientStorage.SaveData();
         data.bgStyleData = backgroundStyleManager.SaveData();
-        data.fridgeData = fridgeManager.SaveData();
+        data.fridgeData = fridgeManager.SaveFridgeData();
+        data.charNameAndPosList = fridgeManager.SaveCharNameAndPosData();
 
         string json = JsonUtility.ToJson(data);
         File.WriteAllText(path, json);
@@ -83,7 +84,8 @@ public class SaveManager : MonoBehaviour
 
         ingredientStorage.LoadData(data.IngredientList);
         backgroundStyleManager.LoadData(data.bgStyleData);
-        fridgeManager.LoadData(data.fridgeData);
+        fridgeManager.LoadFridgeData(data.fridgeData);
+        fridgeManager.LoadCharNameAndPosData(data.charNameAndPosList);
 
         Debug.Log("세이브 파일 불러오기 완료");
     }
@@ -97,6 +99,6 @@ public class SaveManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 }

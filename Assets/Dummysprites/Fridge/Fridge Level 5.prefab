@@ -507,7 +507,7 @@ GameObject:
   - component: {fileID: 3768829674146444571}
   - component: {fileID: 3777352350925521387}
   m_Layer: 0
-  m_Name: Zone 5_
+  m_Name: Zone 5
   m_TagString: zone 5
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -829,7 +829,7 @@ GameObject:
   - component: {fileID: 4511504865261228182}
   - component: {fileID: 4584886253282109554}
   m_Layer: 0
-  m_Name: Zone 3_
+  m_Name: Zone 3
   m_TagString: zone 3
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -991,7 +991,7 @@ GameObject:
   - component: {fileID: 1220449600517697766}
   - component: {fileID: 1159001874830180142}
   m_Layer: 0
-  m_Name: Zone 1_
+  m_Name: Zone 1
   m_TagString: zone 1
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1621,8 +1621,8 @@ GameObject:
   - component: {fileID: 5657030984436667938}
   - component: {fileID: 1569743809556923449}
   m_Layer: 0
-  m_Name: Zone 2_
-  m_TagString: 'zone 2 '
+  m_Name: Zone 2
+  m_TagString: zone 2
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2097,7 +2097,7 @@ GameObject:
   - component: {fileID: 4947392499263668139}
   - component: {fileID: 625653493520801652}
   m_Layer: 0
-  m_Name: Zone 4_
+  m_Name: Zone 4
   m_TagString: zone 4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

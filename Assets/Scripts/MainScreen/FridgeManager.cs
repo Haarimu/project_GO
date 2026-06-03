@@ -8,6 +8,18 @@ using UnityEngine.UI;
 using Quaternion = UnityEngine.Quaternion;
 using Vector3 = UnityEngine.Vector3;
 
+[System.Serializable]
+public class CharNameAndPos
+{
+    public string name;
+    public string pos;
+
+    public CharNameAndPos(string name, string pos)  // 생성자
+    {
+        this.name = name;
+        this.pos = pos;
+    }
+}
 
 public class FridgeManager : MonoBehaviour
 {
@@ -30,7 +42,8 @@ public class FridgeManager : MonoBehaviour
     public GameObject fridge_11;
     public GameObject fridge_12;
 
-    [SerializeField] Dictionary<string, string> charNameAndPos = new Dictionary<string, string>(); // {캐릭터 이름, 냉장고 위치}
+    public List<CharNameAndPos> charNameAndPosList = new List<CharNameAndPos>();
+    //[SerializeField] Dictionary<string, string> charNameAndPos = new Dictionary<string, string>(); // {캐릭터 이름, 냉장고 위치}
 
     private void Awake()
     {
@@ -53,9 +66,10 @@ public class FridgeManager : MonoBehaviour
                                   "Banana", "KimchiFriedRice", "Bread", "Rice", "Jinmichae", "Icecream", "CheddarCheese", "StrawberryJam", "ShrimpFriedRice", "Noodle",
                                   "FrozenBerry", "Meatball", "FrozenFishCutlet", "Ham", "StarCandy", "Nuts", "Nacho", "Lobster", "Chocolate", "Cookie"};
 
-        foreach (string name in allCharacters)  // 위 allCharacters 배열의 요소들을 charNameAndPos에 넣어줌
+        for (int i = 0; i < allCharacters.Length; i++)  // 위 allCharacters 배열의 요소들을 charNameAndPos에 넣어줌
         {
-            charNameAndPos.Add(name, null);
+            CharNameAndPos e = new CharNameAndPos(allCharacters[i], null);
+            charNameAndPosList.Add(e);
         }
     }
 
@@ -113,50 +127,75 @@ public class FridgeManager : MonoBehaviour
         }
 
         fridgeInstantiate();
-
-        keepCharPos();
     }
 
     public void findCharPosition()
     {
-        foreach (string name in new List<string>(charNameAndPos.Keys))
+        foreach (CharNameAndPos element in charNameAndPosList)
         {
-            GameObject charPrefab = GameObject.Find(name); // !! 프리팹 Instantiate로 생성 시, 오브젝트 이름 뒤에 (Clone) 붙는 경우 추후에 처리하기 !!
+            GameObject charPrefab = GameObject.Find(element.name) ?? GameObject.Find(element.name + "(Clone)");
 
             if (charPrefab == null)
             {
-                Debug.Log($"{name} 프리팹 찾기 실패");
-                charNameAndPos[name] = null;
+                //Debug.Log($"{name} 프리팹 찾기 실패");
+                element.pos = null;
                 continue;
             }
 
             if (charPrefab.transform.parent == null)
             {
-                Debug.Log($"{name}의 부모 오브젝트 없음");
-                charNameAndPos[name] = null;
+                //Debug.Log($"{name}의 부모 오브젝트 없음");
+                element.pos = null;
                 continue;
             }
 
             string pos = charPrefab.transform.parent.tag;
-            charNameAndPos[name] = pos;
+            element.pos = pos;
+
         }
     }
 
     public void keepCharPos()
     {
-        foreach (string name in new List<string>(charNameAndPos.Keys))
+        foreach (CharNameAndPos element in charNameAndPosList)
         {
-            if (charNameAndPos[name] == null)
+            if (element.pos == null || element.pos == "")
             {
-                Debug.Log($"{name}은 이전에 배치되지 않았음");
+                //Debug.Log($"{element.name}은 이전에 배치되지 않았음");
                 continue;
             }
 
-            Debug.Log($"{name} : {charNameAndPos[name]}");
+            //Debug.Log($"{element.name} : {element.pos}");
 
-            GameObject charPrefab = Resources.Load<GameObject>($"CharacterData/{name}/{name}");
-            GameObject zone = GameObject.FindWithTag(charNameAndPos[name]);
-            Debug.Log(zone.name);
+            GameObject charPrefab = Resources.Load<GameObject>($"CharacterData/{element.name}/{element.name}");
+
+            // 냉장고 레벨별 캐릭터 배치 예외 상황 처리
+            GameObject zone = GameObject.FindWithTag(element.pos); 
+
+            if (fridgeData[0] == 10)
+            {
+                if (element.pos == "zone 4")
+                {
+                    zone = GameObject.FindWithTag("zone 2");
+                } 
+                else if (element.pos == "zone 9")
+                {
+                    zone = GameObject.FindWithTag("zone 6");
+                }
+            } 
+            else if (fridgeData[0] == 11)
+            {
+                if (element.pos == "zone 2")
+                {
+                    zone = GameObject.FindWithTag("zone 1");
+                }
+                else if (element.pos == "zone 13" || element.pos == "zone 14")
+                {
+                    zone = GameObject.FindWithTag("zone 11");
+                }
+            } 
+
+            //Debug.Log(zone.name);
 
             GameObject newCharPrefab = Instantiate(charPrefab);
             newCharPrefab.transform.SetParent(zone.transform, false);
@@ -164,7 +203,7 @@ public class FridgeManager : MonoBehaviour
             newCharPrefab.transform.localRotation = Quaternion.identity;
             newCharPrefab.transform.localScale = new Vector3(0.2f, 0.2f, 1);
 
-            Debug.Log(newCharPrefab.name);
+            //Debug.Log(newCharPrefab.name);
         }
     }
 
@@ -208,17 +247,31 @@ public class FridgeManager : MonoBehaviour
             Instantiate(fridges[level - 1], vector, Quaternion.identity);
         }
 
+        keepCharPos();
+
         Debug.Log("냉장고 불러오기 완료");
     }
 
-    public int[] SaveData()
+    public int[] SaveFridgeData()
     {
         return fridgeData;
     }
 
-    public void LoadData(int[] loadData)
+    public List<CharNameAndPos> SaveCharNameAndPosData()
+    {
+        findCharPosition();
+        return charNameAndPosList;
+    }
+
+    public void LoadFridgeData(int[] loadData)
     {
         fridgeData = loadData;
+        fridgeInstantiate();
+    }
+
+    public void LoadCharNameAndPosData(List<CharNameAndPos> loadData)
+    {
+        charNameAndPosList = loadData;
         fridgeInstantiate();
     }
 

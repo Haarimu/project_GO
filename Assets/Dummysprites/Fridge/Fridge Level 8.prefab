@@ -1165,7 +1165,7 @@ GameObject:
   - component: {fileID: 364338757447622492}
   m_Layer: 0
   m_Name: Zone 2
-  m_TagString: 'zone 2 '
+  m_TagString: zone 2
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

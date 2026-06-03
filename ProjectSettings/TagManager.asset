@@ -7,7 +7,6 @@ TagManager:
   - fridge
   - background
   - zone 1
-  - 'zone 2 '
   - zone 3
   - zone 4
   - zone 5
@@ -26,6 +25,8 @@ TagManager:
   - zone 18
   - zone 19
   - zone 20
+  - zone 2
+  - 'zone 2 '
   layers:
   - Default
   - TransparentFX
