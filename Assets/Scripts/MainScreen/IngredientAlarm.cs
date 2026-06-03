@@ -13,7 +13,8 @@ public class IngredientAlarm : MonoBehaviour
     void Start()
     {
         alarmIcon.SetActive(true);
-        ingredientGenerator = GameObject.Find(characterData.name).GetComponent<IngredientGenerator>();
+        GameObject character = GameObject.Find(characterData.name) ?? GameObject.Find(characterData.name + "(Clone)");
+        ingredientGenerator = character.GetComponent<IngredientGenerator>();
     }
 
     // Update is called once per frame

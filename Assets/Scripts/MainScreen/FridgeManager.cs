@@ -168,6 +168,7 @@ public class FridgeManager : MonoBehaviour
             //Debug.Log($"{element.name} : {element.pos}");
 
             GameObject charPrefab = Resources.Load<GameObject>($"CharacterData/{element.name}/{element.name}");
+            GameObject iconPrefab = Resources.Load<GameObject>($"CharacterData/{element.name}/{"Icon_" + element.name}");
 
             // 냉장고 레벨별 캐릭터 배치 예외 상황 처리
             GameObject zone = GameObject.FindWithTag(element.pos); 
@@ -202,6 +203,26 @@ public class FridgeManager : MonoBehaviour
             newCharPrefab.transform.localPosition = new Vector3(0, -0.1f, 0);
             newCharPrefab.transform.localRotation = Quaternion.identity;
             newCharPrefab.transform.localScale = new Vector3(0.2f, 0.2f, 1);
+
+            GameObject newIconPrefab = Instantiate(iconPrefab);
+            string colliderName = "Collider " + zone.tag.Split(' ')[1];
+            GameObject collider = GameObject.Find(colliderName);
+            foreach (Transform slot in collider.transform)
+            {
+                Debug.Log(slot.name);
+
+                if (slot.childCount == 0)
+                {
+                    // slot 자식으로 아이콘 배치하기
+                    newIconPrefab.transform.SetParent(slot, false);
+                    newIconPrefab.transform.localPosition = new Vector3(0, 0, 0);
+                    newIconPrefab.transform.localRotation = Quaternion.identity;
+                    newIconPrefab.transform.localScale = new Vector3(0.7f, 0.7f, 1);
+                    break;
+                } 
+                
+            }
+
 
             //Debug.Log(newCharPrefab.name);
         }
