@@ -16,6 +16,8 @@ public class BackgroundStyleManager : MonoBehaviour
     Color color;
     string[] colorArray = {"#F5DAD4", "#FCF9D2", "#C6D8CA", "#E6D4ED", "#E8FED2", "#DCDCDC", "#1E1E1E", "#272B43", "#541D17"};
 
+    [SerializeField] Button colorChangeBtn;
+
     private void Awake()
     {
         if (instance == null)
@@ -48,9 +50,11 @@ public class BackgroundStyleManager : MonoBehaviour
             background = GameObject.FindWithTag("background").GetComponent<SpriteRenderer>();
 
             // 씬 이동하면 버튼이랑 스크립트 연결이 끊겨서 작성한 코드
-            Button button = GameObject.Find("BackgroundTestButton").GetComponent<Button>(); 
-            button.onClick.RemoveAllListeners();
-            button.onClick.AddListener(ColorChange);
+            GameObject canvas = GameObject.Find("Canvas");
+
+            colorChangeBtn = canvas.transform.Find("ColorChangeButton").gameObject.GetComponent<Button>();
+            colorChangeBtn.onClick.RemoveAllListeners();
+            colorChangeBtn.onClick.AddListener(ColorChange);
 
             ApplyBackground();
         }

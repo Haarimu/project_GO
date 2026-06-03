@@ -43,7 +43,13 @@ public class FridgeManager : MonoBehaviour
     public GameObject fridge_12;
 
     public List<CharNameAndPos> charNameAndPosList = new List<CharNameAndPos>();
-    //[SerializeField] Dictionary<string, string> charNameAndPos = new Dictionary<string, string>(); // {캐릭터 이름, 냉장고 위치}
+
+    [SerializeField] Button fridgeTapBtn;
+    [SerializeField] Button skinManageBtn;
+    [SerializeField] Button backgroundManageBtn;
+
+    [SerializeField] Sprite tapOn;
+    [SerializeField] Sprite tapOff;
 
     private void Awake()
     {
@@ -90,9 +96,18 @@ public class FridgeManager : MonoBehaviour
         if (sceneName == "MainScreen" && !isFirstCall)  // !isFirstCall : 맨처음 게임 시작 시에는 호출X. Load()와 겹쳐서 냉장고 2개 생성됨
         {
             // 씬 이동하면 버튼이랑 스크립트 연결이 끊겨서 작성한 코드
-            Button button = GameObject.Find("LevelUpTestButton").GetComponent<Button>();
-            button.onClick.RemoveAllListeners();
-            button.onClick.AddListener(levelUp);
+            Button levelUpTestBtn = GameObject.Find("LevelUpTestButton").GetComponent<Button>();
+            levelUpTestBtn.onClick.RemoveAllListeners();
+            levelUpTestBtn.onClick.AddListener(levelUp);
+
+            fridgeTapBtn = GameObject.Find("FridgeTapButton").GetComponent<Button>();
+            fridgeTapBtn.onClick.RemoveAllListeners();
+            fridgeTapBtn.onClick.AddListener(fridgeTapButtonClick);
+
+            GameObject canvas = GameObject.Find("Canvas");
+
+            skinManageBtn = canvas.transform.Find("SkinManageButton").gameObject.GetComponent<Button>();
+            backgroundManageBtn = canvas.transform.Find("BackgroundManageButton").gameObject.GetComponent<Button>();
 
             fridgeInstantiate();
         }
@@ -111,6 +126,12 @@ public class FridgeManager : MonoBehaviour
     public void levelUp()
     {
         findCharPosition();
+
+        if (fridgeData == null)
+        {
+            fridgeData = new int[1];
+            fridgeData[0] = 1;
+        }
 
         int level = fridgeData[0];
 
@@ -165,8 +186,6 @@ public class FridgeManager : MonoBehaviour
                 continue;
             }
 
-            //Debug.Log($"{element.name} : {element.pos}");
-
             GameObject charPrefab = Resources.Load<GameObject>($"CharacterData/{element.name}/{element.name}");
             GameObject iconPrefab = Resources.Load<GameObject>($"CharacterData/{element.name}/{"Icon_" + element.name}");
 
@@ -196,8 +215,6 @@ public class FridgeManager : MonoBehaviour
                 }
             } 
 
-            //Debug.Log(zone.name);
-
             GameObject newCharPrefab = Instantiate(charPrefab);
             newCharPrefab.transform.SetParent(zone.transform, false);
             newCharPrefab.transform.localPosition = new Vector3(0, -0.1f, 0);
@@ -209,22 +226,15 @@ public class FridgeManager : MonoBehaviour
             GameObject collider = GameObject.Find(colliderName);
             foreach (Transform slot in collider.transform)
             {
-                Debug.Log(slot.name);
-
                 if (slot.childCount == 0)
                 {
-                    // slot 자식으로 아이콘 배치하기
                     newIconPrefab.transform.SetParent(slot, false);
                     newIconPrefab.transform.localPosition = new Vector3(0, 0, 0);
                     newIconPrefab.transform.localRotation = Quaternion.identity;
                     newIconPrefab.transform.localScale = new Vector3(0.7f, 0.7f, 1);
                     break;
-                } 
-                
+                }  
             }
-
-
-            //Debug.Log(newCharPrefab.name);
         }
     }
 
@@ -254,15 +264,15 @@ public class FridgeManager : MonoBehaviour
             }
             else if (level >= 6)
             {
-                vector = new Vector3(-0.5f, 0.2f, 0);
+                vector = new Vector3(-0.5f, 0.4f, 0);
             }
             else if (level >= 4)
             {
-                vector = new Vector3(-0.5f, 0.3f, 0);
+                vector = new Vector3(-0.5f, 0.5f, 0);
             }
             else
             {
-                vector = new Vector3(-0.5f, 1, 0);
+                vector = new Vector3(-0.5f, 1.5f, 0);
             }
 
             Instantiate(fridges[level - 1], vector, Quaternion.identity);
@@ -271,6 +281,30 @@ public class FridgeManager : MonoBehaviour
         keepCharPos();
 
         Debug.Log("냉장고 불러오기 완료");
+    }
+
+    public void fridgeTapButtonClick()
+    {
+        Debug.Log("탭 버튼");
+        
+        if (!skinManageBtn.gameObject.activeSelf && !backgroundManageBtn.gameObject.activeSelf)
+        {
+            skinManageBtn.gameObject.SetActive(true);
+            backgroundManageBtn.gameObject.SetActive(true);
+
+            //RectTransform rect = fridgeTapBtn.GetComponent<RectTransform>();
+            //rect.sizeDelta = new Vector3(rect.sizeDelta.x, 320);
+            //fridgeTapBtn.image.sprite = tapOn;
+        }
+        else
+        {
+            skinManageBtn.gameObject.SetActive(false);
+            backgroundManageBtn.gameObject.SetActive(false);
+
+            //RectTransform rect = fridgeTapBtn.GetComponent<RectTransform>();
+            //rect.sizeDelta = new Vector3(rect.sizeDelta.x, 254);
+            //fridgeTapBtn.image.sprite = tapOff;
+        }
     }
 
     public int[] SaveFridgeData()

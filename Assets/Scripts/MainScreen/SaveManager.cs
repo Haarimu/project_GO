@@ -71,6 +71,8 @@ public class SaveManager : MonoBehaviour
         if (!File.Exists(path))
         {
             Debug.Log("세이브 파일이 존재하지 않습니다.");
+            Save();
+            Debug.Log("첫 세이브 파일 생성");
             return;
         }
 
