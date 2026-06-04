@@ -479,6 +479,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59493babc21cf944f82d88e5d97eba3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mileageText: {fileID: 0}
 --- !u!4 &526990642
 Transform:
   m_ObjectHideFlags: 0
@@ -525,6 +526,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59493babc21cf944f82d88e5d97eba3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mileageText: {fileID: 0}
 --- !u!114 &570427672
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -611,8 +613,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 500, y: -837}
-  m_SizeDelta: {x: 597.6121, y: 281.9026}
+  m_AnchoredPosition: {x: 162, y: -658}
+  m_SizeDelta: {x: 481.0078, y: 219.7136}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1313993653
 MonoBehaviour:

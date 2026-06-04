@@ -22,13 +22,11 @@ public class GachaManager : MonoBehaviour
     [Header("새로 추가된 영상 설정")]
     public VideoPlayer gachaVideoPlayer; 
     public RawImage videoDisplay;     
-    
-    [Header("영상 클립들 (5개)")]
-    public VideoClip clip_1_3Star;    
-    public VideoClip clip_1_4Star;      
-    public VideoClip clip_1_5Star;      
-    public VideoClip clip_10_4Star;     
-    public VideoClip clip_10_5Star;     
+
+    [Header("대기 영상 클립들 (3가지)")]
+    public VideoClip clip_Wait_3Star;    // 3성 결과일 때의 안 열린 박스
+    public VideoClip clip_Wait_4Star;    // 4성 결과일 때의 안 열린 박스
+    public VideoClip clip_Wait_5Star;    // 5성 결과일 때의 안 열린 박스
 
     private int mileage = 0;
     private int fourStarStack = 0;
@@ -36,37 +34,64 @@ public class GachaManager : MonoBehaviour
     private int ticket = 0;
     private HashSet<string> ownedCharacters = new HashSet<string>();
 
-    // --- 비디오 재생 공통 코루틴 ---
-    IEnumerator PlayGachaVideo(VideoClip clip, System.Action onVideoEnd)
+    // 스와이프 및 연출 상태 제어용 변수
+    private Vector2 touchStartPos;
+    private Vector2 touchEndPos;
+    private bool isWaitingForSwipe = false;
+    private bool isTenDraw = false;
+    private CharacterData singleResult;
+    private List<CharacterData> tenResults;
+    private string savedResultLog;
+    private float lastClickTime = 0f;
+    private const float DOUBLE_CLICK_TIME = 0.3f; 
+    private bool isSkipTriggered = false;
+
+   
+    IEnumerator PlayGachaWaitVideo(VideoClip clip, System.Action onSwipeSuccess)
     {
         if (clip == null)
         {
-            onVideoEnd?.Invoke();
+            onSwipeSuccess?.Invoke();
             yield break;
         }
 
-        videoDisplay.gameObject.SetActive(true);
+    
+        isSkipTriggered = false;
+
+        videoDisplay.gameObject.SetActive(false); 
         gachaVideoPlayer.clip = clip;
+        gachaVideoPlayer.isLooping = true; 
         gachaVideoPlayer.Prepare();
 
         while (!gachaVideoPlayer.isPrepared) yield return null;
 
         gachaVideoPlayer.Play();
+        yield return null;
+        videoDisplay.gameObject.SetActive(true);
 
-        // 영상 재생 (클릭 시 스킵 가능)
-        double duration = gachaVideoPlayer.length;
-        double time = 0;
-        while (time < duration)
+        isWaitingForSwipe = true;
+        isSkipTriggered = false;
+
+    
+        while (isWaitingForSwipe && !isSkipTriggered)
         {
-            time += Time.deltaTime;
-            if (Input.GetMouseButtonDown(0)) break; // 클릭 시 스킵
             yield return null;
         }
+
+        isWaitingForSwipe = false;
 
         gachaVideoPlayer.Stop();
         videoDisplay.gameObject.SetActive(false);
         
-        onVideoEnd?.Invoke(); // 영상 종료 후 다음 단계 실행
+     
+        if (isSkipTriggered)
+        {
+            SkipToFinalResult();
+        }
+        else
+        {
+            onSwipeSuccess?.Invoke(); 
+        }
     }
 
     void UpdateMileageUI()
@@ -146,35 +171,37 @@ public class GachaManager : MonoBehaviour
     public void DrawOne()
     {
         if (!UseTicket(1)) return;
-        CharacterData result = GetRandomCharacter();
-        CheckDuplicate(result);
+        singleResult = GetRandomCharacter();
+        CheckDuplicate(singleResult);
 
-        if (result == null)
+        if (singleResult == null)
         {
             Debug.LogError("해당 등급 캐릭터가 없습니다.");
             return;
         }
 
-        // 1. 영상 결정
-        VideoClip targetClip = clip_1_3Star;
-        if (result.rarity == 4) targetClip = clip_1_4Star;
-        else if (result.rarity == 5) targetClip = clip_1_5Star;
+      
+        VideoClip targetClip = clip_Wait_3Star;
+        if (singleResult.rarity == 4) targetClip = clip_Wait_4Star;
+        else if (singleResult.rarity == 5) targetClip = clip_Wait_5Star;
 
-        // 2. 영상 먼저 재생
-        StartCoroutine(PlayGachaVideo(targetClip, () => {
-            // 3. 영상 끝난 후 로그 출력 및 컷신/결과 표시
-            Debug.Log($"[{result.rarity}성] {result.characterName}");
+        isTenDraw = false;
 
-            if (result.rarity == 5 && fiveStarCutscene != null)
+        
+        StartCoroutine(PlayGachaWaitVideo(targetClip, () => {
+          
+            Debug.Log($"[{singleResult.rarity}성] {singleResult.characterName}");
+
+            if (singleResult.rarity == 5 && fiveStarCutscene != null)
             {
                 fiveStarCutscene.SetActive(true);
-                StartCoroutine(ShowOneAfterCutscene(result));
+                StartCoroutine(ShowOneAfterCutscene(singleResult));
             }
             else
             {
                 ClearCards();
                 resultPanel.SetActive(true);
-                CreateCard(result);
+                CreateCard(singleResult);
             }
         }));
     }
@@ -182,10 +209,10 @@ public class GachaManager : MonoBehaviour
     public void DrawTen()
     {
         if (!UseTicket(10)) return;
-        List<CharacterData> results = new List<CharacterData>();
+        tenResults = new List<CharacterData>();
         bool hasFourStar = false;
         bool hasFiveStar = false;
-        string resultLog = "===== 10연차 결과 =====\n";
+        savedResultLog = "===== 10연차 결과 =====\n";
 
         for (int i = 0; i < 10; i++)
         {
@@ -193,8 +220,8 @@ public class GachaManager : MonoBehaviour
             CheckDuplicate(result);
             if (result == null) continue;
 
-            results.Add(result);
-            resultLog += $"{i + 1}번째: {result.rarity}성 {result.characterName} | 4★:{fourStarStack} | 5★:{fiveStarStack}\n";
+            tenResults.Add(result);
+            savedResultLog += $"{i + 1}번째: {result.rarity}성 {result.characterName} | 4★:{fourStarStack} | 5★:{fiveStarStack}\n";
 
             if (result.rarity >= 4) hasFourStar = true;
             if (result.rarity == 5) hasFiveStar = true;
@@ -203,32 +230,127 @@ public class GachaManager : MonoBehaviour
         if (!hasFourStar)
         {
             CharacterData guaranteed = GetRandomCharacterByRarity(4);
-            resultLog += ">> 4성 보장 발동!\n";
-            resultLog += $"보장 캐릭터: {guaranteed.characterName}\n";
-            results.Add(guaranteed);
+            savedResultLog += ">> 4성 보장 발동!\n";
+            savedResultLog += $"보장 캐릭터: {guaranteed.characterName}\n";
+            tenResults.Add(guaranteed);
+            if (guaranteed.rarity == 5) hasFiveStar = true;
         }
-        resultLog += "====================";
+        savedResultLog += "====================";
 
-        // 1. 영상 결정
-        VideoClip targetClip = hasFiveStar ? clip_10_5Star : clip_10_4Star;
+    
+        VideoClip targetClip = hasFiveStar ? clip_Wait_5Star : clip_Wait_4Star;
 
-        // 2. 영상 먼저 재생
-        StartCoroutine(PlayGachaVideo(targetClip, () => {
-            // 3. 영상 끝난 후 로그 출력 및 컷신/결과 표시
-            Debug.Log(resultLog);
+        isTenDraw = true;
+
+        
+        StartCoroutine(PlayGachaWaitVideo(targetClip, () => {
+          
+            Debug.Log(savedResultLog);
 
             if (hasFiveStar && fiveStarCutscene != null)
             {
                 fiveStarCutscene.SetActive(true);
-                StartCoroutine(ShowTenAfterCutscene(results));
+                StartCoroutine(ShowTenAfterCutscene(tenResults));
             }
             else
             {
                 ClearCards();
                 resultPanel.SetActive(true);
-                foreach (var r in results) CreateCard(r);
+                foreach (var r in tenResults) CreateCard(r);
             }
         }));
+    }
+
+   
+    void Update()
+    {
+        if (!isWaitingForSwipe && (fiveStarCutscene == null || !fiveStarCutscene.activeSelf)) return;
+
+        if (Input.GetMouseButtonDown(0))
+        {
+            float timeSinceLastClick = Time.time - lastClickTime;
+            if (timeSinceLastClick <= DOUBLE_CLICK_TIME)
+            {
+                Debug.Log("더블 탭 감지! 즉시 스킵 실행");
+                isSkipTriggered = true;
+                
+                if (fiveStarCutscene != null && fiveStarCutscene.activeSelf)
+                {
+                    SkipToFinalResult();
+                }
+                return;
+            }
+            lastClickTime = Time.time;
+        }
+        
+        if (!isWaitingForSwipe) return;
+
+        if (Input.GetMouseButtonDown(0))
+        {
+            touchStartPos = Input.mousePosition;
+        }
+        if (Input.GetMouseButtonUp(0))
+        {
+            touchEndPos = Input.mousePosition;
+            CheckSwipeGesture(); 
+        }
+
+   
+        if (Input.touchCount > 0)
+        {
+            Touch touch = Input.GetTouch(0);
+            
+            if (touch.phase == TouchPhase.Began)
+            {
+                touchStartPos = touch.position;
+            }
+            if (touch.phase == TouchPhase.Ended)
+            {
+                touchEndPos = touch.position;
+                CheckSwipeGesture();
+            }
+        }
+    } 
+
+  
+    void SkipToFinalResult()
+    {
+        isWaitingForSwipe = false;
+        StopAllCoroutines(); 
+        
+        gachaVideoPlayer.Stop();
+        videoDisplay.gameObject.SetActive(false);
+        if (fiveStarCutscene != null) fiveStarCutscene.SetActive(false);
+
+        ClearCards();
+        resultPanel.SetActive(true);
+
+     
+        if (tenResults != null && tenResults.Count > 0)
+        {
+            Debug.Log(savedResultLog);
+            foreach (var r in tenResults) CreateCard(r);
+        }
+        else if (singleResult != null)
+        {
+            Debug.Log($"[{singleResult.rarity}성] {singleResult.characterName}");
+            CreateCard(singleResult);
+        }
+    }
+
+    
+    void CheckSwipeGesture()
+    {
+        Vector2 swipeData = touchEndPos - touchStartPos;
+
+     
+        if (swipeData.magnitude < 100f) return;
+
+
+        if (swipeData.y > 50f || swipeData.x > 50f)
+        {
+            isWaitingForSwipe = false; 
+        }
     }
 
     public void CloseResult() => resultPanel.SetActive(false);
@@ -263,7 +385,6 @@ public class GachaManager : MonoBehaviour
         return candidates[Random.Range(0, candidates.Count)];
     }
 
-    // --- 기존 컷신 코루틴들 ---
     IEnumerator ShowOneAfterCutscene(CharacterData result)
     {
         yield return new WaitForSeconds(3f);
