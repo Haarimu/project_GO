@@ -16,7 +16,7 @@ MonoBehaviour:
   characterName: "\uC591\uD30C"
   ingredientName: "\uC591\uD30C"
   rarity: 0
-  defaultCooltime: 0
-  defaultMaxAccount: 0
+  defaultCooltime: 5
+  defaultMaxAccount: 5
   characterPrefab: {fileID: 3947573192174215126, guid: a47437cc0fd812f498c2d409d3f73894, type: 3}
   iconPrefab: {fileID: 2409999659000625016, guid: 4181835691a85764680a0ccd1975312e, type: 3}

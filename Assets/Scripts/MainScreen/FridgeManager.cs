@@ -192,28 +192,17 @@ public class FridgeManager : MonoBehaviour
             // 냉장고 레벨별 캐릭터 배치 예외 상황 처리
             GameObject zone = GameObject.FindWithTag(element.pos); 
 
-            if (fridgeData[0] == 10)
+            if (fridgeData[0] == 9)
             {
-                if (element.pos == "zone 4")
+                if (element.pos == "zone 4" || element.pos == "zone 5")
                 {
-                    zone = GameObject.FindWithTag("zone 2");
+                    zone = GameObject.FindWithTag("zone 4");
                 } 
-                else if (element.pos == "zone 9")
+                else if (element.pos == "zone 6" || element.pos == "zone 9")
                 {
-                    zone = GameObject.FindWithTag("zone 6");
+                    zone = GameObject.FindWithTag("zone 5");
                 }
-            } 
-            else if (fridgeData[0] == 11)
-            {
-                if (element.pos == "zone 2")
-                {
-                    zone = GameObject.FindWithTag("zone 1");
-                }
-                else if (element.pos == "zone 13" || element.pos == "zone 14")
-                {
-                    zone = GameObject.FindWithTag("zone 11");
-                }
-            } 
+            }  
 
             GameObject newCharPrefab = Instantiate(charPrefab);
             newCharPrefab.transform.SetParent(zone.transform, false);

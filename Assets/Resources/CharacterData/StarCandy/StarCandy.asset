@@ -16,7 +16,7 @@ MonoBehaviour:
   characterName: "\uBCC4\uC0AC\uD0D5"
   ingredientName: "\uC124\uD0D5"
   rarity: 0
-  defaultCooltime: 0
-  defaultMaxAccount: 0
+  defaultCooltime: 5
+  defaultMaxAccount: 5
   characterPrefab: {fileID: 3947573192174215126, guid: a9321db5c5c79c14298ba5c58900ff8b, type: 3}
   iconPrefab: {fileID: 2409999659000625016, guid: 1bd0be08602eaeb4095617e10263c638, type: 3}
