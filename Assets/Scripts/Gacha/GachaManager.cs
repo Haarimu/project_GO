@@ -24,9 +24,18 @@ public class GachaManager : MonoBehaviour
     public RawImage videoDisplay;     
 
     [Header("대기 영상 클립들 (3가지)")]
-    public VideoClip clip_Wait_3Star;    // 3성 결과일 때의 안 열린 박스
-    public VideoClip clip_Wait_4Star;    // 4성 결과일 때의 안 열린 박스
-    public VideoClip clip_Wait_5Star;    // 5성 결과일 때의 안 열린 박스
+    public VideoClip clip_Wait_3Star;    // 3성 결과일 때의 안 열린 박스 무한루프
+    public VideoClip clip_Wait_4Star;    // 4성 결과일 때의 안 열린 박스 무한루프
+    public VideoClip clip_Wait_5Star;    // 5성 결과일 때의 안 열린 박스 무한루프
+
+    [Header("박스 열리는 연출 영상 클립들 (3가지)")]
+    public VideoClip clip_Open_3Star;    // 3성 박스가 열리는 연출 영상 (1회 재생)
+    public VideoClip clip_Open_4Star;    // 4성 박스가 열리는 연출 영상 (1회 재생)
+    public VideoClip clip_Open_5Star;    // 5성 박스가 열리는 연출 영상 (1회 재생)
+
+    [Header("오디오 설정 (단일 소스)")]
+    public AudioSource audioSource;       // 효과음을 재생할 오디오 소스
+    public AudioClip sound_BoxOpen;       // [수정] 모든 등급 공통 박스 열기 효과음 (한 가지)
 
     private int mileage = 0;
     private int fourStarStack = 0;
@@ -46,8 +55,8 @@ public class GachaManager : MonoBehaviour
     private const float DOUBLE_CLICK_TIME = 0.3f; 
     private bool isSkipTriggered = false;
 
-   
-    IEnumerator PlayGachaWaitVideo(VideoClip clip, System.Action onSwipeSuccess)
+    // --- 1단계: 등급별 대기 영상 무한 루프 재생 코루틴 ---
+    IEnumerator PlayGachaWaitVideo(VideoClip clip, int rarity, System.Action onSwipeSuccess)
     {
         if (clip == null)
         {
@@ -55,7 +64,6 @@ public class GachaManager : MonoBehaviour
             yield break;
         }
 
-    
         isSkipTriggered = false;
 
         videoDisplay.gameObject.SetActive(false); 
@@ -70,9 +78,8 @@ public class GachaManager : MonoBehaviour
         videoDisplay.gameObject.SetActive(true);
 
         isWaitingForSwipe = true;
-        isSkipTriggered = false;
 
-    
+        // 유저가 밀어서 상자를 열 때까지 대기
         while (isWaitingForSwipe && !isSkipTriggered)
         {
             yield return null;
@@ -80,17 +87,83 @@ public class GachaManager : MonoBehaviour
 
         isWaitingForSwipe = false;
 
+        if (isSkipTriggered)
+        {
+            gachaVideoPlayer.Stop();
+            videoDisplay.gameObject.SetActive(false);
+            SkipToFinalResult();
+        }
+        else
+        {
+            // [포인트] 영상을 멈추거나 끄지 않습니다! 대기 영상은 이 아래에서도 계속 무한루프로 움직이고 있습니다.
+
+            // 등급에 맞는 '열리는 영상' 매칭
+            VideoClip openClip = clip_Open_3Star;
+            if (rarity == 4)       openClip = clip_Open_4Star;
+            else if (rarity == 5)  openClip = clip_Open_5Star;
+
+            // 영상이 계속 흘러가는 상태 그대로 위에 효과음을 얹어서 재생합니다.
+            if (audioSource != null && sound_BoxOpen != null)
+            {
+                audioSource.PlayOneShot(sound_BoxOpen);
+                
+                // 효과음이 끝날 때까지 대기 영상 상태를 그대로 유지하며 기다립니다.
+                float soundLength = sound_BoxOpen.length;
+                yield return new WaitForSeconds(soundLength); 
+            }
+
+            // 효과음이 완벽히 끝난 바로 지금! 첫 번째 영상을 끄고 두 번째 영상으로 넘어갑니다.
+            gachaVideoPlayer.Stop();
+            videoDisplay.gameObject.SetActive(false);
+
+            StartCoroutine(PlayGachaOpenVideo(openClip, onSwipeSuccess));
+        }
+    }
+
+    // --- 2단계: 박스 열리는 연출 영상 1회 재생 코루틴 ---
+    IEnumerator PlayGachaOpenVideo(VideoClip openClip, System.Action onOpenComplete)
+    {
+        if (openClip == null)
+        {
+            onOpenComplete?.Invoke();
+            yield break;
+        }
+
+        videoDisplay.gameObject.SetActive(false);
+        gachaVideoPlayer.clip = openClip;
+        gachaVideoPlayer.isLooping = false; 
+
+        // === 비디오 오디오를 GachaManager의 AudioSource로 전달하도록 설정 ===
+        if (audioSource != null)
+        {
+            gachaVideoPlayer.audioOutputMode = VideoAudioOutputMode.AudioSource;
+            gachaVideoPlayer.EnableAudioTrack(0, true);
+            gachaVideoPlayer.SetTargetAudioSource(0, audioSource);
+        }
+
+        gachaVideoPlayer.Prepare();
+        while (!gachaVideoPlayer.isPrepared) yield return null;
+
+        gachaVideoPlayer.Play();
+        yield return null;
+        videoDisplay.gameObject.SetActive(true);
+
+        // [수정] 억지 대기 시간(elapsed)을 삭제하고, 영상이 정상 재생 중일 때만 대기합니다.
+        while (gachaVideoPlayer.isPlaying && !isSkipTriggered)
+        {
+            yield return null;
+        }
+
         gachaVideoPlayer.Stop();
         videoDisplay.gameObject.SetActive(false);
-        
-     
+
         if (isSkipTriggered)
         {
             SkipToFinalResult();
         }
         else
         {
-            onSwipeSuccess?.Invoke(); 
+            onOpenComplete?.Invoke(); 
         }
     }
 
@@ -180,16 +253,15 @@ public class GachaManager : MonoBehaviour
             return;
         }
 
-      
         VideoClip targetClip = clip_Wait_3Star;
         if (singleResult.rarity == 4) targetClip = clip_Wait_4Star;
         else if (singleResult.rarity == 5) targetClip = clip_Wait_5Star;
 
         isTenDraw = false;
+        tenResults = null; // 단챠일 때는 연차 결과 리스트 초기화
 
-        
-        StartCoroutine(PlayGachaWaitVideo(targetClip, () => {
-          
+        // 두 번째 인자로 단챠 결과의 등급을 함께 전달합니다.
+        StartCoroutine(PlayGachaWaitVideo(targetClip, singleResult.rarity, () => {
             Debug.Log($"[{singleResult.rarity}성] {singleResult.characterName}");
 
             if (singleResult.rarity == 5 && fiveStarCutscene != null)
@@ -237,14 +309,13 @@ public class GachaManager : MonoBehaviour
         }
         savedResultLog += "====================";
 
-    
         VideoClip targetClip = hasFiveStar ? clip_Wait_5Star : clip_Wait_4Star;
+        int highestRarity = hasFiveStar ? 5 : 4;
 
         isTenDraw = true;
 
-        
-        StartCoroutine(PlayGachaWaitVideo(targetClip, () => {
-          
+        // 두 번째 인자로 10연차 최고 결과 등급을 함께 전달합니다.
+        StartCoroutine(PlayGachaWaitVideo(targetClip, highestRarity, () => {
             Debug.Log(savedResultLog);
 
             if (hasFiveStar && fiveStarCutscene != null)
@@ -261,11 +332,12 @@ public class GachaManager : MonoBehaviour
         }));
     }
 
-   
     void Update()
     {
-        if (!isWaitingForSwipe && (fiveStarCutscene == null || !fiveStarCutscene.activeSelf)) return;
+        // 비디오 대기 상태나 5성 컷신 연출 중이 아닐 때는 입력을 처리하지 않음
+        if (!isWaitingForSwipe && !gachaVideoPlayer.isPlaying && (fiveStarCutscene == null || !fiveStarCutscene.activeSelf)) return;
 
+        // --- 실시간 더블 탭 스킵 감지 ---
         if (Input.GetMouseButtonDown(0))
         {
             float timeSinceLastClick = Time.time - lastClickTime;
@@ -274,17 +346,17 @@ public class GachaManager : MonoBehaviour
                 Debug.Log("더블 탭 감지! 즉시 스킵 실행");
                 isSkipTriggered = true;
                 
-                if (fiveStarCutscene != null && fiveStarCutscene.activeSelf)
-                {
-                    SkipToFinalResult();
-                }
+                // 대기 영상 루프나 연출 영상, 혹은 5성 컷신이 켜져 있을 때 더블 탭하면 일괄 즉시 스킵 처리
+                SkipToFinalResult();
                 return;
             }
             lastClickTime = Time.time;
         }
         
+        // 스와이프 제스처는 '대기 영상 루프 상태'일 때만 체크합니다.
         if (!isWaitingForSwipe) return;
 
+        // PC 마우스 입력 감지
         if (Input.GetMouseButtonDown(0))
         {
             touchStartPos = Input.mousePosition;
@@ -295,7 +367,7 @@ public class GachaManager : MonoBehaviour
             CheckSwipeGesture(); 
         }
 
-   
+        // 모바일 터치 입력 감지
         if (Input.touchCount > 0)
         {
             Touch touch = Input.GetTouch(0);
@@ -310,13 +382,13 @@ public class GachaManager : MonoBehaviour
                 CheckSwipeGesture();
             }
         }
-    } 
+    }
 
-  
+    // --- 모든 연출을 완전 생략하고 결과창만 바로 세팅하는 스키퍼 함수 ---
     void SkipToFinalResult()
     {
         isWaitingForSwipe = false;
-        StopAllCoroutines(); 
+        StopAllCoroutines(); // 현재 돌고 있는 모든 연출 코루틴 중지
         
         gachaVideoPlayer.Stop();
         videoDisplay.gameObject.SetActive(false);
@@ -325,7 +397,7 @@ public class GachaManager : MonoBehaviour
         ClearCards();
         resultPanel.SetActive(true);
 
-     
+        // 연차 리스트 데이터가 있으면 10개 빌드, 없으면 단챠 빌드
         if (tenResults != null && tenResults.Count > 0)
         {
             Debug.Log(savedResultLog);
@@ -338,14 +410,11 @@ public class GachaManager : MonoBehaviour
         }
     }
 
-    
     void CheckSwipeGesture()
     {
         Vector2 swipeData = touchEndPos - touchStartPos;
 
-     
         if (swipeData.magnitude < 100f) return;
-
 
         if (swipeData.y > 50f || swipeData.x > 50f)
         {
