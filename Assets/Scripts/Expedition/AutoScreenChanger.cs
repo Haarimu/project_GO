@@ -50,7 +50,7 @@ public class AutoScreenChanger : MonoBehaviour
         {
             completionPanel.SetActive(true);
           
-            completionPanel.transform.SetAsLastSibling();
+            //completionPanel.transform.SetAsLastSibling();
         }
 
         if (nextPanel != null) nextPanel.SetActive(false);
@@ -60,7 +60,8 @@ public class AutoScreenChanger : MonoBehaviour
     
     public void OnCompletionPanelClick()
     {
-        if (completionPanel != null) completionPanel.SetActive(false);
+        if (completionPanel != null) 
+            completionPanel.SetActive(false);
 
         if (gachaScript != null)
         {
@@ -70,7 +71,7 @@ public class AutoScreenChanger : MonoBehaviour
         if (itemRewardPanel != null)
         {
             itemRewardPanel.SetActive(true);
-            itemRewardPanel.transform.SetAsLastSibling();
+            //itemRewardPanel.transform.SetAsLastSibling();
         }
     }
 }
