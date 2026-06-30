@@ -150,6 +150,12 @@ public class FridgeManager : MonoBehaviour
         fridgeInstantiate();
     }
 
+    public int GetFridgeLevel()
+    {
+        if (fridgeData == null || fridgeData.Length < 1) return 1;
+        return fridgeData[0];
+    }
+
     public void findCharPosition()
     {
         foreach (CharNameAndPos element in charNameAndPosList)
@@ -268,6 +274,12 @@ public class FridgeManager : MonoBehaviour
         }
 
         keepCharPos();
+
+        // 스킨 오버레이 재부착 (냉장고가 새로 생성될 때마다)
+        if (FridgeSkinManager.instance != null)
+        {
+            FridgeSkinManager.instance.ApplySkinToFridge();
+        }
 
         Debug.Log("냉장고 불러오기 완료");
     }

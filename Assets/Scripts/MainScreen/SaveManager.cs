@@ -14,6 +14,8 @@ public class SaveManager : MonoBehaviour
     public IngredientStorage ingredientStorage;
     public BackgroundStyleManager backgroundStyleManager;
     public FridgeManager fridgeManager;
+    public PlayerDataManager playerDataManager;
+    public FridgeSkinManager fridgeSkinManager; 
 
     private void Awake()
     {
@@ -34,7 +36,7 @@ public class SaveManager : MonoBehaviour
     void OnApplicationQuit() 
     {
         Save();
-        Debug.Log("°ÔÀÓÀÌ Á¾·áµÇ¾î µ¥ÀÌÅÍ¸¦ ÀúÀåÇß½À´Ï´Ù.");
+        Debug.Log("ê²Œì„ì´ ì¢…ë£Œë˜ì–´ ë°ì´í„°ë¥¼ ì €ì¥í–ˆìŠµë‹ˆë‹¤.");
     }
 
     private void OnApplicationPause(bool pause)
@@ -42,7 +44,7 @@ public class SaveManager : MonoBehaviour
         if (pause)
         {
             Save();
-            Debug.Log("°ÔÀÓÀÌ Á¤ÁöµÇ¾î µ¥ÀÌÅÍ¸¦ ÀúÀåÇß½À´Ï´Ù.");
+            Debug.Log("ê²Œì„ì´ ì •ì§€ë˜ì–´ ë°ì´í„°ë¥¼ ì €ì¥í–ˆìŠµë‹ˆë‹¤.");
         }
     }
 
@@ -52,7 +54,7 @@ public class SaveManager : MonoBehaviour
         GameData data = new GameData();
 
 
-        // ===== ¿¹½Ã =====
+        // ===== ì˜ˆì‹œ =====
         //data.itemCounts = inventory.GetData();
         //playerStats.Save(data);
         // ================
@@ -61,6 +63,9 @@ public class SaveManager : MonoBehaviour
         data.bgStyleData = backgroundStyleManager.SaveData();
         data.fridgeData = fridgeManager.SaveFridgeData();
         data.charNameAndPosList = fridgeManager.SaveCharNameAndPosData();
+        data.playerData = playerDataManager.SaveData();
+        data.ownedSkinIds = fridgeSkinManager.SaveOwnedSkinIds();   
+        data.appliedSkinId = fridgeSkinManager.SaveAppliedSkinId(); 
 
         string json = JsonUtility.ToJson(data);
         File.WriteAllText(path, json);
@@ -70,26 +75,28 @@ public class SaveManager : MonoBehaviour
     {
         if (!File.Exists(path))
         {
-            Debug.Log("¼¼ÀÌºê ÆÄÀÏÀÌ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.");
+            Debug.Log("ì„¸ì´ë¸Œ íŒŒì¼ì´ ì¡´ì¬í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
             Save();
-            Debug.Log("Ã¹ ¼¼ÀÌºê ÆÄÀÏ »ı¼º");
+            Debug.Log("ì²« ì„¸ì´ë¸Œ íŒŒì¼ ìƒì„±");
             return;
         }
 
         string json = File.ReadAllText(path);
         GameData data = JsonUtility.FromJson<GameData>(json);
 
-        // ===== ¿¹½Ã =====
+        // ===== ì˜ˆì‹œ =====
         //inventory.LoadData(data.itemCounts);
         //playerStats.Load(data);
         // ================
 
         ingredientStorage.LoadData(data.IngredientList);
         backgroundStyleManager.LoadData(data.bgStyleData);
+        fridgeSkinManager.LoadData(data.ownedSkinIds, data.appliedSkinId);  // ëƒ‰ì¥ê³  ë¡œë“œë³´ë‹¤ ë¨¼ì €í•´ì•¼í•¨
         fridgeManager.LoadFridgeData(data.fridgeData);
         fridgeManager.LoadCharNameAndPosData(data.charNameAndPosList);
+        playerDataManager.LoadData(data.playerData);    
 
-        Debug.Log("¼¼ÀÌºê ÆÄÀÏ ºÒ·¯¿À±â ¿Ï·á");
+        Debug.Log("ì„¸ì´ë¸Œ íŒŒì¼ ë¶ˆëŸ¬ì˜¤ê¸° ì™„ë£Œ");
     }
 
     // Start is called before the first frame update
