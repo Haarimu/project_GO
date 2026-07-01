@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89ec145d9177d8b49bcb2592655e382b, type: 3}
   m_Name: Spring
   m_EditorClassIdentifier: 
-  ID: 0
-  skinName: 
-  price: 0
-  overlaySprite: {fileID: 0}
+  ID: 1
+  skinName: Spring
+  price: 1000
+  overlaySprite: {fileID: 21300000, guid: 4f42edaa2a55c1240a41467ede0bfd67, type: 3}
   previewIcon: {fileID: 0}

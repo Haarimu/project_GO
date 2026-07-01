@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89ec145d9177d8b49bcb2592655e382b, type: 3}
   m_Name: Summer
   m_EditorClassIdentifier: 
-  ID: 0
-  skinName: 
-  price: 0
-  overlaySprite: {fileID: 0}
+  ID: 2
+  skinName: Summer
+  price: 2000
+  overlaySprite: {fileID: 21300000, guid: f742aff3ac858f44ba45a162b029dd39, type: 3}
   previewIcon: {fileID: 0}

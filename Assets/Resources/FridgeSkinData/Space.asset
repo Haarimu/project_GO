@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89ec145d9177d8b49bcb2592655e382b, type: 3}
   m_Name: Space
   m_EditorClassIdentifier: 
-  ID: 0
-  skinName: 
+  ID: 11
+  skinName: Space
   price: 0
-  overlaySprite: {fileID: 0}
+  overlaySprite: {fileID: 21300000, guid: d6c32b755f22d2f4cb5d6ebb4a47c7d0, type: 3}
   previewIcon: {fileID: 0}

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89ec145d9177d8b49bcb2592655e382b, type: 3}
   m_Name: Winter
   m_EditorClassIdentifier: 
-  ID: 0
-  skinName: 
-  price: 0
-  overlaySprite: {fileID: 0}
+  ID: 4
+  skinName: Winter
+  price: 4000
+  overlaySprite: {fileID: 21300000, guid: 8a1997267cafeea459a9feed2b693af6, type: 3}
   previewIcon: {fileID: 0}

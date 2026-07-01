@@ -286,27 +286,18 @@ public class FridgeManager : MonoBehaviour
 
     public void fridgeTapButtonClick()
     {
-        Debug.Log("ÅÇ ¹öÆ°");
-        
         if (!skinManageBtn.gameObject.activeSelf && !backgroundManageBtn.gameObject.activeSelf)
         {
             skinManageBtn.gameObject.SetActive(true);
             backgroundManageBtn.gameObject.SetActive(true);
-
-            //RectTransform rect = fridgeTapBtn.GetComponent<RectTransform>();
-            //rect.sizeDelta = new Vector3(rect.sizeDelta.x, 320);
-            //fridgeTapBtn.image.sprite = tapOn;
         }
         else
         {
             skinManageBtn.gameObject.SetActive(false);
             backgroundManageBtn.gameObject.SetActive(false);
-
-            //RectTransform rect = fridgeTapBtn.GetComponent<RectTransform>();
-            //rect.sizeDelta = new Vector3(rect.sizeDelta.x, 254);
-            //fridgeTapBtn.image.sprite = tapOff;
         }
     }
+
 
     public int[] SaveFridgeData()
     {

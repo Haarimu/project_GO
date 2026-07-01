@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89ec145d9177d8b49bcb2592655e382b, type: 3}
   m_Name: Ocean
   m_EditorClassIdentifier: 
-  ID: 0
-  skinName: 
+  ID: 10
+  skinName: Ocean
   price: 0
-  overlaySprite: {fileID: 0}
+  overlaySprite: {fileID: 21300000, guid: 696c94d083d18594dbadf434fc5d6406, type: 3}
   previewIcon: {fileID: 0}

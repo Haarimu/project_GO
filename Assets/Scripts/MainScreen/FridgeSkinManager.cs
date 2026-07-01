@@ -49,6 +49,12 @@ public class FridgeSkinManager : MonoBehaviour
         return appliedSkinId;
     }
 
+    public bool IsMaxLevelFridge()
+    {
+        if (FridgeManager.instance == null) return false;
+        return FridgeManager.instance.GetFridgeLevel() == SKIN_FRIDGE_LEVEL;
+    }
+
     // ===== 보유 / 적용 (코인 차감·저장은 호출하는 쪽에서 처리) =====
 
     // 구매 = 보유 목록에 추가
@@ -110,7 +116,7 @@ public class FridgeSkinManager : MonoBehaviour
         currentOverlay.transform.SetParent(fridge.transform, false);
         currentOverlay.transform.localPosition = Vector3.zero;
         currentOverlay.transform.localRotation = Quaternion.identity;
-        currentOverlay.transform.localScale = Vector3.one;
+        currentOverlay.transform.localScale = Vector3.one * 4f;
 
         SpriteRenderer sr = currentOverlay.AddComponent<SpriteRenderer>();
         sr.sprite = skin.overlaySprite;

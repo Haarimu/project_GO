@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89ec145d9177d8b49bcb2592655e382b, type: 3}
   m_Name: Korea
   m_EditorClassIdentifier: 
-  ID: 0
-  skinName: 
+  ID: 5
+  skinName: Korea
   price: 0
-  overlaySprite: {fileID: 0}
+  overlaySprite: {fileID: 21300000, guid: 5874cdd4907e52c43a25a258160f4a0b, type: 3}
   previewIcon: {fileID: 0}
