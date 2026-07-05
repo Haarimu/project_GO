@@ -16,7 +16,7 @@ MonoBehaviour:
   characterName: "\uAC10\uC790"
   ingredientName: "\uAC10\uC790"
   rarity: 0
-  defaultCooltime: 0
-  defaultMaxAccount: 0
+  defaultCooltime: 10
+  defaultMaxAccount: 5
   characterPrefab: {fileID: 3947573192174215126, guid: 278d0a1049142154b97e8ca735d5b325, type: 3}
   iconPrefab: {fileID: 2409999659000625016, guid: 8e222181cad77ca4092c32cfba69ea86, type: 3}

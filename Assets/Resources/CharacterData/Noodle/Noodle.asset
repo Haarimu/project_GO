@@ -16,5 +16,5 @@ MonoBehaviour:
   characterName: "\uBA74"
   ingredientName: "\uBA74"
   rarity: 4
-  defaultCooltime: 0
-  defaultMaxAccount: 0
+  defaultCooltime: 10
+  defaultMaxAccount: 5

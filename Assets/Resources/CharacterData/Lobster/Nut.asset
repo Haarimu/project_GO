@@ -16,5 +16,5 @@ MonoBehaviour:
   characterName: "\uACAC\uACFC\uB958"
   ingredientName: "\uACAC\uACFC\uB958"
   rarity: 5
-  defaultCooltime: 0
-  defaultMaxAccount: 0
+  defaultCooltime: 10
+  defaultMaxAccount: 5

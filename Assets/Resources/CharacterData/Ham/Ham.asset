@@ -16,5 +16,5 @@ MonoBehaviour:
   characterName: "\uB3FC\uC9C0\uACE0\uAE30"
   ingredientName: "\uB3FC\uC9C0\uACE0\uAE30"
   rarity: 3
-  defaultCooltime: 0
-  defaultMaxAccount: 0
+  defaultCooltime: 10
+  defaultMaxAccount: 5

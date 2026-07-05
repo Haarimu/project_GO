@@ -16,7 +16,7 @@ MonoBehaviour:
   characterName: "\uBC84\uD130"
   ingredientName: "\uBC84\uD130"
   rarity: 3
-  defaultCooltime: 60
-  defaultMaxAccount: 3
+  defaultCooltime: 10
+  defaultMaxAccount: 5
   characterPrefab: {fileID: 5759575381296123167, guid: cb96367f0e66f8b409776419ddca715f, type: 3}
   iconPrefab: {fileID: 2494827481064601136, guid: 2eb045148c8ea7047b59da4c5dea2acb, type: 3}
