@@ -715,6 +715,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8370977453299678039}
   - component: {fileID: 5221811440489188534}
+  - component: {fileID: 8429735854630782144}
   m_Layer: 0
   m_Name: Zone 1
   m_TagString: zone 1
@@ -790,6 +791,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &8429735854630782144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3315245297584465114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 0
 --- !u!1 &3373781113889078120
 GameObject:
   m_ObjectHideFlags: 0
@@ -862,6 +876,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5679145254534262328}
   - component: {fileID: 3213995106742649984}
+  - component: {fileID: 4798398348356596223}
   m_Layer: 0
   m_Name: Zone 2
   m_TagString: zone 2
@@ -937,6 +952,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &4798398348356596223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4148430509711436380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 0
 --- !u!1 &5971455585051299249
 GameObject:
   m_ObjectHideFlags: 0
@@ -1072,6 +1100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4525363881613825310}
   - component: {fileID: 7386741451385530947}
+  - component: {fileID: 7203054347969345854}
   m_Layer: 0
   m_Name: Zone 3
   m_TagString: zone 3
@@ -1147,6 +1176,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &7203054347969345854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6511574342782231936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 1
 --- !u!1 &8344328138229294196
 GameObject:
   m_ObjectHideFlags: 0

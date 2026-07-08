@@ -18,5 +18,6 @@ MonoBehaviour:
   rarity: 3
   defaultCooltime: 10
   defaultMaxAccount: 5
+  characterTag: 7
   characterPrefab: {fileID: 3947573192174215126, guid: 51e1be1fa17773e4fabcb6b2515c965c, type: 3}
   iconPrefab: {fileID: 2409999659000625016, guid: a83ee56b8ece07743b91f21c75e5fae1, type: 3}

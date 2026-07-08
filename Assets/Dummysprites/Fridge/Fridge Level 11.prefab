@@ -605,6 +605,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7656774142304737644}
   - component: {fileID: 3496483214045645838}
+  - component: {fileID: 6018650499169825197}
   m_Layer: 0
   m_Name: Zone 9
   m_TagString: zone 9
@@ -680,6 +681,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &6018650499169825197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782757616411142729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 8
 --- !u!1 &955408970948213628
 GameObject:
   m_ObjectHideFlags: 0
@@ -864,6 +878,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1542956484450254692}
   - component: {fileID: 6256229596961435660}
+  - component: {fileID: 1372085364731197205}
   m_Layer: 0
   m_Name: Zone 5
   m_TagString: zone 5
@@ -939,6 +954,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1372085364731197205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1244143258604503751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 3
 --- !u!1 &1296778215898771129
 GameObject:
   m_ObjectHideFlags: 0
@@ -1215,6 +1243,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4501164265265077883}
   - component: {fileID: 5289457755950274813}
+  - component: {fileID: 6785546611071152153}
   m_Layer: 0
   m_Name: Zone 4
   m_TagString: zone 4
@@ -1290,6 +1319,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &6785546611071152153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1506985606312607282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 2
 --- !u!1 &1787662395966835567
 GameObject:
   m_ObjectHideFlags: 0
@@ -1505,6 +1547,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4165294855526574767}
   - component: {fileID: 6227958955322874658}
+  - component: {fileID: 7482955236451237181}
   m_Layer: 0
   m_Name: Zone 8
   m_TagString: zone 8
@@ -1580,6 +1623,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &7482955236451237181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2439234286484855505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 0
 --- !u!1 &2506550046355036320
 GameObject:
   m_ObjectHideFlags: 0
@@ -1590,6 +1646,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1605349509175312605}
   - component: {fileID: 7526178651057954861}
+  - component: {fileID: 1740853418313136977}
   m_Layer: 0
   m_Name: Zone 6
   m_TagString: zone 6
@@ -1665,6 +1722,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1740853418313136977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2506550046355036320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 5
 --- !u!1 &2569766902476762370
 GameObject:
   m_ObjectHideFlags: 0
@@ -2322,6 +2392,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8419848871033235}
   - component: {fileID: 8783894438847261887}
+  - component: {fileID: 8837314271152310774}
   m_Layer: 0
   m_Name: Zone 13
   m_TagString: zone 13
@@ -2397,6 +2468,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &8837314271152310774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3685050078642703388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 4
 --- !u!1 &3691749612862412822
 GameObject:
   m_ObjectHideFlags: 0
@@ -2612,6 +2696,7 @@ GameObject:
   m_Component:
   - component: {fileID: 642900220086095026}
   - component: {fileID: 7039863454825499395}
+  - component: {fileID: 7816258726409007362}
   m_Layer: 0
   m_Name: Zone 1
   m_TagString: zone 1
@@ -2687,6 +2772,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &7816258726409007362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4051731915553134304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 7
 --- !u!1 &4061424275823215842
 GameObject:
   m_ObjectHideFlags: 0
@@ -3168,6 +3266,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2808985656703510304}
   - component: {fileID: 2273210321379684611}
+  - component: {fileID: 6598822272368367843}
   m_Layer: 0
   m_Name: Zone 11
   m_TagString: zone 11
@@ -3243,6 +3342,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &6598822272368367843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4605738380729204322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 11
 --- !u!1 &4684772975631757621
 GameObject:
   m_ObjectHideFlags: 0
@@ -3253,6 +3365,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5125758518626990166}
   - component: {fileID: 5129539721563041850}
+  - component: {fileID: 7706711631028552663}
   m_Layer: 0
   m_Name: Zone 2
   m_TagString: zone 2
@@ -3328,6 +3441,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &7706711631028552663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4684772975631757621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 7
 --- !u!1 &4940169326380792073
 GameObject:
   m_ObjectHideFlags: 0
@@ -3461,6 +3587,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8975695587798349390}
   - component: {fileID: 4528863749856686951}
+  - component: {fileID: 3055931861017858680}
   m_Layer: 0
   m_Name: Zone 3
   m_TagString: zone 3
@@ -3536,6 +3663,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &3055931861017858680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5251363182814322132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 10
 --- !u!1 &5282945599973314925
 GameObject:
   m_ObjectHideFlags: 0
@@ -4030,6 +4170,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2416406913357019161}
   - component: {fileID: 1903954166280812003}
+  - component: {fileID: 515363789120937902}
   m_Layer: 0
   m_Name: Zone 10
   m_TagString: zone 10
@@ -4105,6 +4246,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &515363789120937902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6316116987363857279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 9
 --- !u!1 &6343019066086190489
 GameObject:
   m_ObjectHideFlags: 0
@@ -4729,6 +4883,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4600692141637130465}
   - component: {fileID: 6838370851758011673}
+  - component: {fileID: 5805073036734078064}
   m_Layer: 0
   m_Name: Zone 14
   m_TagString: zone 14
@@ -4804,6 +4959,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &5805073036734078064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7112720500158150357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 0
 --- !u!1 &7135738845820902126
 GameObject:
   m_ObjectHideFlags: 0
@@ -4907,6 +5075,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5855027281947940648}
   - component: {fileID: 1634106839442384139}
+  - component: {fileID: 4098445740475328626}
   m_Layer: 0
   m_Name: Zone 12
   m_TagString: zone 12
@@ -4982,6 +5151,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &4098445740475328626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7420623862476515796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 0
 --- !u!1 &7616454752702143104
 GameObject:
   m_ObjectHideFlags: 0
@@ -5240,6 +5422,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4622589421544280485}
   - component: {fileID: 6303919516006621978}
+  - component: {fileID: 4671013175263997417}
   m_Layer: 0
   m_Name: Zone 15
   m_TagString: zone 15
@@ -5315,6 +5498,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &4671013175263997417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8619811891502352714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 6
 --- !u!1 &8943848579172390126
 GameObject:
   m_ObjectHideFlags: 0
@@ -5325,6 +5521,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8867959888258229271}
   - component: {fileID: 2731959796412295682}
+  - component: {fileID: 2475431464605944972}
   m_Layer: 0
   m_Name: Zone 7
   m_TagString: zone 7
@@ -5400,6 +5597,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &2475431464605944972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8943848579172390126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8d78da3dc2cd4da3b4d8c6a023a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneTag: 1
 --- !u!1 &9088733394361928816
 GameObject:
   m_ObjectHideFlags: 0

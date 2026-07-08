@@ -18,3 +18,4 @@ MonoBehaviour:
   rarity: 3
   defaultCooltime: 10
   defaultMaxAccount: 5
+  characterTag: 5

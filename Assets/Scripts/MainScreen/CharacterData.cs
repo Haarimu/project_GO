@@ -13,6 +13,8 @@ public class CharacterData : ScriptableObject
     public float defaultCooltime;
     public int defaultMaxAccount;
 
+    public FridgeTagType characterTag;  
+
     public GameObject characterPrefab;
     public GameObject iconPrefab;
 }
