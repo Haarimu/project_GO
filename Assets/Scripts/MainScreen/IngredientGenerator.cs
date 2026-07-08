@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
@@ -9,8 +9,10 @@ public class IngredientGenerator : MonoBehaviour
 {
     [SerializeField] CharacterData characterData;
     [SerializeField] IngredientStorage ingredientStorage;
-    public int currentAmount = 0; // »ı¼ºµÆÀ¸³ª ¾ÆÁ÷ È¹µæÇÏÁö ¾ÊÀº ¾ÆÀÌÅÛ °³¼ö
-    string lastTimeData, currentAmountData; // °¢ ¾ÆÀÌÅÛÀÇ ¸¶Áö¸· »ı¼º ½Ã°£, currentAmount¸¦ ÀúÀåÇÏ´Â PlayerPrefs µ¥ÀÌÅÍÀÇ ÀÌ¸§
+    public int currentAmount = 0; // ìƒì„±ëìœ¼ë‚˜ ì•„ì§ íšë“í•˜ì§€ ì•Šì€ ì•„ì´í…œ ê°œìˆ˜
+    string lastTimeData, currentAmountData; // ê° ì•„ì´í…œì˜ ë§ˆì§€ë§‰ ìƒì„± ì‹œê°„, currentAmountë¥¼ ì €ì¥í•˜ëŠ” PlayerPrefs ë°ì´í„°ì˜ ì´ë¦„
+
+    float effectiveCooltime; // íƒœê·¸ ì¼ì¹˜ ì‹œ defaultCooltime * 0.9, ì•„ë‹ˆë©´ defaultCooltime
 
     void Start()
     {
@@ -18,64 +20,76 @@ public class IngredientGenerator : MonoBehaviour
         currentAmountData = "currentAmount" + characterData.ID;
         currentAmount = PlayerPrefs.GetInt(currentAmountData);
         ingredientStorage = GameObject.Find("IngredientStorage").GetComponent<IngredientStorage>();
+        RecalculateEffectiveCooltime();
         CheckTimeAndUpdate();
     }
 
+    // ë°°ì¹˜ëœ ì¹¸(Zone)ì˜ íƒœê·¸ì™€ ìºë¦­í„° íƒœê·¸ê°€ ì¼ì¹˜í•˜ë©´ ì¬ë£Œ ìƒì„± ì¿¨íƒ€ì„ 10% ë‹¨ì¶•
+    void RecalculateEffectiveCooltime()
+    {
+        FridgeZoneTag zone = transform.parent != null ? transform.parent.GetComponent<FridgeZoneTag>() : null;
+        bool matched = zone != null
+                       && zone.zoneTag != FridgeTagType.None
+                       && zone.zoneTag == characterData.characterTag;
+        effectiveCooltime = matched ? characterData.defaultCooltime * 0.9f
+                                    : characterData.defaultCooltime;
+    }
 
-    private void IncreaseAmount() // ÄğÅ¸ÀÓ¸¶´Ù ¾ÆÀÌÅÛÀ» 1°³¾¿ Áõ°¡
+
+    private void IncreaseAmount() // ì¿¨íƒ€ì„ë§ˆë‹¤ ì•„ì´í…œì„ 1ê°œì”© ì¦ê°€
     {
         DateTime lastTime, nowTime;
 
-        if (!PlayerPrefs.HasKey(lastTimeData)) // ¸¶Áö¸· »ı¼º ½Ã°£ µ¥ÀÌÅÍ°¡ ¾ø´Â °æ¿ì, µ¥ÀÌÅÍ ¸¸µé¾îÁÖ±â
+        if (!PlayerPrefs.HasKey(lastTimeData)) // ë§ˆì§€ë§‰ ìƒì„± ì‹œê°„ ë°ì´í„°ê°€ ì—†ëŠ” ê²½ìš°, ë°ì´í„° ë§Œë“¤ì–´ì£¼ê¸°
         {
             string time = DateTime.Now.ToString();
             PlayerPrefs.SetString(lastTimeData, time);
         }
-        else // ¸¶Áö¸· »ı¼º ½Ã°£ µ¥ÀÌÅÍ°¡ Á¸ÀçÇÏ´Â °æ¿ì, µ¥ÀÌÅÍ¿Í ÇöÀç ½Ã°£ ºñ±³ÇÏ¿© ÄğÅ¸ÀÓ Ã³¸®
+        else // ë§ˆì§€ë§‰ ìƒì„± ì‹œê°„ ë°ì´í„°ê°€ ì¡´ì¬í•˜ëŠ” ê²½ìš°, ë°ì´í„°ì™€ í˜„ì¬ ì‹œê°„ ë¹„êµí•˜ì—¬ ì¿¨íƒ€ì„ ì²˜ë¦¬
         {
             lastTime = DateTime.Parse(PlayerPrefs.GetString(lastTimeData));
             nowTime = DateTime.Now;
             double seconds = (nowTime - lastTime).TotalSeconds;
 
-            if (seconds >= characterData.defaultCooltime && currentAmount < characterData.defaultMaxAccount)
+            if (seconds >= effectiveCooltime && currentAmount < characterData.defaultMaxAccount)
             {
                 currentAmount++;
                 SaveCurrentAmount(currentAmount);
                 SavsLastIncreaseTime();
-                Debug.Log(characterData.characterName + "ÀÇ " + characterData.ingredientName + " Áõ°¡! ÇöÀç " + currentAmount + "°³");
+                Debug.Log(characterData.characterName + "ì˜ " + characterData.ingredientName + " ì¦ê°€! í˜„ì¬ " + currentAmount + "ê°œ");
             }
         }
 
     }
 
 
-    private void SavsLastIncreaseTime() // °ÔÀÓ ÇÃ·¹ÀÌ Áß ¸¶Áö¸·À¸·Î Àç·á¸¦ »ı¼ºÇÑ ½Ã°£À» ÀúÀå
+    private void SavsLastIncreaseTime() // ê²Œì„ í”Œë ˆì´ ì¤‘ ë§ˆì§€ë§‰ìœ¼ë¡œ ì¬ë£Œë¥¼ ìƒì„±í•œ ì‹œê°„ì„ ì €ì¥
     {
-        string time = DateTime.Now.ToString(); // ¸Ş¼­µå È£Ãâ ½Ã°£À» time¿¡ ÀúÀå
-        PlayerPrefs.SetString(lastTimeData, time); // "lastTimeData" + characterData.ID ÀÌ¸§À¸·Î timeÀ» ÀúÀå
-        //Debug.Log(characterData.ingredientName + " ¸¶Áö¸· »ı¼º ½Ã°£ °»½Å: " + time);
+        string time = DateTime.Now.ToString(); // ë©”ì„œë“œ í˜¸ì¶œ ì‹œê°„ì„ timeì— ì €ì¥
+        PlayerPrefs.SetString(lastTimeData, time); // "lastTimeData" + characterData.ID ì´ë¦„ìœ¼ë¡œ timeì„ ì €ì¥
+        Debug.Log(characterData.ingredientName + " ë§ˆì§€ë§‰ ìƒì„± ì‹œê°„ ê°±ì‹ : " + time);
     }
 
 
-    private void SaveCurrentAmount(int argAmount) // °ÔÀÓÀ» Á¾·áÇÏ°í Àç½ÃÀÛÇßÀ» ¶§ currentAmount °ªÀ» À¯ÁöÇÏ±âÀ§ÇÔ
+    private void SaveCurrentAmount(int argAmount) // ê²Œì„ì„ ì¢…ë£Œí•˜ê³  ì¬ì‹œì‘í–ˆì„ ë•Œ currentAmount ê°’ì„ ìœ ì§€í•˜ê¸°ìœ„í•¨
     {
         PlayerPrefs.SetInt(currentAmountData, argAmount);
     }
 
 
-    private void CheckTimeAndUpdate() // [°ÔÀÓ ½ÃÀÛ, ¸ŞÀÎ ½ºÅ©¸°¾ÀÀ¸·Î ÀüÈ¯ ½Ã È£Ãâ] ¸¶Áö¸·À¸·Î Àç·á¸¦ »ı¼ºÇÑ ½Ã°£°ú ÇöÀç ½Ã°£ÀÇ Â÷ÀÌ¸¸Å­ ¿ÀÇÁ¶óÀÎ »óÅÂµ¿¾È »ı¼ºµÇ¾úÀ» ¾ÆÀÌÅÛ °³¼ö °è»ê
+    private void CheckTimeAndUpdate() // [ê²Œì„ ì‹œì‘, ë©”ì¸ ìŠ¤í¬ë¦°ì”¬ìœ¼ë¡œ ì „í™˜ ì‹œ í˜¸ì¶œ] ë§ˆì§€ë§‰ìœ¼ë¡œ ì¬ë£Œë¥¼ ìƒì„±í•œ ì‹œê°„ê³¼ í˜„ì¬ ì‹œê°„ì˜ ì°¨ì´ë§Œí¼ ì˜¤í”„ë¼ì¸ ìƒíƒœë™ì•ˆ ìƒì„±ë˜ì—ˆì„ ì•„ì´í…œ ê°œìˆ˜ ê³„ì‚°
     {
-        if (!PlayerPrefs.HasKey(lastTimeData)) // ¸¶Áö¸· »ı¼º ½Ã°£ µ¥ÀÌÅÍ°¡ ¾øÀ» ½Ã µ¿ÀÛX
+        if (!PlayerPrefs.HasKey(lastTimeData)) // ë§ˆì§€ë§‰ ìƒì„± ì‹œê°„ ë°ì´í„°ê°€ ì—†ì„ ì‹œ ë™ì‘X
         {
             return;
         }
 
         DateTime lastTime = DateTime.Parse(PlayerPrefs.GetString(lastTimeData));
         DateTime nowTime = DateTime.Now;
-        double seconds = (nowTime - lastTime).TotalSeconds; // ¸¶Áö¸·À¸·Î Àç·á¸¦ »ı¼ºÇÑ ½Ã°£°ú ÇöÀç ½Ã°£ÀÇ Â÷ÀÌ 
-        int updateAmount = (int)(seconds / characterData.defaultCooltime); // ¿ÀÇÁ¶óÀÎ »óÅÂµ¿¾È »ı¼ºµÈ ¾ÆÀÌÅÛ °³¼ö
+        double seconds = (nowTime - lastTime).TotalSeconds; // ë§ˆì§€ë§‰ìœ¼ë¡œ ì¬ë£Œë¥¼ ìƒì„±í•œ ì‹œê°„ê³¼ í˜„ì¬ ì‹œê°„ì˜ ì°¨ì´ 
+        int updateAmount = (int)(seconds / effectiveCooltime); // ì˜¤í”„ë¼ì¸ ìƒíƒœë™ì•ˆ ìƒì„±ëœ ì•„ì´í…œ ê°œìˆ˜
 
-        if (updateAmount + currentAmount > characterData.defaultMaxAccount) // »ı¼ºµÈ ¾ÆÀÌÅÛ ¼ö°¡ ÃÖ´ë ÀúÀå °³¼öÀÌ»óÀÌ¶ó¸é ÃÊ°úÇÏÁö ¾Êµµ·Ï
+        if (updateAmount + currentAmount > characterData.defaultMaxAccount) // ìƒì„±ëœ ì•„ì´í…œ ìˆ˜ê°€ ìµœëŒ€ ì €ì¥ ê°œìˆ˜ì´ìƒì´ë¼ë©´ ì´ˆê³¼í•˜ì§€ ì•Šë„ë¡
         {
             currentAmount = characterData.defaultMaxAccount;
         }
@@ -85,23 +99,23 @@ public class IngredientGenerator : MonoBehaviour
         }
 
         SaveCurrentAmount(currentAmount);
-        DateTime newLastTime = lastTime.AddSeconds(updateAmount * characterData.defaultCooltime);
+        DateTime newLastTime = lastTime.AddSeconds(updateAmount * effectiveCooltime);
         PlayerPrefs.SetString(lastTimeData, newLastTime.ToString());
 
-        //Debug.Log(lastTimeData + "->" + "¸¶Áö¸· »ı¼º ½Ã°£: " + lastTime + ", ÇöÀç ½Ã°¢: " + nowTime + ", ±×µ¿¾È »ı¼ºµÈ " + characterData.ingredientName + ": " + updateAmount + ", ÇöÀç »ı¼º ¼ö·®: " + currentAmount);
+        Debug.Log(lastTimeData + "->" + "ë§ˆì§€ë§‰ ìƒì„± ì‹œê°„: " + lastTime + ", í˜„ì¬ ì‹œê°: " + nowTime + ", ê·¸ë™ì•ˆ ìƒì„±ëœ " + characterData.ingredientName + ": " + updateAmount + ", í˜„ì¬ ìƒì„± ìˆ˜ëŸ‰: " + currentAmount);
     }
 
 
-    public void SaveAndInitAmount() // È¹µæÇÑ Àç·á ÀúÀåÇÏ°í ÇöÀç »ı¼º °³¼ö 0À¸·Î ÃÊ±âÈ­
+    public void SaveAndInitAmount() // íšë“í•œ ì¬ë£Œ ì €ì¥í•˜ê³  í˜„ì¬ ìƒì„± ê°œìˆ˜ 0ìœ¼ë¡œ ì´ˆê¸°í™”
     {
-        Debug.Log(characterData.ingredientName + " " + currentAmount + "°³ È¹µæ!");
+        Debug.Log(characterData.ingredientName + " " + currentAmount + "ê°œ íšë“!");
 
         if (currentAmount == characterData.defaultMaxAccount)
         {
             SavsLastIncreaseTime();
         }
 
-        // µ¥ÀÌÅÍ ÀúÀå¼Ò¿¡ currentAmount°ª ¿Å±â±â
+        // ë°ì´í„° ì €ì¥ì†Œì— currentAmountê°’ ì˜®ê¸°ê¸°
         ingredientStorage.SaveIngredientAmount(characterData.ingredientName, currentAmount);
         currentAmount = 0;
         SaveCurrentAmount(currentAmount);
