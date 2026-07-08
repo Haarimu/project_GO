@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d0e1a4104073fd46b38bd2b258dba46, type: 3}
   m_Name: napa cabbage
   m_EditorClassIdentifier: 
-  itemName: "\uC591\uD30C"
+  itemName: "\uBC30\uCD94"
   description: 
-  icon: {fileID: 21300000, guid: 005d51d1b132eef478615737ad1fbc3d, type: 3}
+  icon: {fileID: 21300000, guid: 14d5ebb39a5894044991b5de3618e310, type: 3}
   count: 0
