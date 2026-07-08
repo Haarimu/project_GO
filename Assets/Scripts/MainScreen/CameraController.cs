@@ -64,6 +64,10 @@ public class CameraController : MonoBehaviour
                 transform.position = new Vector3(0, 0, transform.position.z);
             }
         }
+        else
+        {
+            fridge = GameObject.FindWithTag("fridge");
+        }
     }
 
     void ControlCameraPosition()

@@ -11,7 +11,7 @@ public class IngredientNameAndAccount
     public string name;
     public int amount;
 
-    public IngredientNameAndAccount(string name, int amount)
+    public IngredientNameAndAccount(string name, int amount)  // »ý¼ºÀÚ
     {
         this.name = name;
         this.amount = amount;
