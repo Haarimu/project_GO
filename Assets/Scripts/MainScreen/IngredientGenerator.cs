@@ -10,18 +10,50 @@ public class IngredientGenerator : MonoBehaviour
     [SerializeField] CharacterData characterData;
     [SerializeField] IngredientStorage ingredientStorage;
     public int currentAmount = 0; // 생성됐으나 아직 획득하지 않은 아이템 개수
-    string lastTimeData, currentAmountData; // 각 아이템의 마지막 생성 시간, currentAmount를 저장하는 PlayerPrefs 데이터의 이름
+    string lastTimeData, currentAmountData, levelData; // 각 아이템의 마지막 생성 시간, currentAmount, 캐릭터 레벨을 저장하는 PlayerPrefs 데이터의 이름
 
     float effectiveCooltime; // 태그 일치 시 defaultCooltime * 0.9, 아니면 defaultCooltime
+
+    // 캐릭터 레벨(1~10)에 따른 아이템 생성 한도
+    static readonly int[] maxAccountByLevel = { 5, 6, 7, 8, 9, 10, 11, 12, 13, 15 };
+    public int currentLevel = 1; // 현재 캐릭터 레벨(1~10)
 
     void Start()
     {
         lastTimeData = "lastTimeData" + characterData.ID;
         currentAmountData = "currentAmount" + characterData.ID;
+        levelData = "level" + characterData.ID;
         currentAmount = PlayerPrefs.GetInt(currentAmountData);
+        currentLevel = PlayerPrefs.GetInt(levelData, 1); // 저장된 레벨이 없으면 기본 1레벨
         ingredientStorage = GameObject.Find("IngredientStorage").GetComponent<IngredientStorage>();
         RecalculateEffectiveCooltime();
         CheckTimeAndUpdate();
+    }
+
+    // 현재 레벨에 해당하는 아이템 생성 한도 반환
+    // 레벨업은 다른 인스턴스(임시 버튼이 참조하는 오브젝트)에서 일어날 수 있으므로,
+    // 캐싱된 필드 대신 PlayerPrefs(캐릭터 ID 기준)에서 항상 최신 레벨을 읽는다.
+    public int GetCurrentMaxAccount()
+    {
+        currentLevel = PlayerPrefs.GetInt(levelData, 1);
+        int index = Mathf.Clamp(currentLevel, 1, maxAccountByLevel.Length) - 1;
+        return maxAccountByLevel[index];
+    }
+
+    // 임시 레벨업 버튼에서 호출. 최고 레벨(10) 미만일 때 레벨 1 증가 후 저장
+    public void LevelUp()
+    {
+        currentLevel = PlayerPrefs.GetInt(levelData, 1); // 최신 레벨을 먼저 읽어와 어긋남 방지
+
+        if (currentLevel >= maxAccountByLevel.Length)
+        {
+            Debug.Log(characterData.characterName + " 이(가) 이미 최고 레벨(" + maxAccountByLevel.Length + ")입니다.");
+            return;
+        }
+
+        currentLevel++;
+        PlayerPrefs.SetInt(levelData, currentLevel);
+        Debug.Log(characterData.characterName + " 레벨업! 현재 Lv." + currentLevel + ", 아이템 생성 한도 " + GetCurrentMaxAccount() + "개");
     }
 
     // 배치된 칸(Zone)의 태그와 캐릭터 태그가 일치하면 재료 생성 쿨타임 10% 단축
@@ -51,7 +83,7 @@ public class IngredientGenerator : MonoBehaviour
             nowTime = DateTime.Now;
             double seconds = (nowTime - lastTime).TotalSeconds;
 
-            if (seconds >= effectiveCooltime && currentAmount < characterData.defaultMaxAccount)
+            if (seconds >= effectiveCooltime && currentAmount < GetCurrentMaxAccount())
             {
                 currentAmount++;
                 SaveCurrentAmount(currentAmount);
@@ -89,9 +121,9 @@ public class IngredientGenerator : MonoBehaviour
         double seconds = (nowTime - lastTime).TotalSeconds; // 마지막으로 재료를 생성한 시간과 현재 시간의 차이 
         int updateAmount = (int)(seconds / effectiveCooltime); // 오프라인 상태동안 생성된 아이템 개수
 
-        if (updateAmount + currentAmount > characterData.defaultMaxAccount) // 생성된 아이템 수가 최대 저장 개수이상이라면 초과하지 않도록
+        if (updateAmount + currentAmount > GetCurrentMaxAccount()) // 생성된 아이템 수가 최대 저장 개수이상이라면 초과하지 않도록
         {
-            currentAmount = characterData.defaultMaxAccount;
+            currentAmount = GetCurrentMaxAccount();
         }
         else
         {
@@ -110,7 +142,7 @@ public class IngredientGenerator : MonoBehaviour
     {
         Debug.Log(characterData.ingredientName + " " + currentAmount + "개 획득!");
 
-        if (currentAmount == characterData.defaultMaxAccount)
+        if (currentAmount == GetCurrentMaxAccount())
         {
             SavsLastIncreaseTime();
         }
