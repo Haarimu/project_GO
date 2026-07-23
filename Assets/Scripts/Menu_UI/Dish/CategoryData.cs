@@ -7,6 +7,5 @@ public class CategoryData : ScriptableObject
 {
     public string catagoryName;
     public List<dishData> dishes = new List<dishData>();
-    // 보상...이 뭘까요.
     public List<ItemData> rewards = new List<ItemData>();
 }

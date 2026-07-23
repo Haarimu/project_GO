@@ -699,9 +699,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e52d8353f7c73564baa3d057eee788ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  catagoryItem: {fileID: 6075921646159959858, guid: 5a64fbaf77fb80b43b6643496c154b66, type: 3}
-  catagoryName: {fileID: 1655028203216767733}
-  catagoryRatio: {fileID: 6037581922214001248}
+  categoryItem: {fileID: 6075921646159959858, guid: 5a64fbaf77fb80b43b6643496c154b66, type: 3}
+  categoryName: {fileID: 1655028203216767733}
+  categoryRatio: {fileID: 6037581922214001248}
 --- !u!1 &8645771035803406738
 GameObject:
   m_ObjectHideFlags: 0

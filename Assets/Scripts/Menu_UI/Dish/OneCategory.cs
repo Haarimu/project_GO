@@ -6,18 +6,18 @@ using UnityEngine;
 //전제 : 게임 도중 카테고리가 업데이트 되지 않는다.
 public class OneCategory : MonoBehaviour
 {
-    [SerializeField] GameObject catagoryItem;
-    [SerializeField] TextMeshProUGUI catagoryName;
-    [SerializeField] TextMeshProUGUI catagoryRatio;
+    [SerializeField] GameObject categoryItem;
+    [SerializeField] TextMeshProUGUI categoryName;
+    [SerializeField] TextMeshProUGUI categoryRatio;
     
     CategoryData categoryData;
 
-
+    GameObject dishes; 
 
     List<GameObject> itemList = new List<GameObject>();
     void Start()
     {
-        
+        dishes = GameObject.Find("dishes");
     }
 
     // Update is called once per frame
@@ -28,12 +28,13 @@ public class OneCategory : MonoBehaviour
 
     public void setData(CategoryData data)
     {
-        catagoryName.text = data.catagoryName;
+        Debug.Log(data.name);
+        categoryName.text = data.catagoryName;
         categoryData = data;
         int gotItem = 0;
         foreach(dishData dish in data.dishes)
         {
-            GameObject temp = Instantiate(catagoryItem);
+            GameObject temp = Instantiate(categoryItem);
             temp.transform.SetParent(this.transform.Find("items"));
             temp.GetComponent<oneItem>()
                 .setData(dish.item);
@@ -45,6 +46,8 @@ public class OneCategory : MonoBehaviour
         }
         
         string reward = string.Format("({0}/{1})", gotItem, data.dishes.Count);
+        categoryRatio.text = reward;
+
     }
 
     public void getReward()

@@ -9,10 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a8fccf4da1f74644b70fd2f82a57d4a, type: 3}
-  m_Name: New Item 2
+  m_Script: {fileID: 11500000, guid: 1085fcc2456dcaf4aa8fbb1d28dc7c6a, type: 3}
+  m_Name: 3
   m_EditorClassIdentifier: 
-  catagoryName: "\uC138\uBC88\uC9F8 \uCE74\uD14C\uACE0\uB9AC"
-  dishes:
-  - {fileID: 11400000, guid: 934fb90bc02dc664e8c29f281c98a225, type: 2}
-  rewards: []
+  item: {fileID: 11400000, guid: 5f65625f663283b4b8e52dc49ac9a810, type: 2}
+  isMade: 0
