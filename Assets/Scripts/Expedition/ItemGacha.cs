@@ -19,6 +19,7 @@ public class ItemGacha : MonoBehaviour
 
     public void PickItem(int count)
     {
+        itemImageSlots[0].transform.parent.gameObject.SetActive(true);
 
         if (count > itemImageSlots.Count)
         {
@@ -37,6 +38,7 @@ public class ItemGacha : MonoBehaviour
             if (pickedItem != null && itemImageSlots[i] != null)
             {
                 // i번째 이미지 슬롯을 활성화하고, 뽑힌 아이템의 아이콘을 매핑합니다.
+                Debug.Log("Icon: " + pickedItem.icon);
                 itemImageSlots[i].gameObject.SetActive(true);
                 itemImageSlots[i].sprite = pickedItem.icon;
                 itemImageSlots[i].color = Color.white; // 투명도 복구

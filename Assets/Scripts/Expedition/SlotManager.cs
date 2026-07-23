@@ -56,6 +56,9 @@ public class SlotManager : MonoBehaviour
             copy.transform.localPosition = Vector3.zero;
             copy.transform.localScale = slot.transform.localScale;
 
+            Animator anim = copy.GetComponentInChildren<Animator>();
+            if (anim != null) anim.enabled = true;
+
             CharacterSlot copySlot = copy.GetComponent<CharacterSlot>();
             if (copySlot != null && copySlot.selectedImage != null)
                 copySlot.selectedImage.SetActive(false);
