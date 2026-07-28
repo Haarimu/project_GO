@@ -47,6 +47,7 @@ public class GachaManager : MonoBehaviour
     private Vector2 touchStartPos;
     private Vector2 touchEndPos;
     private bool isWaitingForSwipe = false;
+    private bool isSoundPlayed = false;
     private bool isTenDraw = false;
     private CharacterData singleResult;
     private List<CharacterData> tenResults;
@@ -55,7 +56,7 @@ public class GachaManager : MonoBehaviour
     private const float DOUBLE_CLICK_TIME = 0.3f; 
     private bool isSkipTriggered = false;
 
-    // --- 1단계: 등급별 대기 영상 무한 루프 재생 코루틴 ---
+// --- 1단계: 대기 영상 무한 루프 재생 코루틴 (오픈 타이밍 단축 버전) ---
     IEnumerator PlayGachaWaitVideo(VideoClip clip, int rarity, System.Action onSwipeSuccess)
     {
         if (clip == null)
@@ -65,6 +66,7 @@ public class GachaManager : MonoBehaviour
         }
 
         isSkipTriggered = false;
+        isSoundPlayed = false;
 
         videoDisplay.gameObject.SetActive(false); 
         gachaVideoPlayer.clip = clip;
@@ -79,7 +81,6 @@ public class GachaManager : MonoBehaviour
 
         isWaitingForSwipe = true;
 
-        // 유저가 밀어서 상자를 열 때까지 대기
         while (isWaitingForSwipe && !isSkipTriggered)
         {
             yield return null;
@@ -95,32 +96,26 @@ public class GachaManager : MonoBehaviour
         }
         else
         {
-            // [포인트] 영상을 멈추거나 끄지 않습니다! 대기 영상은 이 아래에서도 계속 무한루프로 움직이고 있습니다.
-
             // 등급에 맞는 '열리는 영상' 매칭
             VideoClip openClip = clip_Open_3Star;
             if (rarity == 4)       openClip = clip_Open_4Star;
             else if (rarity == 5)  openClip = clip_Open_5Star;
 
-            // 영상이 계속 흘러가는 상태 그대로 위에 효과음을 얹어서 재생합니다.
-            if (audioSource != null && sound_BoxOpen != null)
+            if (sound_BoxOpen != null)
             {
-                audioSource.PlayOneShot(sound_BoxOpen);
-                
-                // 효과음이 끝날 때까지 대기 영상 상태를 그대로 유지하며 기다립니다.
-                float soundLength = sound_BoxOpen.length;
-                yield return new WaitForSeconds(soundLength); 
+                // [수정] 소리가 끝나기 약간 전(0.7배속 지점)까지만 대기합니다.
+                // 0.7f 값을 조절하여 타이밍을 더 당기거나 늘릴 수 있습니다. (예: 0.6f로 하면 더 빨라짐)
+                float waitDelay = sound_BoxOpen.length * 0.7f; 
+                yield return new WaitForSeconds(waitDelay); 
             }
 
-            // 효과음이 완벽히 끝난 바로 지금! 첫 번째 영상을 끄고 두 번째 영상으로 넘어갑니다.
-            gachaVideoPlayer.Stop();
-            videoDisplay.gameObject.SetActive(false);
-
+            // 상자가 조금 더 칼박자에 맞춰 열리기 시작합니다.
             StartCoroutine(PlayGachaOpenVideo(openClip, onSwipeSuccess));
         }
+
     }
 
-    // --- 2단계: 박스 열리는 연출 영상 1회 재생 코루틴 ---
+    // --- 2단계: 박스 열리는 연출 영상 1회 재생 코루틴 (깜빡임 완화 버전) ---
     IEnumerator PlayGachaOpenVideo(VideoClip openClip, System.Action onOpenComplete)
     {
         if (openClip == null)
@@ -129,11 +124,12 @@ public class GachaManager : MonoBehaviour
             yield break;
         }
 
-        videoDisplay.gameObject.SetActive(false);
+        // [핵심 변경] 이전에는 여기서 화면을 한 번 껐다 켰기 때문에 메인 화면이 깜빡 보였습니다.
+        // 이제 화면을 끄지 않고, 켜진 상태 그대로 뒤에서 다음 영상을 '준비'시킵니다.
         gachaVideoPlayer.clip = openClip;
         gachaVideoPlayer.isLooping = false; 
 
-        // === 비디오 오디오를 GachaManager의 AudioSource로 전달하도록 설정 ===
+        // 비디오 오디오를 AudioSource 채널로 전달
         if (audioSource != null)
         {
             gachaVideoPlayer.audioOutputMode = VideoAudioOutputMode.AudioSource;
@@ -142,18 +138,20 @@ public class GachaManager : MonoBehaviour
         }
 
         gachaVideoPlayer.Prepare();
+        // 화면은 그대로 살아있는 채로, 다음 영상의 로딩(Prepare)을 백그라운드에서 조용히 기다립니다.
         while (!gachaVideoPlayer.isPrepared) yield return null;
 
+        // 준비가 끝난 순간 바로 재생을 팍! 시작하므로 화면이 꺼지는 틈새가 전혀 발생하지 않습니다.
         gachaVideoPlayer.Play();
         yield return null;
-        videoDisplay.gameObject.SetActive(true);
 
-        // [수정] 억지 대기 시간(elapsed)을 삭제하고, 영상이 정상 재생 중일 때만 대기합니다.
+        // 영상이 끝날 때까지 대기
         while (gachaVideoPlayer.isPlaying && !isSkipTriggered)
         {
             yield return null;
         }
 
+        // 전체 가챠 시퀀스가 완전히 끝난 이 시점에만 비디오 오브젝트를 꺼줍니다.
         gachaVideoPlayer.Stop();
         videoDisplay.gameObject.SetActive(false);
 
@@ -334,40 +332,42 @@ public class GachaManager : MonoBehaviour
 
     void Update()
     {
-        // 비디오 대기 상태나 5성 컷신 연출 중이 아닐 때는 입력을 처리하지 않음
         if (!isWaitingForSwipe && !gachaVideoPlayer.isPlaying && (fiveStarCutscene == null || !fiveStarCutscene.activeSelf)) return;
 
-        // --- 실시간 더블 탭 스킵 감지 ---
+        // 더블 탭 스킵 처리 (기존 유지)
         if (Input.GetMouseButtonDown(0))
         {
             float timeSinceLastClick = Time.time - lastClickTime;
             if (timeSinceLastClick <= DOUBLE_CLICK_TIME)
             {
-                Debug.Log("더블 탭 감지! 즉시 스킵 실행");
                 isSkipTriggered = true;
-                
-                // 대기 영상 루프나 연출 영상, 혹은 5성 컷신이 켜져 있을 때 더블 탭하면 일괄 즉시 스킵 처리
                 SkipToFinalResult();
                 return;
             }
             lastClickTime = Time.time;
         }
         
-        // 스와이프 제스처는 '대기 영상 루프 상태'일 때만 체크합니다.
         if (!isWaitingForSwipe) return;
 
-        // PC 마우스 입력 감지
+        // --- 마우스 입력 처리 (에디터 테스트용) ---
         if (Input.GetMouseButtonDown(0))
         {
             touchStartPos = Input.mousePosition;
+            
+            // [핵심 변경] 클릭하는 '그 순간' 0.001초의 지연도 없이 즉시 소리를 재생합니다!
+            if (audioSource != null && sound_BoxOpen != null && !isSoundPlayed)
+            {
+                isSoundPlayed = true;
+                audioSource.PlayOneShot(sound_BoxOpen);
+            }
         }
-        if (Input.GetMouseButtonUp(0))
+        if (Input.GetMouseButton(0)) 
         {
             touchEndPos = Input.mousePosition;
-            CheckSwipeGesture(); 
+            CheckSwipeGestureRealtime(); 
         }
 
-        // 모바일 터치 입력 감지
+        // --- 모바일 터치 입력 처리 ---
         if (Input.touchCount > 0)
         {
             Touch touch = Input.GetTouch(0);
@@ -375,11 +375,18 @@ public class GachaManager : MonoBehaviour
             if (touch.phase == TouchPhase.Began)
             {
                 touchStartPos = touch.position;
+                
+                // [핵심 변경] 모바일 화면에 손가락이 닿는 '그 즉시' 소리를 뿜어냅니다!
+                if (audioSource != null && sound_BoxOpen != null && !isSoundPlayed)
+                {
+                    isSoundPlayed = true;
+                    audioSource.PlayOneShot(sound_BoxOpen);
+                }
             }
-            if (touch.phase == TouchPhase.Ended)
+            if (touch.phase == TouchPhase.Moved || touch.phase == TouchPhase.Ended)
             {
                 touchEndPos = touch.position;
-                CheckSwipeGesture();
+                CheckSwipeGestureRealtime();
             }
         }
     }
@@ -410,18 +417,22 @@ public class GachaManager : MonoBehaviour
         }
     }
 
-    void CheckSwipeGesture()
+    // 이제 이 함수는 실제 스와이프가 성공해 다음 연출로 넘어가는 판정만 담당합니다.
+    void CheckSwipeGestureRealtime()
     {
+        if (!isWaitingForSwipe) return;
+
         Vector2 swipeData = touchEndPos - touchStartPos;
 
-        if (swipeData.magnitude < 100f) return;
-
-        if (swipeData.y > 50f || swipeData.x > 50f)
+        // 실제 대기 루프 탈출 판정 (80 픽셀 이상 시원하게 밀었을 때)
+        if (swipeData.magnitude > 80f)
         {
-            isWaitingForSwipe = false; 
+            if (swipeData.y > 40f || swipeData.x > 40f)
+            {
+                isWaitingForSwipe = false; // 대기 루프 탈출
+            }
         }
     }
-
     public void CloseResult() => resultPanel.SetActive(false);
     public void GoToMileageScene() => SceneManager.LoadScene("MileStore");
 

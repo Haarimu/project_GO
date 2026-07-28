@@ -7,6 +7,11 @@ public class CharacterSlot : MonoBehaviour
     public GameObject selectedImage;
     public SlotManager slotManager;
 
+    void Start()
+    {
+        Animator anim = GetComponentInChildren<Animator>();
+        if (anim != null) anim.enabled = false;
+    }
     public void OnClick()
     {
         slotManager.OnCharacterClick(this);
