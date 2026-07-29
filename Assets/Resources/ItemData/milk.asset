@@ -15,5 +15,5 @@ MonoBehaviour:
   itemName: "\uC6B0\uC720"
   description: "\uACE0\uC18C\uD55C \uC6B0\uC720\uB2E4.\n\uC18C\uC5D0\uAC8C\uC11C
     \uAC13 \uC9DC\uB0B8 \uC2E0\uC120\uD568\uC774 \uB290\uAEF4\uC9C4\uB2E4. "
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 23bdc6b4ab6005a4480fdf8fde2e24ce, type: 3}
   count: 0

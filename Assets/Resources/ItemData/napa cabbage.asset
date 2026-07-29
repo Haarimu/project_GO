@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: napa cabbage
   m_EditorClassIdentifier: 
   itemName: "\uBC30\uCD94"
-  description: "\uC740\uC740\uD55C \uB2E8\uB9DB\uC774 \uB290\uAEF4\uC9C0\uB294 \uBC30\uCD94\uC774\uB2E4.\n\uACA8\uC6B8\uC5D0
-    \uB09C \uBC30\uCD94\uAC00 \uC815\uB9D0 \uB9DB\uC788\uB2E4."
-  icon: {fileID: 21300000, guid: 7f104afd171c0b848bb30c47f6bc8fb1, type: 3}
+  description: 
+  icon: {fileID: 21300000, guid: 14d5ebb39a5894044991b5de3618e310, type: 3}
   count: 0

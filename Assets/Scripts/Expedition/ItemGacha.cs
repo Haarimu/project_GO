@@ -1,49 +1,63 @@
 using UnityEngine;
+using UnityEngine.UI; // UI Image 컴포넌트 제어용
 using System.Collections.Generic;
-using System.Text;
-using TMPro;
 
-public class ItemGacha: MonoBehaviour
+public class ItemGacha : MonoBehaviour
 {
     [System.Serializable]
-    public struct Item
+    public struct ItemChance
     {
-        public string itemName;
-        public int itemID;
+        public ItemData itemData;
         [Range(0f, 100f)] public float chance;
     }
 
-    public List<Item> itemList = new List<Item>();
-    public TextMeshProUGUI resultText;
+    public List<ItemChance> itemList = new List<ItemChance>();
+
+    [Header("UI References")]
+ 
+    public List<Image> itemImageSlots = new List<Image>();
 
     public void PickItem(int count)
     {
-        StringBuilder sb = new StringBuilder();
+        itemImageSlots[0].transform.parent.gameObject.SetActive(true);
+
+        if (count > itemImageSlots.Count)
+        {
+            count = itemImageSlots.Count;
+        }
+
+        foreach (var slot in itemImageSlots)
+        {
+            if (slot != null) slot.gameObject.SetActive(false);
+        }
 
         for (int i = 0; i < count; i++)
         {
-            string pickedName = GetRandomItemName();
-            sb.AppendLine($"{i + 1}. {pickedName}");
+            ItemData pickedItem = GetRandomItem();
+
+            if (pickedItem != null && itemImageSlots[i] != null)
+            {
+                // i번째 이미지 슬롯을 활성화하고, 뽑힌 아이템의 아이콘을 매핑합니다.
+                Debug.Log("Icon: " + pickedItem.icon);
+                itemImageSlots[i].gameObject.SetActive(true);
+                itemImageSlots[i].sprite = pickedItem.icon;
+                itemImageSlots[i].color = Color.white; // 투명도 복구
+
+                Debug.Log("Picked Item: " + pickedItem.itemName);
+            }
         }
-
-        if (resultText != null)
-            resultText.text = sb.ToString();
-
-        Debug.Log($"{count}개 아이템 뽑기 완료");
-        Debug.Log(sb.ToString());
     }
 
-    // 확률 로직 (내부 사용)
-    private string GetRandomItemName()
+    private ItemData GetRandomItem()
     {
         float randomValue = Random.Range(0f, 100f);
         float cumulative = 0f;
 
-        foreach (Item item in itemList)
+        foreach (ItemChance item in itemList)
         {
             cumulative += item.chance;
-            if (randomValue <= cumulative) return item.itemName;
+            if (randomValue <= cumulative) return item.itemData;
         }
-        return "평범한 돌멩이"; // 확률 합이 100이 안 될 경우 대비
+        return null;
     }
 }
