@@ -18,6 +18,9 @@ public class IngredientGenerator : MonoBehaviour
     static readonly int[] maxAccountByLevel = { 5, 6, 7, 8, 9, 10, 11, 12, 13, 15 };
     public int currentLevel = 1; // 현재 캐릭터 레벨(1~10)
 
+    // 이 캐릭터가 생성하는 재료의 한글 이름(외부 표시용). characterData가 private이라 프로퍼티로 노출한다.
+    public string IngredientName => characterData != null ? characterData.ingredientName : "";
+
     void Start()
     {
         lastTimeData = "lastTimeData" + characterData.ID;
