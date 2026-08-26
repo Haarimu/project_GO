@@ -10,6 +10,11 @@ public class CountdownDisplay : MonoBehaviour
     void Start()
     {
         text = GetComponent<TextMeshPro>();
+
+        // 캐릭터 스프라이트에 텍스트가 가려지지 않도록 설정
+        MeshRenderer mr = GetComponent<MeshRenderer>();
+        mr.sortingLayerName = "Default";  
+        mr.sortingOrder = 2;             // 캐릭터 레이어 값과 같거나 높은 값으로 지정
     }
 
     void Update()
