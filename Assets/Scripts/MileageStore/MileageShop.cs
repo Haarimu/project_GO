@@ -60,6 +60,6 @@ public class MileageShop : MonoBehaviour
     public void GoToGachaScene()
     {
         // 가챠 씬 이름이 다른 경우 ("GachaScene" 등) 해당 이름으로 변경하세요.
-        SceneManager.LoadScene("GachaScene"); 
+        SceneManager.LoadScene("Gacha"); 
     }
 }
