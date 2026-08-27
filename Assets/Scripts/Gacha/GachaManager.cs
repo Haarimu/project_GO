@@ -226,9 +226,22 @@ public class GachaManager : MonoBehaviour
 
     void CreateCard(CharacterData data)
     {
-        GameObject card = Instantiate(cardPrefab, gridParent);
-        TMP_Text text = card.GetComponentInChildren<TMP_Text>();
-        text.text = $"{data.characterName}\n{data.rarity}★";
+        if (data == null || cardPrefab == null) return;
+
+        GameObject cardObj = Instantiate(cardPrefab, gridParent);
+        
+        // 카드에 붙은 GachaCard 스크립트를 찾아서 데이터 전달
+        GachaCard cardScript = cardObj.GetComponent<GachaCard>();
+        if (cardScript != null)
+        {
+            cardScript.SetupCard(data);
+        }
+        else
+        {
+            // 혹시 몰라 남겨두는 기존 방식 호환용
+            TMP_Text text = cardObj.GetComponentInChildren<TMP_Text>();
+            if (text != null) text.text = $"{data.characterName}\n{data.rarity}★";
+        }
     }
 
     void ClearCards()

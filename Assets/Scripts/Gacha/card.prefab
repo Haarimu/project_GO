@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2137436654333851016}
   - component: {fileID: 3684581759329960166}
   - component: {fileID: 5682675994843389011}
+  - component: {fileID: 8663132387465805775}
   m_Layer: 5
   m_Name: card
   m_TagString: Untagged
@@ -76,6 +77,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8663132387465805775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1268801512564289009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea168d87d48ee974781a3bb3f017865a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nameText: {fileID: 5769775302040233671}
+  glowImage: {fileID: 0}
+  color3Star: {r: 0.3, g: 0.7, b: 1, a: 0.8}
+  color4Star: {r: 0.7, g: 0.3, b: 1, a: 0.9}
+  color5Star: {r: 1, g: 0.8, b: 0.2, a: 1}
 --- !u!1 &3447576975643168211
 GameObject:
   m_ObjectHideFlags: 0
