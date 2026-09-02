@@ -14,6 +14,12 @@ public class GachaManager : MonoBehaviour
     public GameObject cardPrefab;
     public List<CharacterData> characters;
 
+    [Header("결과 화면 배경 영상")]
+    public VideoClip clip_ResultBackground;
+
+    [Header("더미/기본 이미지")]
+    public Sprite defaultIcon;
+
     [Header("컷신 및 마일리지")]
     public GameObject fiveStarCutscene;
     public TMP_Text mileageText;
@@ -171,6 +177,15 @@ public class GachaManager : MonoBehaviour
             mileageText.text = "Mileage : " + mileage;
     }
 
+    void PlayResultBackgroundVideo()
+        {
+            if (clip_ResultBackground == null || gachaVideoPlayer == null) return;
+
+            videoDisplay.gameObject.SetActive(true);
+            gachaVideoPlayer.clip = clip_ResultBackground;
+            gachaVideoPlayer.isLooping = true; // 무한 반복
+            gachaVideoPlayer.Play();
+        }
     void CheckDuplicate(CharacterData character)
     {
         if (character == null) return;
@@ -203,7 +218,8 @@ public class GachaManager : MonoBehaviour
         ticket = PlayerPrefs.GetInt("Ticket", 100); 
         UpdateTicketUI();
     }
-
+    // 마일리지 UI 텍스트 갱신 함수
+    
     void UpdateTicketUI()
     {
         if (ticketText != null)
@@ -226,9 +242,72 @@ public class GachaManager : MonoBehaviour
 
     void CreateCard(CharacterData data)
     {
-        GameObject card = Instantiate(cardPrefab, gridParent);
-        TMP_Text text = card.GetComponentInChildren<TMP_Text>();
-        text.text = $"{data.characterName}\n{data.rarity}★";
+        if (data == null || cardPrefab == null || gridParent == null) return;
+
+        // 카드 생성
+        GameObject newCard = Instantiate(cardPrefab, gridParent);
+
+        // ----------------------------------------------------
+        // [방식 A] GachaCard 스크립트가 프리팹에 붙어있는 경우 (추천)
+        // ----------------------------------------------------
+        GachaCard cardScript = newCard.GetComponent<GachaCard>();
+        if (cardScript != null)
+        {
+            // GachaCard 내부에서 텍스트, 캐릭터 이미지, 임시 이미지(defaultIcon), 성급 색상을 전부 세팅합니다.
+            cardScript.SetupCard(data, defaultIcon);
+            return;
+        }
+
+        // ----------------------------------------------------
+        // [방식 B] GachaCard 스크립트가 없을 때 실행되는 예비(Fallback) 로직
+        // ----------------------------------------------------
+        // 1. 텍스트 설정
+        TMP_Text cardText = newCard.GetComponentInChildren<TMP_Text>();
+        if (cardText != null)
+        {
+            cardText.text = $"{data.characterName}\n{data.rarity}★";
+        }
+
+        // 2. 캐릭터 아이콘 이미지 설정 (진짜 이미지 없으면 임시 더미 이미지 사용)
+        // 자식 오브젝트 중 "IconImage"라는 이름을 가진 Image를 먼저 찾거나, 없으면 첫 번째 Image를 사용
+        Image cardImage = null;
+        Image[] images = newCard.GetComponentsInChildren<Image>();
+
+        foreach (Image img in images)
+        {
+            // 배경(card 본체)이 아닌 아이콘용 자식 Image를 지정
+            if (img.gameObject != newCard)
+            {
+                cardImage = img;
+                break;
+            }
+        }
+
+        if (cardImage != null)
+        {
+            if (data.characterIcon != null)
+            {
+                cardImage.sprite = data.characterIcon; // 1순위: 진짜 이미지
+            }
+            else if (defaultIcon != null)
+            {
+                cardImage.sprite = defaultIcon; // 2순위: 임시 더미 이미지
+            }
+
+            cardImage.gameObject.SetActive(true);
+        }
+
+        // 3. 성급별 카드 테두리/배경 색상 처리
+        Image bgImage = newCard.GetComponent<Image>();
+        if (bgImage != null)
+        {
+            switch (data.rarity)
+            {
+                case 3: bgImage.color = new Color32(75, 140, 255, 255); break;  // 3성: 파랑
+                case 4: bgImage.color = new Color32(180, 70, 255, 255); break;  // 4성: 보라
+                case 5: bgImage.color = new Color32(255, 200, 50, 255); break;  // 5성: 노랑/골드
+            }
+        }
     }
 
     void ClearCards()
@@ -272,6 +351,7 @@ public class GachaManager : MonoBehaviour
                 ClearCards();
                 resultPanel.SetActive(true);
                 CreateCard(singleResult);
+                PlayResultBackgroundVideo();
             }
         }));
     }
@@ -325,6 +405,7 @@ public class GachaManager : MonoBehaviour
             {
                 ClearCards();
                 resultPanel.SetActive(true);
+                PlayResultBackgroundVideo();
                 foreach (var r in tenResults) CreateCard(r);
             }
         }));
@@ -334,13 +415,17 @@ public class GachaManager : MonoBehaviour
     {
         if (!isWaitingForSwipe && !gachaVideoPlayer.isPlaying && (fiveStarCutscene == null || !fiveStarCutscene.activeSelf)) return;
 
-        // 더블 탭 스킵 처리 (기존 유지)
+        // 더블 탭 스킵 처리
         if (Input.GetMouseButtonDown(0))
         {
             float timeSinceLastClick = Time.time - lastClickTime;
             if (timeSinceLastClick <= DOUBLE_CLICK_TIME)
             {
                 isSkipTriggered = true;
+                
+                // [추가] 스킵이 발동하는 두 번째 클릭 순간에는 소리를 내지 않고 정지시킵니다.
+                if (audioSource != null) audioSource.Stop();
+                
                 SkipToFinalResult();
                 return;
             }
@@ -349,12 +434,11 @@ public class GachaManager : MonoBehaviour
         
         if (!isWaitingForSwipe) return;
 
-        // --- 마우스 입력 처리 (에디터 테스트용) ---
+        // --- 마우스 입력 처리 (첫 번째 클릭 시에만 소리 재생) ---
         if (Input.GetMouseButtonDown(0))
         {
             touchStartPos = Input.mousePosition;
             
-            // [핵심 변경] 클릭하는 '그 순간' 0.001초의 지연도 없이 즉시 소리를 재생합니다!
             if (audioSource != null && sound_BoxOpen != null && !isSoundPlayed)
             {
                 isSoundPlayed = true;
@@ -376,7 +460,6 @@ public class GachaManager : MonoBehaviour
             {
                 touchStartPos = touch.position;
                 
-                // [핵심 변경] 모바일 화면에 손가락이 닿는 '그 즉시' 소리를 뿜어냅니다!
                 if (audioSource != null && sound_BoxOpen != null && !isSoundPlayed)
                 {
                     isSoundPlayed = true;
@@ -390,33 +473,29 @@ public class GachaManager : MonoBehaviour
             }
         }
     }
-
     // --- 모든 연출을 완전 생략하고 결과창만 바로 세팅하는 스키퍼 함수 ---
     void SkipToFinalResult()
     {
         isWaitingForSwipe = false;
-        StopAllCoroutines(); // 현재 돌고 있는 모든 연출 코루틴 중지
+        StopAllCoroutines();
         
-        gachaVideoPlayer.Stop();
-        videoDisplay.gameObject.SetActive(false);
-        if (fiveStarCutscene != null) fiveStarCutscene.SetActive(false);
+        if (audioSource != null) audioSource.Stop();
 
         ClearCards();
         resultPanel.SetActive(true);
 
-        // 연차 리스트 데이터가 있으면 10개 빌드, 없으면 단챠 빌드
+        // [추가] 결과창 배경 영상 무한 재생 시작
+        PlayResultBackgroundVideo();
+
         if (tenResults != null && tenResults.Count > 0)
         {
-            Debug.Log(savedResultLog);
             foreach (var r in tenResults) CreateCard(r);
         }
         else if (singleResult != null)
         {
-            Debug.Log($"[{singleResult.rarity}성] {singleResult.characterName}");
             CreateCard(singleResult);
         }
     }
-
     // 이제 이 함수는 실제 스와이프가 성공해 다음 연출로 넘어가는 판정만 담당합니다.
     void CheckSwipeGestureRealtime()
     {
@@ -433,7 +512,12 @@ public class GachaManager : MonoBehaviour
             }
         }
     }
-    public void CloseResult() => resultPanel.SetActive(false);
+    public void CloseResult()
+    {
+        resultPanel.SetActive(false);
+        if (gachaVideoPlayer != null) gachaVideoPlayer.Stop();
+        if (videoDisplay != null) videoDisplay.gameObject.SetActive(false);
+    }
     public void GoToMileageScene() => SceneManager.LoadScene("MileStore");
 
     CharacterData GetRandomCharacter()
@@ -471,6 +555,7 @@ public class GachaManager : MonoBehaviour
         fiveStarCutscene.SetActive(false);
         ClearCards();
         resultPanel.SetActive(true);
+        PlayResultBackgroundVideo();
         CreateCard(result);
     }
 
@@ -480,6 +565,7 @@ public class GachaManager : MonoBehaviour
         fiveStarCutscene.SetActive(false);
         ClearCards();
         resultPanel.SetActive(true);
+        PlayResultBackgroundVideo();
         foreach (var r in results) CreateCard(r);
     }
 

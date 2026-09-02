@@ -156,6 +156,23 @@ public class IngredientGenerator : MonoBehaviour
         SaveCurrentAmount(currentAmount);
     }
 
+    // 다음 아이템 생성까지 남은 시간(초) 반환
+    public double GetRemainingSeconds()
+    {
+        // 이미 최대치면 더 안 생성되므로 카운트다운 없음
+        if (currentAmount >= GetCurrentMaxAccount())
+            return -1;
+
+        // 아이템이 생성된 적이 없으면 쿨타임 반환
+        if (!PlayerPrefs.HasKey(lastTimeData))
+            return effectiveCooltime;
+
+        DateTime lastTime = DateTime.Parse(PlayerPrefs.GetString(lastTimeData));
+        double elapsed = (DateTime.Now - lastTime).TotalSeconds;  // 마지막 아이템 생성 후 경과 시간
+        double remaining = effectiveCooltime - elapsed;  // 다음 아이템 생성까지 남은 시간
+        return remaining < 0 ? 0 : remaining;
+    }
+
 
     void Update()
     {
