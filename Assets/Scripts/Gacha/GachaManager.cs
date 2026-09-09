@@ -207,6 +207,12 @@ public class GachaManager : MonoBehaviour
         else
         {
             ownedCharacters.Add(name);
+
+            //보관함에 추가
+            if (CharacterStorageManager.Instance != null)
+            {
+                CharacterStorageManager.Instance.AddCharacter(character);
+            }
         }
     }
 

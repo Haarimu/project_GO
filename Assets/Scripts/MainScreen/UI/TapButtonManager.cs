@@ -56,6 +56,11 @@ public class TabButtonManager : MonoBehaviour
             SetSprite(tabs[i], isOn);
         }
     }
+    public void ResetTabs()
+    {
+        selectedIndex = -1;
+        RefreshImages();
+    }
 
     void SetSprite(TabButton tab, bool isOn)
     {
@@ -70,5 +75,20 @@ public class TabButtonManager : MonoBehaviour
         RectTransform rt = tab.button.GetComponent<RectTransform>();
         float width = rt.sizeDelta.x;
         rt.sizeDelta = new Vector2(width, sprite.rect.height);
+    }
+
+    private void InitTabButtons()
+    {
+
+        for (int i = 0; i < tabs.Count; i++)
+        {
+            int index = i;
+            if (tabs[i].button != null)
+            {
+                // 기존 인스펙터 OnClick은 그대로 두고, OnTabClicked 클릭 감지만 코드로 추가
+                tabs[i].button.onClick.AddListener(() => OnTabClicked(index));
+            }
+        }
+        RefreshImages();
     }
 }

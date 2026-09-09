@@ -2541,7 +2541,6 @@ MonoBehaviour:
   - {fileID: 1716362004}
   - {fileID: 1556218966}
   sendButton: {fileID: 529082779}
-  itemRewardPanel: {fileID: 0}
   warningText: {fileID: 1030782986}
   autoScreenChanger: {fileID: 1617306768}
 --- !u!4 &100397746
@@ -2876,7 +2875,6 @@ MonoBehaviour:
   - {fileID: 938712259}
   - {fileID: 411970753}
   sendButton: {fileID: 873439431}
-  itemRewardPanel: {fileID: 811918345}
   warningText: {fileID: 1894216822}
   autoScreenChanger: {fileID: 1581481508}
 --- !u!1 &114874454
@@ -8293,7 +8291,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 67736334}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.629968
+  m_Size: 0.6299505
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -11737,7 +11735,6 @@ MonoBehaviour:
   - {fileID: 1819990528}
   - {fileID: 1332943865}
   sendButton: {fileID: 873439431}
-  itemRewardPanel: {fileID: 1774711519}
   warningText: {fileID: 1894216822}
   autoScreenChanger: {fileID: 501772551}
 --- !u!4 &556830604
@@ -22874,7 +22871,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 543.2936}
+  m_AnchoredPosition: {x: 0, y: 543.2935}
   m_SizeDelta: {x: 0, y: 1468.2335}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1147207826
@@ -23405,7 +23402,7 @@ GameObject:
   - component: {fileID: 1194811647}
   - component: {fileID: 1194811646}
   m_Layer: 0
-  m_Name: GameManager
+  m_Name: SceneChangeManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -33006,7 +33003,6 @@ MonoBehaviour:
   - {fileID: 1809244356}
   - {fileID: 1886912109}
   sendButton: {fileID: 1530558581}
-  itemRewardPanel: {fileID: 1417720576}
   warningText: {fileID: 1894216822}
   autoScreenChanger: {fileID: 1825845312}
 --- !u!4 &1651419355
@@ -38177,7 +38173,6 @@ MonoBehaviour:
   - {fileID: 516708280}
   - {fileID: 588205180}
   sendButton: {fileID: 873439431}
-  itemRewardPanel: {fileID: 1909370781}
   warningText: {fileID: 1894216822}
   autoScreenChanger: {fileID: 1202441324}
 --- !u!1 &1881452337
