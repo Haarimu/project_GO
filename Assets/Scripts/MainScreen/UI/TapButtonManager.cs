@@ -45,6 +45,12 @@ public class TabButtonManager : MonoBehaviour
         RefreshImages();
 
         // TODO: 여기서 실제 화면 전환(탭별 패널 열기/닫기)도 함께 처리하면 됨
+        if (index == 4)
+        {
+            if (CharacterStorageManager.Instance != null)
+                CharacterStorageManager.Instance.ToggleStorage();
+        }
+
     }
 
     void RefreshImages()

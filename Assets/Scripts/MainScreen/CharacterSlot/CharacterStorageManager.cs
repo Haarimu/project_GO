@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System.Linq;
 
 public class CharacterStorageManager : MonoBehaviour
 {
@@ -74,8 +75,7 @@ public class CharacterStorageManager : MonoBehaviour
 
     void Start()
     {
-        if (storagePanel != null)
-            storagePanel.SetActive(false);
+        StartCoroutine(FindUIAfterLoad()); ;
     }
 
     public void OpenStorage()
@@ -85,19 +85,26 @@ public class CharacterStorageManager : MonoBehaviour
             storagePanel.SetActive(true);
             UpdateUI();
         }
-        else
-        {
-            Debug.LogWarning("CharacterStorageManager: storagePanel이 null이라 열 수 없습니다.");
-        }
+   
     }
 
     public void ToggleStorage()
     {
+
+        Debug.Log("ToggleStorage 호출됨");
+        Debug.Log("storagePanel: " + storagePanel);
+
         if (storagePanel != null)
         {
             bool isActive = storagePanel.activeSelf;
+            Debug.Log("현재 활성화 상태: " + isActive);
             storagePanel.SetActive(!isActive);
             if (!isActive) UpdateUI(); // 열릴 때 UI 업데이트
+        }
+
+        else
+        {
+            Debug.Log("storagePanel이 null!");
         }
     }
 
@@ -117,13 +124,16 @@ public class CharacterStorageManager : MonoBehaviour
 
     IEnumerator FindUIAfterLoad()
     {
-        
-        yield return new WaitForEndOfFrame();
+
+        yield return new WaitForSeconds(0.1f);
+
+        Debug.Log("현재 씬: " + SceneManager.GetActiveScene().name);
 
         GameObject canvasObj = GameObject.Find("Canvas");
+        Debug.Log("Canvas 찾음: " + canvasObj);
         if (canvasObj != null)
         {
-            // 1. GetComponentsInChildren(true)로 비활성화된 오브젝트까지 모두 탐색
+            //GetComponentsInChildren(true)로 비활성화된 오브젝트까지 모두 탐색
             Transform[] allTransforms = canvasObj.GetComponentsInChildren<Transform>(true);
 
             foreach (Transform t in allTransforms)
@@ -131,12 +141,14 @@ public class CharacterStorageManager : MonoBehaviour
                 if (t.name == "CharacterStorage")
                 {
                     storagePanel = t.gameObject;
+                    Debug.Log("storagePanel 찾음: " + storagePanel.activeSelf);
                 }
                 else if (t.name == "CharacterSlotContent")
                 {
                     content = t;
                 }
             }
+
             if (storagePanel != null)
             {
                 Transform closeBtnTransform = storagePanel.transform.Find("Close");
@@ -151,6 +163,7 @@ public class CharacterStorageManager : MonoBehaviour
                 }
 
                 storagePanel.SetActive(false);
+                Debug.Log("storagePanel 비활성화 완료: " + storagePanel.activeSelf);
             }
 
         }
