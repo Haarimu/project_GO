@@ -4,51 +4,55 @@ using TMPro;
 
 public class GachaCard : MonoBehaviour
 {
-    [Header("UI 연결")]
-    public TMP_Text nameText;
-    public Image glowImage;         // 카드 배경/테두리 (성급 색상용)
-    public Image characterImage;    // [★이 변수가 없어서 에러가 났습니다!] 캐릭터 아이콘 이미지
+    public TextMeshProUGUI nameText;
+    public Image cardBgImage;
+    public Image characterImage;
+    public GameObject newBadgeObject; // ★ NEW 뱃지 오브젝트 연결용
 
-    [Header("성급별 후광 색상")]
-    public Color color3Star = new Color32(75, 140, 255, 255);   // 3성
-    public Color color4Star = new Color32(180, 70, 255, 255);  // 4성
-    public Color color5Star = new Color32(255, 200, 50, 255);   // 5성
+    [Header("성급별 색상")]
+    public Color color3Star = new Color(0.2f, 0.6f, 1.0f);
+    public Color color4Star = new Color(0.7f, 0.3f, 1.0f);
+    public Color color5Star = new Color(1.0f, 0.8f, 0.2f);
 
-    // GachaManager에서 호출하는 카드리셋/세팅 함수
-    public void SetupCard(CharacterData data, Sprite defaultIcon = null)
+    // isNew 매개변수 추가
+    public void SetupCard(CharacterData data, Sprite defaultIcon = null, bool isNew = false)
     {
-        if (data == null) return;
+        // 1. 이름 설정
+        if (nameText != null) nameText.text = data.characterName;
 
-        // 1. 텍스트 설정
-        if (nameText != null)
-        {
-            nameText.text = $"{data.characterName}\n{data.rarity}★";
-        }
-
-        // 2. 캐릭터 이미지 세팅 (진짜 이미지 없으면 더미 이미지 사용)
+        // 2. 캐릭터 이미지 설정
         if (characterImage != null)
         {
             if (data.characterIcon != null)
             {
-                characterImage.sprite = data.characterIcon; // 진짜 완성본 이미지
+                characterImage.sprite = data.characterIcon;
+                characterImage.gameObject.SetActive(true);
             }
             else if (defaultIcon != null)
             {
-                characterImage.sprite = defaultIcon; // 등록 안 되어있으면 임시 더미 이미지
+                characterImage.sprite = defaultIcon;
+                characterImage.gameObject.SetActive(true);
             }
-
-            characterImage.gameObject.SetActive(true);
+            else
+            {
+                characterImage.gameObject.SetActive(false);
+            }
         }
 
-        // 3. 성급별 테두리/후광 색상 설정
-        if (glowImage != null)
+        // 3. 성급별 색상 적용
+        Color targetColor = color3Star;
+        switch (data.rarity)
         {
-            switch (data.rarity)
-            {
-                case 3: glowImage.color = color3Star; break;
-                case 4: glowImage.color = color4Star; break;
-                case 5: glowImage.color = color5Star; break;
-            }
+            case 3: targetColor = color3Star; break;
+            case 4: targetColor = color4Star; break;
+            case 5: targetColor = color5Star; break;
+        }
+        if (cardBgImage != null) cardBgImage.color = targetColor;
+
+        // 4. 최초 획득(isNew) 여부에 따라 뱃지 활성화/비활성화
+        if (newBadgeObject != null)
+        {
+            newBadgeObject.SetActive(isNew);
         }
     }
 }
