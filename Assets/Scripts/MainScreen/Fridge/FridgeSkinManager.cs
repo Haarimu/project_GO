@@ -116,7 +116,7 @@ public class FridgeSkinManager : MonoBehaviour
         currentOverlay.transform.SetParent(fridge.transform, false);
         currentOverlay.transform.localPosition = Vector3.zero;
         currentOverlay.transform.localRotation = Quaternion.identity;
-        currentOverlay.transform.localScale = Vector3.one * 4f;
+        currentOverlay.transform.localScale = Vector3.one * 3f;
 
         SpriteRenderer sr = currentOverlay.AddComponent<SpriteRenderer>();
         sr.sprite = skin.overlaySprite;

@@ -15,5 +15,5 @@ MonoBehaviour:
   ID: 1
   skinName: Spring
   price: 1000
-  overlaySprite: {fileID: 21300000, guid: 4f42edaa2a55c1240a41467ede0bfd67, type: 3}
-  previewIcon: {fileID: 21300000, guid: 4f42edaa2a55c1240a41467ede0bfd67, type: 3}
+  overlaySprite: {fileID: 21300000, guid: dc5fdbd8744acbe47a8e1fbc63f23356, type: 3}
+  previewIcon: {fileID: 21300000, guid: dc5fdbd8744acbe47a8e1fbc63f23356, type: 3}

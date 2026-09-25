@@ -15,5 +15,5 @@ MonoBehaviour:
   ID: 10
   skinName: Ocean
   price: 0
-  overlaySprite: {fileID: 21300000, guid: 696c94d083d18594dbadf434fc5d6406, type: 3}
-  previewIcon: {fileID: 21300000, guid: 696c94d083d18594dbadf434fc5d6406, type: 3}
+  overlaySprite: {fileID: 21300000, guid: 6af10796c617ea84d87e41c3b8897ce8, type: 3}
+  previewIcon: {fileID: 21300000, guid: 6af10796c617ea84d87e41c3b8897ce8, type: 3}
