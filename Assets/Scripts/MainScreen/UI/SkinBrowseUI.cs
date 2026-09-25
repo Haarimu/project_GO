@@ -18,8 +18,12 @@ public class SkinBrowseUI : MonoBehaviour
 
     List<GameObject> spawnedCards = new List<GameObject>();
 
+    CameraController cameraController;
+
     void Start()
     {
+        cameraController = FindObjectOfType<CameraController>();
+
         if (skinManageButton != null) skinManageButton.onClick.AddListener(OpenBrowse);
         if (closeButton != null) closeButton.onClick.AddListener(CloseBrowse);
 
@@ -43,6 +47,7 @@ public class SkinBrowseUI : MonoBehaviour
         if (fridgeTapButton != null) fridgeTapButton.interactable = false;
 
         if (browsePanel != null) browsePanel.SetActive(true);
+        if (cameraController != null) cameraController.EnterSkinBrowseView();
         if (closeButton != null) closeButton.gameObject.SetActive(true);
 
         BuildList();
@@ -51,6 +56,7 @@ public class SkinBrowseUI : MonoBehaviour
     void CloseBrowse()
     {
         if (browsePanel != null) browsePanel.SetActive(false);
+        if (cameraController != null) cameraController.ExitSkinBrowseView();
         if (closeButton != null) closeButton.gameObject.SetActive(false);
 
         if (skinManageButton != null) skinManageButton.gameObject.SetActive(true);

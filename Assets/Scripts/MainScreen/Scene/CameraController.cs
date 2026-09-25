@@ -14,6 +14,15 @@ public class CameraController : MonoBehaviour
     Vector3 _startPosition; // 조작 시작 위치
     Vector3 _directionForce; // 조작을 멈췄을 때 서서히 감속하면서 이동
 
+    [Header("스킨 보기 모드")]
+    [SerializeField] float browsePanelScreenFraction = 0.35f; // BrowsePanel이 화면 아래에서 차지하는 비율(0~1). 실제 패널 크기에 맞게 조절
+    [SerializeField] float browseMargin = 1f;              // 냉장고와 화면 위/영역 경계 사이 여백 비율
+    [SerializeField] float browseMaxZoomOut = 9f;            // 스킨 보기 중 허용할 최대 줌아웃 사이즈
+
+    bool _skinBrowseMode = false;
+    float _savedOrthoSize;
+    Vector3 _savedPosition;
+
     Camera myCamera;
     GameObject fridge;
     SpriteRenderer background;
@@ -24,8 +33,6 @@ public class CameraController : MonoBehaviour
     //줌 속도 변수
     private float perspectiveZoomSpeed = 0.005f;
     private float orthoZoomSpeed = 0.005f;
-
-    
 
     // Start is called before the first frame update
     void Start()
@@ -190,10 +197,10 @@ public class CameraController : MonoBehaviour
         if (GetComponent<Camera>().orthographic)
         {
             GetComponent<Camera>().orthographicSize += deltaMagnitudeDiff * orthoZoomSpeed;
-            
-            // 최소, 최대 범위 제한
-            GetComponent<Camera>().orthographicSize = Mathf.Max(GetComponent<Camera>().orthographicSize, 2f);
-            GetComponent<Camera>().orthographicSize = Mathf.Min(GetComponent<Camera>().orthographicSize, 5f);
+
+            // 최소, 최대 배율 제한 (스킨 보기 중엔 상한을 넓혀서 프레이밍 상태에서도 줌 가능)
+            float maxSize = _skinBrowseMode ? browseMaxZoomOut : 5f;
+            GetComponent<Camera>().orthographicSize = Mathf.Clamp(GetComponent<Camera>().orthographicSize, 2f, maxSize);
         }
         //fieldOfView모드일 때
         else
@@ -201,7 +208,44 @@ public class CameraController : MonoBehaviour
             GetComponent<Camera>().fieldOfView += deltaMagnitudeDiff * perspectiveZoomSpeed;
             GetComponent<Camera>().fieldOfView = Mathf.Clamp(GetComponent<Camera>().fieldOfView, 0.1f, 179.9f);
         }
+    }
 
-        
+    // 스킨 UI 열릴 때 - 냉장고가 스크롤 패널 위쪽에 다 보이도록 프레이밍
+    public void EnterSkinBrowseView()
+    {
+        if (_skinBrowseMode) return;
+
+        if (fridge == null) fridge = GameObject.FindWithTag("fridge");
+        if (fridge == null) return;
+
+        SpriteRenderer fridgeSr = fridge.GetComponent<SpriteRenderer>();
+        if (fridgeSr == null) return;
+
+        _skinBrowseMode = true;              // 줌 상한을 browseMaxZoomOut으로 전환
+        _savedOrthoSize = myCamera.orthographicSize;
+        _savedPosition = transform.position;
+
+        // 냉장고 전체 높이가 스크롤 패널 위 영역에 들어오도록 줌 배율 계산
+        float fridgeHeight = fridgeSr.bounds.size.y;
+        float visibleFraction = 1f - browsePanelScreenFraction;
+        float targetSize = fridgeHeight / (2f * visibleFraction * (1f - browseMargin));
+        targetSize = Mathf.Clamp(targetSize, 2f, browseMaxZoomOut);  // 줌 범위 내로 제한
+        myCamera.orthographicSize = targetSize;
+
+        // 냉장고가 위쪽 영역 중앙에 오도록 카메라 위치 이동
+        float offsetY = browsePanelScreenFraction * targetSize;
+        Vector3 pos = transform.position;
+        pos.x = fridgeSr.bounds.center.x;
+        pos.y = fridgeSr.bounds.center.y - offsetY;
+        transform.position = pos;
+    }
+
+    // 스킨 UI 닫힐 때 - 이전 카메라 상태로 복구
+    public void ExitSkinBrowseView()
+    {
+        if (!_skinBrowseMode) return;
+        _skinBrowseMode = false;
+        myCamera.orthographicSize = _savedOrthoSize;
+        transform.position = _savedPosition;
     }
 }
