@@ -72,6 +72,8 @@ public class TabButtonManager : MonoBehaviour
     {
         if (tab.button == null) return;
 
+        tab.button.interactable = isOn;
+
         Sprite sprite = isOn ? tab.onSprite : tab.offSprite;
         if (sprite == null) return;
 
