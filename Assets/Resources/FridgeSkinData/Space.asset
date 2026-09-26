@@ -16,4 +16,4 @@ MonoBehaviour:
   skinName: Space
   price: 0
   overlaySprite: {fileID: 21300000, guid: 51fa164e3cc5f8e478e75a9a63cf43ef, type: 3}
-  previewIcon: {fileID: 21300000, guid: 51fa164e3cc5f8e478e75a9a63cf43ef, type: 3}
+  previewIcon: {fileID: 21300000, guid: 25296bcf7699e4e49843405da803630c, type: 3}

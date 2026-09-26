@@ -16,4 +16,4 @@ MonoBehaviour:
   skinName: Autumn
   price: 3000
   overlaySprite: {fileID: 21300000, guid: 09c6df216c8d95c4db0d95b2aceaf351, type: 3}
-  previewIcon: {fileID: 21300000, guid: 09c6df216c8d95c4db0d95b2aceaf351, type: 3}
+  previewIcon: {fileID: 21300000, guid: 5b19bd9516de9d64392244cc26a0595d, type: 3}

@@ -16,4 +16,4 @@ MonoBehaviour:
   skinName: Korea
   price: 0
   overlaySprite: {fileID: 21300000, guid: 9eb673ccb4f43f94bb0d106d2cae4948, type: 3}
-  previewIcon: {fileID: 21300000, guid: 9eb673ccb4f43f94bb0d106d2cae4948, type: 3}
+  previewIcon: {fileID: 21300000, guid: 188a4cd1d7c72a14e8287aba35aad293, type: 3}
