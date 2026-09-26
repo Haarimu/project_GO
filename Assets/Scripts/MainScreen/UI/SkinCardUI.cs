@@ -13,6 +13,10 @@ public class SkinCardUI : MonoBehaviour
     [SerializeField] Button priceButton;    // 미보유 시 구매, 보유 시 적용 기능
     [SerializeField] TMP_Text priceText;    // 미보유 시 가격 텍스트, 보유 시 "적용" 텍스트 표시
 
+    [Header("PriceText 가로 위치 (X)")]
+    [SerializeField] float priceTextOffsetX = 11.3f;  // 가격 표시(코인 이미지 있을 때)
+    [SerializeField] float appliedTextOffsetX = 0f;   // "적용" 표시(코인 이미지 없을 때)
+
     FridgeSkinData data;
     SkinBrowseUI owner;
 
@@ -45,6 +49,13 @@ public class SkinCardUI : MonoBehaviour
         if (ownedBadge != null) ownedBadge.SetActive(owned);
         if (lockIcon != null) lockIcon.SetActive(!owned);
         if (coinIcon != null) coinIcon.SetActive(!owned);          // 보유 시 코인 숨김
-        if (priceText != null) priceText.text = owned ? "적용" : data.price.ToString();
+        if (priceText != null)
+        {
+            priceText.text = owned ? "적용" : data.price.ToString();
+            var rt = priceText.rectTransform;
+            var pos = rt.anchoredPosition;
+            pos.x = owned ? appliedTextOffsetX : priceTextOffsetX;
+            rt.anchoredPosition = pos;
+        }
     }
 }
