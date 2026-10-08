@@ -8,13 +8,18 @@ public class BackgroundStyleManager : MonoBehaviour
 {
     public static BackgroundStyleManager instance;
 
-    [SerializeField] int[] bgStyleData; // {¹è°æ»ö»ó, ¹è°æÆĞÅÏ, ³ÃÀå°í½ºÅ²}
+    [SerializeField] int[] bgStyleData; // {ë°°ê²½ìƒ‰ìƒ, ë°°ê²½íŒ¨í„´, ëƒ‰ì¥ê³ ìŠ¤í‚¨}
 
     [SerializeField] SpriteRenderer background;
 
     [SerializeField] int colorIndex;
     Color color;
     string[] colorArray = {"#F5DAD4", "#FCF9D2", "#C6D8CA", "#E6D4ED", "#E8FED2", "#DCDCDC", "#1E1E1E", "#272B43", "#541D17"};
+
+    // ìƒ‰ìƒë³„ ê°€ê²© (0 = ë¬´ë£Œ/ê¸°ë³¸ ë³´ìœ ). colorArrayì™€ ê¸¸ì´/ìˆœì„œ ë™ì¼
+    [SerializeField] int[] prices = { 0, 0, 0, 1000, 1500, 2000, 3000, 4000, 5000 };
+
+    List<int> ownedColorIndices = new List<int>();  // êµ¬ë§¤í•œ ìƒ‰ìƒ ì¸ë±ìŠ¤
 
     [SerializeField] Button colorChangeBtn;
 
@@ -49,7 +54,7 @@ public class BackgroundStyleManager : MonoBehaviour
         {
             background = GameObject.FindWithTag("background").GetComponent<SpriteRenderer>();
 
-            // ¾À ÀÌµ¿ÇÏ¸é ¹öÆ°ÀÌ¶û ½ºÅ©¸³Æ® ¿¬°áÀÌ ²÷°Ü¼­ ÀÛ¼ºÇÑ ÄÚµå
+            // ì”¬ ì´ë™í•˜ë©´ ë²„íŠ¼ì´ë‘ ìŠ¤í¬ë¦½íŠ¸ ì—°ê²°ì´ ëŠê²¨ì„œ ì‘ì„±í•œ ì½”ë“œ
             GameObject canvas = GameObject.Find("Canvas");
 
             colorChangeBtn = canvas.transform.Find("ColorChangeButton").gameObject.GetComponent<Button>();
@@ -76,7 +81,7 @@ public class BackgroundStyleManager : MonoBehaviour
         bgStyleData[0] = colorIndex;
     }
 
-    void ApplyBackground()  // µ¥ÀÌÅÍ ·Îµå ÈÄ¿¡ ¹è°æ Àû¿ë (ÀÌ·¸°Ô ¾ÈÇÏ¸é µ¥ÀÌÅÍ¸¦ ºÒ·¯¿À±â Àü¿¡ ¹è°æÀÌ Àû¿ëµÅ¼­ Á¦´ë·Î ÀÛµ¿X)
+    void ApplyBackground()  // ë°ì´í„° ë¡œë“œ í›„ì— ë°°ê²½ ì ìš© (ì´ë ‡ê²Œ ì•ˆí•˜ë©´ ë°ì´í„°ë¥¼ ë¶ˆëŸ¬ì˜¤ê¸° ì „ì— ë°°ê²½ì´ ì ìš©ë¼ì„œ ì œëŒ€ë¡œ ì‘ë™X)
     {
         if (bgStyleData == null || bgStyleData.Length < 3)
         {
@@ -91,14 +96,103 @@ public class BackgroundStyleManager : MonoBehaviour
         } 
     }
 
+    // ===== ì¡°íšŒ (BackgroundBrowseUI / ColorCardUI ì—ì„œ ì‚¬ìš©) =====
+
+    public int GetColorCount()
+    {
+        return colorArray.Length;
+    }
+
+    public Color GetColor(int index)
+    {
+        if (index < 0 || index >= colorArray.Length) return Color.white;
+        ColorUtility.TryParseHtmlString(colorArray[index], out Color c);
+        return c;
+    }
+
+    public int GetPrice(int index)
+    {
+        if (prices == null || index < 0 || index >= prices.Length) return 0;
+        return prices[index];
+    }
+
+    public bool IsOwned(int index)
+    {
+        if (GetPrice(index) == 0) return true;          // ë¬´ë£Œ ìƒ‰ìƒì€ í•­ìƒ ë³´ìœ 
+        return ownedColorIndices.Contains(index);
+    }
+
+    public int GetAppliedColorIndex()
+    {
+        if (bgStyleData == null || bgStyleData.Length < 1) return -1;
+        return bgStyleData[0];
+    }
+
+    // ===== êµ¬ë§¤ / ì ìš© =====
+
+    public void AddOwnedColor(int index)
+    {
+        if (!ownedColorIndices.Contains(index))
+        {
+            ownedColorIndices.Add(index);
+        }
+    }
+
+    // ìƒ‰ìƒ í™•ì • ì ìš© (í™•ì¸ íŒì—…ì—ì„œ [ì˜ˆ])
+    public void SetAppliedColor(int index)
+    {
+        if (bgStyleData == null || bgStyleData.Length < 3)
+        {
+            bgStyleData = new int[3] { -1, -1, -1 };
+        }
+        bgStyleData[0] = index;
+        ApplyColorIndex(index);
+    }
+
+    // ===== ë¯¸ë¦¬ë³´ê¸° =====
+
+    public void PreviewColor(int index)
+    {
+        ApplyColorIndex(index);
+    }
+
+    // ë¯¸ë¦¬ë³´ê¸° ì·¨ì†Œ â†’ í™•ì •ëœ ìƒ‰ìœ¼ë¡œ ë³µì› (íŒ¨ë„ ë‹«ì„ ë•Œ)
+    public void CancelPreview()
+    {
+        ApplyBackground();
+    }
+
+    // ë‚´ë¶€: ì¸ë±ìŠ¤ ìƒ‰ì„ ì‹¤ì œ ë°°ê²½ì— ë°˜ì˜
+    void ApplyColorIndex(int index)
+    {
+        if (background == null)
+        {
+            GameObject bg = GameObject.FindWithTag("background");
+            if (bg != null) background = bg.GetComponent<SpriteRenderer>();
+        }
+        if (background == null) return;
+        if (index < 0 || index >= colorArray.Length) return;
+
+        ColorUtility.TryParseHtmlString(colorArray[index], out color);
+        background.color = color;
+    }
+
+    // ===== ì €ì¥ / ë¡œë“œ (SaveManagerê°€ í˜¸ì¶œ) =====
+
     public int[] SaveData()
     {
         return bgStyleData;
     }
 
-    public void LoadData(int[] loadData)
+    public List<int> SaveOwnedColorIndices()
+    {
+        return ownedColorIndices;
+    }
+
+    public void LoadData(int[] loadData, List<int> ownedColors)
     {
         bgStyleData = loadData;
+        ownedColorIndices = ownedColors ?? new List<int>();  // êµ¬ë²„ì „ ì„¸ì´ë¸Œì—” ì—†ì„ ìˆ˜ ìˆìŒ
         ApplyBackground();
     }
 

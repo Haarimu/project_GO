@@ -12,4 +12,5 @@ public class GameData
     public PlayerData playerData;     // 플레이어 닉네임, 레벨, 코인
     public List<int> ownedSkinIds;    // 보유한 스킨 ID 목록
     public int appliedSkinId = -1;    // 적용된 스킨 ID (-1 = 미적용/기본)
+    public List<int> ownedBgColorIndices;  // 구매한 배경색 인덱스 목록
 }

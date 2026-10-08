@@ -65,7 +65,8 @@ public class SaveManager : MonoBehaviour
         data.charNameAndPosList = fridgeManager.SaveCharNameAndPosData();
         data.playerData = playerDataManager.SaveData();
         data.ownedSkinIds = fridgeSkinManager.SaveOwnedSkinIds();   
-        data.appliedSkinId = fridgeSkinManager.SaveAppliedSkinId(); 
+        data.appliedSkinId = fridgeSkinManager.SaveAppliedSkinId();
+        data.ownedBgColorIndices = backgroundStyleManager.SaveOwnedColorIndices();
 
         string json = JsonUtility.ToJson(data);
         File.WriteAllText(path, json);
@@ -90,7 +91,7 @@ public class SaveManager : MonoBehaviour
         // ================
 
         ingredientStorage.LoadData(data.IngredientList);
-        backgroundStyleManager.LoadData(data.bgStyleData);
+        backgroundStyleManager.LoadData(data.bgStyleData, data.ownedBgColorIndices);
         fridgeSkinManager.LoadData(data.ownedSkinIds, data.appliedSkinId);  // 냉장고 로드보다 먼저해야함
         fridgeManager.LoadFridgeData(data.fridgeData);
         fridgeManager.LoadCharNameAndPosData(data.charNameAndPosList);
