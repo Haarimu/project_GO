@@ -2565,6 +2565,7 @@ MonoBehaviour:
   slotPrefab: {fileID: 1199004807618851379, guid: 5a90b2189dce9dd42a7307b5368bc561, type: 3}
   content: {fileID: 0}
   storagePanel: {fileID: 0}
+  reset: "\uC6B0\uD074\uB9AD\uD558\uC5EC \uB9AC\uC14B"
 --- !u!4 &1333598403
 Transform:
   m_ObjectHideFlags: 0

@@ -62,6 +62,8 @@ public class GachaManager : MonoBehaviour
     private const float DOUBLE_CLICK_TIME = 0.3f; 
     private bool isSkipTriggered = false;
 
+    
+
 // --- 1단계: 대기 영상 무한 루프 재생 코루틴 (오픈 타이밍 단축 버전) ---
     IEnumerator PlayGachaWaitVideo(VideoClip clip, int rarity, System.Action onSwipeSuccess)
     {

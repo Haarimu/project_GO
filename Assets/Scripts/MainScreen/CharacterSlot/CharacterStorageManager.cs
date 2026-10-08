@@ -51,7 +51,7 @@ public class CharacterStorageManager : MonoBehaviour
     {
         if (content == null)
         {
-            Debug.LogWarning("CharacterStorageManager: Content TransformÀÌ ¿¬°áµÇÁö ¾Ê¾Ò½À´Ï´Ù.");
+            Debug.LogWarning("CharacterStorageManager: Content Transformï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¾Ò½ï¿½ï¿½Ï´ï¿½.");
             return;
         }
 
@@ -91,20 +91,20 @@ public class CharacterStorageManager : MonoBehaviour
     public void ToggleStorage()
     {
 
-        Debug.Log("ToggleStorage È£ÃâµÊ");
+        Debug.Log("ToggleStorage È£ï¿½ï¿½ï¿½");
         Debug.Log("storagePanel: " + storagePanel);
 
         if (storagePanel != null)
         {
             bool isActive = storagePanel.activeSelf;
-            Debug.Log("ÇöÀç È°¼ºÈ­ »óÅÂ: " + isActive);
+            Debug.Log("ï¿½ï¿½ï¿½ï¿½ È°ï¿½ï¿½È­ ï¿½ï¿½ï¿½ï¿½: " + isActive);
             storagePanel.SetActive(!isActive);
-            if (!isActive) UpdateUI(); // ¿­¸± ¶§ UI ¾÷µ¥ÀÌÆ®
+            if (!isActive) UpdateUI(); // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ UI ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®
         }
 
         else
         {
-            Debug.Log("storagePanelÀÌ null!");
+            Debug.Log("storagePanelï¿½ï¿½ null!");
         }
     }
 
@@ -127,13 +127,13 @@ public class CharacterStorageManager : MonoBehaviour
 
         yield return new WaitForSeconds(0.1f);
 
-        Debug.Log("ÇöÀç ¾À: " + SceneManager.GetActiveScene().name);
+        Debug.Log("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½: " + SceneManager.GetActiveScene().name);
 
         GameObject canvasObj = GameObject.Find("Canvas");
-        Debug.Log("Canvas Ã£À½: " + canvasObj);
+        Debug.Log("Canvas Ã£ï¿½ï¿½: " + canvasObj);
         if (canvasObj != null)
         {
-            //GetComponentsInChildren(true)·Î ºñÈ°¼ºÈ­µÈ ¿ÀºêÁ§Æ®±îÁö ¸ğµÎ Å½»ö
+            //GetComponentsInChildren(true)ï¿½ï¿½ ï¿½ï¿½È°ï¿½ï¿½È­ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ Å½ï¿½ï¿½
             Transform[] allTransforms = canvasObj.GetComponentsInChildren<Transform>(true);
 
             foreach (Transform t in allTransforms)
@@ -141,7 +141,7 @@ public class CharacterStorageManager : MonoBehaviour
                 if (t.name == "CharacterStorage")
                 {
                     storagePanel = t.gameObject;
-                    Debug.Log("storagePanel Ã£À½: " + storagePanel.activeSelf);
+                    Debug.Log("storagePanel Ã£ï¿½ï¿½: " + storagePanel.activeSelf);
                 }
                 else if (t.name == "CharacterSlotContent")
                 {
@@ -163,9 +163,20 @@ public class CharacterStorageManager : MonoBehaviour
                 }
 
                 storagePanel.SetActive(false);
-                Debug.Log("storagePanel ºñÈ°¼ºÈ­ ¿Ï·á: " + storagePanel.activeSelf);
+                Debug.Log("storagePanel ï¿½ï¿½È°ï¿½ï¿½È­ ï¿½Ï·ï¿½: " + storagePanel.activeSelf);
             }
 
         }
     }
+    
+    //ë½‘ê¸° ì‹œìŠ¤í…œ í™•ì¸ìš©ì…ë‹ˆë‹¤!
+    [ContextMenuItem("ë¦¬ì…‹í•˜ê¸°", "ResetStorage")]
+    [SerializeField] private string reset = "ìš°í´ë¦­í•˜ì—¬ ë¦¬ì…‹";
+
+    void ResetStorage()
+    {
+        ownedCharacters.Clear();
+        Debug.Log("ë³´ìœ  ìºë¦­í„° ì´ˆê¸°í™” ì™„ë£Œ!");
+    }
+        
 }

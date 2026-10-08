@@ -7,20 +7,28 @@ public class GachaCard : MonoBehaviour
     public TextMeshProUGUI nameText;
     public Image cardBgImage;
     public Image characterImage;
-    public GameObject newBadgeObject; // ★ NEW 뱃지 오브젝트 연결용
+    public Image glowImage;             // 카드 뒤 글로우 Image
+    public GameObject newBadgeObject;   // New 뱃지
 
-    [Header("성급별 색상")]
-    public Color color3Star = new Color(0.2f, 0.6f, 1.0f);
-    public Color color4Star = new Color(0.7f, 0.3f, 1.0f);
-    public Color color5Star = new Color(1.0f, 0.8f, 0.2f);
+    [Header("성급별 스프라이트 (5성 그라데이션용)")]
+    public Sprite defaultGlowSprite;    // 3성, 4성용 단색 흰색 블러 스프라이트
+    public Sprite gradientGlowSprite5Star; // 5성 전용 그라데이션 블러 스프라이트
 
-    // isNew 매개변수 추가
-    public void SetupCard(CharacterData data, Sprite defaultIcon = null, bool isNew = false)
+    // HEX 컬러 변환 유틸리티
+    private Color ColorFromHex(string hex)
     {
-        // 1. 이름 설정
+        if (ColorUtility.TryParseHtmlString(hex, out Color color))
+            return color;
+        return Color.white;
+    }
+
+    public void SetupCard(CharacterData data, Sprite defaultIcon = null)
+    {
+        if (data == null) return;
+
+        // 1. 이름 및 아이콘 설정
         if (nameText != null) nameText.text = data.characterName;
 
-        // 2. 캐릭터 이미지 설정
         if (characterImage != null)
         {
             if (data.characterIcon != null)
@@ -39,17 +47,53 @@ public class GachaCard : MonoBehaviour
             }
         }
 
-        // 3. 성급별 색상 적용
-        Color targetColor = color3Star;
-        switch (data.rarity)
+        // 2. 정확한 HEX 색상 정의
+        Color color3Star = ColorFromHex("#177FD4");
+        Color color4Star = ColorFromHex("#EB50EE");
+
+        // 3. 신규 여부 체크 (보관함 카운트 방식)
+        bool isNew = false;
+        if (CharacterStorageManager.Instance != null)
         {
-            case 3: targetColor = color3Star; break;
-            case 4: targetColor = color4Star; break;
-            case 5: targetColor = color5Star; break;
+            int count = 0;
+            foreach (var charData in CharacterStorageManager.Instance.ownedCharacters)
+            {
+                if (charData == data) count++;
+            }
+            isNew = (count <= 1);
         }
+
+        // 4. 성급별 테두리 및 글로우 적용
+        Color targetColor = color3Star;
+        if (data.rarity == 4) targetColor = color4Star;
+
         if (cardBgImage != null) cardBgImage.color = targetColor;
 
-        // 4. 최초 획득(isNew) 여부에 따라 뱃지 활성화/비활성화
+        // 5. 글로우 연출 처리
+        if (glowImage != null)
+        {
+            glowImage.gameObject.SetActive(isNew);
+
+            if (isNew)
+            {
+                if (data.rarity == 5)
+                {
+                    // 5성: 미리 만들어둔 그라데이션 글로우 스프라이트 적용
+                    if (gradientGlowSprite5Star != null)
+                    {
+                        glowImage.sprite = gradientGlowSprite5Star;
+                        glowImage.color = Color.white; // 원본 색상 유지
+                    }
+                }
+                else
+                {
+                    // 3성, 4성: 단색 블러 스프라이트에 색상 입히기
+                    if (defaultGlowSprite != null) glowImage.sprite = defaultGlowSprite;
+                    glowImage.color = targetColor;
+                }
+            }
+        }
+
         if (newBadgeObject != null)
         {
             newBadgeObject.SetActive(isNew);
