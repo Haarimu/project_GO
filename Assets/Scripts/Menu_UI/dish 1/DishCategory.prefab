@@ -770,8 +770,12 @@ MonoBehaviour:
   - {fileID: 8374170121151620604}
   - {fileID: 5241659385742721686}
   - {fileID: 7926012655978832340}
+  panel: {fileID: 0}
+  complete: {fileID: 0}
   move: {fileID: 179191242672700786}
   reward: {fileID: 5862408861655568710}
+  moveUI: {fileID: 0}
+  dummy: {fileID: 0}
 --- !u!1 &4972431055712854099
 GameObject:
   m_ObjectHideFlags: 0

@@ -16,6 +16,7 @@ public class DishCategoryOne : MonoBehaviour
     [SerializeField] TextMeshProUGUI barText;
 
     [SerializeField] List<Image> rewardIcons = new List<Image>();
+    [SerializeField] List<GameObject> rewardBackground = new List<GameObject>();
 
     [SerializeField] GameObject panel;
     [SerializeField] GameObject complete;
@@ -65,12 +66,13 @@ public class DishCategoryOne : MonoBehaviour
             {
                 if (dishCategoryData.reward.Count > i)
                 {
+                    rewardBackground[i].SetActive(true);
                     rewardIcons[i].color = Color.white;
                     rewardIcons[i].sprite = dishCategoryData.reward[i].icon;
                 }
                 else
                 {
-                    rewardIcons[i].color = Color.clear;
+                    rewardBackground[i].SetActive(false);
                 }
             }
         }
