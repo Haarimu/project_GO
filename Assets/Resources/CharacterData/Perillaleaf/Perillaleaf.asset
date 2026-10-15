@@ -16,6 +16,9 @@ MonoBehaviour:
   characterName: "\uAE7B\uC78E"
   ingredientName: "\uAE7B\uC78E"
   rarity: 4
+  characterIcon: {fileID: 21300000, guid: 323a1c4a3c5186c438b2e08dd1476a76, type: 3}
   defaultCooltime: 10
   defaultMaxAccount: 5
   characterTag: 2
+  characterPrefab: {fileID: 0}
+  iconPrefab: {fileID: 0}

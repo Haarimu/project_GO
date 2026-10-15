@@ -1,11 +1,14 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
 
 public class SlotManager : MonoBehaviour
 {
     [Header("설정")]
     public int maxSelection = 3;
+    public int baseCount = 7;
 
     [Header("UI")]
     public List<CharacterSlot> allCharacters;
@@ -14,6 +17,7 @@ public class SlotManager : MonoBehaviour
 
     private List<CharacterSlot> selectedCharacters = new List<CharacterSlot>();
     private List<GameObject> queueInstances = new List<GameObject>(); // 복사본 저장
+    public GameObject warningText;
 
     void Start()
     {
@@ -43,6 +47,8 @@ public class SlotManager : MonoBehaviour
         {
             if (selectedCharacters.Count >= maxSelection)
             {
+                warningText.gameObject.SetActive(true);
+
                 Debug.Log("최대 선택 인원 초과!");
                 return;
             }
@@ -71,5 +77,31 @@ public class SlotManager : MonoBehaviour
         }
 
         sendButton.interactable = selectedCharacters.Count > 0;
+    }
+
+    public AutoScreenChanger autoScreenChanger;//캐릭터 수에 따라 아이템 개수 달라짐
+
+    public void OnSendClick()
+    {
+        autoScreenChanger.itemCount = baseCount + (selectedCharacters.Count - 1);
+        Debug.Log("itemCount: " + autoScreenChanger.itemCount);
+        autoScreenChanger.StartScreenSequence();
+    }
+
+    public void ResetSelection()
+    {
+        foreach (var character in selectedCharacters)
+        {
+            character.SetSelected(false);
+        }
+        selectedCharacters.Clear();
+
+        foreach (var instance in queueInstances)
+        {
+            Destroy(instance);
+        }
+        queueInstances.Clear();
+
+        sendButton.interactable = false;
     }
 }

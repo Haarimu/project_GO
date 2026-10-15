@@ -15,5 +15,5 @@ MonoBehaviour:
   ID: 4
   skinName: Winter
   price: 4000
-  overlaySprite: {fileID: 21300000, guid: 8a1997267cafeea459a9feed2b693af6, type: 3}
-  previewIcon: {fileID: 21300000, guid: 8a1997267cafeea459a9feed2b693af6, type: 3}
+  overlaySprite: {fileID: 21300000, guid: cd548b957f88f08499ace86ea97e7c57, type: 3}
+  previewIcon: {fileID: 21300000, guid: 573028e0faef5774fb56b5978907ae3c, type: 3}

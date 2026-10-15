@@ -15,5 +15,5 @@ MonoBehaviour:
   ID: 9
   skinName: Fruit
   price: 0
-  overlaySprite: {fileID: 21300000, guid: 97b55a7d262720f41a3f27cf6e0cc36f, type: 3}
-  previewIcon: {fileID: 21300000, guid: 97b55a7d262720f41a3f27cf6e0cc36f, type: 3}
+  overlaySprite: {fileID: 21300000, guid: c5d244273502a104fa78656f391624af, type: 3}
+  previewIcon: {fileID: 21300000, guid: b694f2eab1b3eb64fa7c9158e27a5426, type: 3}

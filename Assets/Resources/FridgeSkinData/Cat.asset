@@ -15,5 +15,5 @@ MonoBehaviour:
   ID: 8
   skinName: Cat
   price: 0
-  overlaySprite: {fileID: 21300000, guid: 02a8e6c4b380ec24186cc371fa1db355, type: 3}
-  previewIcon: {fileID: 21300000, guid: 02a8e6c4b380ec24186cc371fa1db355, type: 3}
+  overlaySprite: {fileID: 21300000, guid: 502f9ec18f0153940be33d6c960defe1, type: 3}
+  previewIcon: {fileID: 21300000, guid: 63a45a65c0c74454984fc2d0d9abff3b, type: 3}

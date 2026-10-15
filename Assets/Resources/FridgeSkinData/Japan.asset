@@ -15,5 +15,5 @@ MonoBehaviour:
   ID: 7
   skinName: Japan
   price: 0
-  overlaySprite: {fileID: 21300000, guid: f899473b1f71fd24eaa18da8c798b975, type: 3}
-  previewIcon: {fileID: 21300000, guid: f899473b1f71fd24eaa18da8c798b975, type: 3}
+  overlaySprite: {fileID: 21300000, guid: bd394506d5520234aa67ba8d15f72a33, type: 3}
+  previewIcon: {fileID: 21300000, guid: 79f393b5f1be2534ca7e1d289f8ae298, type: 3}

@@ -16,6 +16,7 @@ MonoBehaviour:
   characterName: "\uCF5C\uB77C"
   ingredientName: "\uCF5C\uB77C"
   rarity: 0
+  characterIcon: {fileID: 21300000, guid: 2490ed6f396e0e04e9367006fea7bff1, type: 3}
   defaultCooltime: 10
   defaultMaxAccount: 5
   characterTag: 1
