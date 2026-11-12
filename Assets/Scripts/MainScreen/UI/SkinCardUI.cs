@@ -2,25 +2,25 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-// ½ºÅ² ¸ñ·ÏÀÇ Ä«µå ÇÏ³ª. Ä«µå ÇÁ¸®ÆÕ¿¡ ºÎÂø
+// ìŠ¤í‚¨ ì„ íƒìš© ì¹´ë“œ í•˜ë‚˜. ì¹´ë“œ í”„ë¦¬íŒ¹ì— ë¶™ì„
 public class SkinCardUI : MonoBehaviour
 {
-    [SerializeField] Image previewImage;   // ½ºÅ² ¹Ì¸®º¸±â ¾ÆÀÌÄÜ
-    [SerializeField] GameObject ownedBadge; // "º¸À¯Áß" ¹èÁö
-    [SerializeField] GameObject lockIcon;   // ÀÚ¹°¼è (¹Ìº¸À¯ ½Ã Àû¿ë)
-    [SerializeField] GameObject coinIcon;   // °¡°İ ¿· ÄÚÀÎ (º¸À¯ ½Ã¿¡´Â ¼û±è)
-    [SerializeField] Button cardButton;     // Ä«µå Å¬¸¯ ¡æ ¹Ì¸®º¸±â
-    [SerializeField] Button priceButton;    // ¹Ìº¸À¯ ½Ã ±¸¸Å, º¸À¯ ½Ã Àû¿ë ±â´É
-    [SerializeField] TMP_Text priceText;    // ¹Ìº¸À¯ ½Ã °¡°İ ÅØ½ºÆ®, º¸À¯ ½Ã "Àû¿ë" ÅØ½ºÆ® Ç¥½Ã
+    [SerializeField] Image previewImage;   // ìŠ¤í‚¨ ë¯¸ë¦¬ë³´ê¸° ì•„ì´ì½˜
+    [SerializeField] GameObject ownedBadge; // "ë³´ìœ ì¤‘" ë±ƒì§€
+    [SerializeField] GameObject lockIcon;   // ìë¬¼ì‡  (ë¯¸ë³´ìœ  ì‹œ í‘œì‹œ)
+    [SerializeField] GameObject coinIcon;   // ê°€ê²© ì• ì½”ì¸ (êµ¬ë§¤ ì‹œì—ë§Œ í‘œì‹œ)
+    [SerializeField] Button cardButton;     // ì¹´ë“œ í´ë¦­ ì‹œ ë¯¸ë¦¬ë³´ê¸°
+    [SerializeField] Button priceButton;    // ë¯¸ë³´ìœ  â†’ êµ¬ë§¤, ë³´ìœ  â†’ ì ìš©
+    [SerializeField] TMP_Text priceText;    // ë¯¸ë³´ìœ  â†’ ê°€ê²© í…ìŠ¤íŠ¸, ë³´ìœ  â†’ "ì ìš©" í…ìŠ¤íŠ¸ í‘œì‹œ
 
-    [Header("PriceText °¡·Î À§Ä¡ (X)")]
-    [SerializeField] float priceTextOffsetX = 11.3f;  // °¡°İ Ç¥½Ã(ÄÚÀÎ ÀÌ¹ÌÁö ÀÖÀ» ¶§)
-    [SerializeField] float appliedTextOffsetX = 0f;   // "Àû¿ë" Ç¥½Ã(ÄÚÀÎ ÀÌ¹ÌÁö ¾øÀ» ¶§)
+    [Header("PriceText ê°€ë¡œ ìœ„ì¹˜ (X)")]
+    [SerializeField] float priceTextOffsetX = 11.3f;  // ê°€ê²© í‘œì‹œ(ì½”ì¸ ì´ë¯¸ì§€ ìˆì„ ë•Œ)
+    [SerializeField] float appliedTextOffsetX = 0f;   // "ì ìš©" í‘œì‹œ(ì½”ì¸ ì´ë¯¸ì§€ ì—†ì„ ë•Œ)
 
     FridgeSkinData data;
-    SkinBrowseUI owner;
+    BrowsePanelController owner;
 
-    public void Setup(FridgeSkinData data, SkinBrowseUI owner)
+    public void Setup(FridgeSkinData data, BrowsePanelController owner)
     {
         this.data = data;
         this.owner = owner;
@@ -41,17 +41,17 @@ public class SkinCardUI : MonoBehaviour
         Refresh();
     }
 
-    // º¸À¯ ¿©ºÎ¿¡ µû¶ó ¹èÁö/ÀÚ¹°¼è/°¡°İ Ç¥½Ã °»½Å
+    // ë³´ìœ  ì—¬ë¶€ì— ë”°ë¼ ë±ƒì§€/ìë¬¼ì‡ /ê°€ê²© í‘œì‹œ ê°±ì‹ 
     public void Refresh()
     {
         bool owned = FridgeSkinManager.instance.IsOwned(data.ID);
 
         if (ownedBadge != null) ownedBadge.SetActive(owned);
         if (lockIcon != null) lockIcon.SetActive(!owned);
-        if (coinIcon != null) coinIcon.SetActive(!owned);          // º¸À¯ ½Ã ÄÚÀÎ ¼û±è
+        if (coinIcon != null) coinIcon.SetActive(!owned);          // ë³´ìœ  ì‹œ ì½”ì¸ ìˆ¨ê¹€
         if (priceText != null)
         {
-            priceText.text = owned ? "Àû¿ë" : data.price.ToString();
+            priceText.text = owned ? "ì ìš©" : data.price.ToString();
             var rt = priceText.rectTransform;
             var pos = rt.anchoredPosition;
             pos.x = owned ? appliedTextOffsetX : priceTextOffsetX;

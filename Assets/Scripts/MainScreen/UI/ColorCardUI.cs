@@ -14,9 +14,9 @@ public class ColorCardUI : MonoBehaviour
     [SerializeField] TMP_Text priceText;    // 미보유 → 가격, 보유 → "적용"
 
     int index;
-    BackgroundBrowseUI owner;
+    BrowsePanelController owner;
 
-    public void Setup(int index, BackgroundBrowseUI owner)
+    public void Setup(int index, BrowsePanelController owner)
     {
         this.index = index;
         this.owner = owner;
