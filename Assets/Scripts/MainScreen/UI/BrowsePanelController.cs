@@ -23,6 +23,8 @@ public class BrowsePanelController : MonoBehaviour
 
     [Header("공용 스크롤")]
     [SerializeField] GameObject browsePanel;         // 패널 전체 (한 개)
+    [SerializeField] GameObject bluePanel;           // 배경 파란 패널 (browsePanel 과 함께 노출/숨김)
+    [SerializeField] GameObject whitePanel;          // 배경 흰 패널 (browsePanel 과 함께 노출/숨김)
     [SerializeField] ScrollRect scrollRect;          // 공용 Scroll Rect
 
     [Header("스킨 탭")]
@@ -76,6 +78,8 @@ public class BrowsePanelController : MonoBehaviour
 
         // 패널 / 닫기 노출
         if (browsePanel != null) browsePanel.SetActive(true);
+        if (bluePanel != null) bluePanel.SetActive(true);
+        if (whitePanel != null) whitePanel.SetActive(true);
         if (closeButton != null) closeButton.gameObject.SetActive(true);
 
         // 열려있는 동안 냉장고 탭 재진입 잠금
@@ -166,6 +170,8 @@ public class BrowsePanelController : MonoBehaviour
     void HideAll()
     {
         if (browsePanel != null) browsePanel.SetActive(false);
+        if (bluePanel != null) bluePanel.SetActive(false);
+        if (whitePanel != null) whitePanel.SetActive(false);
         if (closeButton != null) closeButton.gameObject.SetActive(false);
 
         if (skinManageButton != null) skinManageButton.gameObject.SetActive(false);
