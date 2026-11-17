@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class ScrollbarMaxHandleSize : MonoBehaviour
 {
     [Range(0.05f, 1f)]
-    [SerializeField] float maxSize = 0.25f;  // 핸들 최대 길이 비율 (0~1). 작을수록 짧음
+    [SerializeField] float maxSize = 0.2f;  // 핸들 최대 길이 비율 (0~1). 작을수록 짧음
 
     Scrollbar scrollbar;
 
