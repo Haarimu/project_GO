@@ -4,25 +4,22 @@ using TMPro;
 
 public class GachaCard : MonoBehaviour
 {
-    public TextMeshProUGUI nameText;
+    [Header("UI 연결")]
+    public TMP_Text nameText;
     public Image cardBgImage;
     public Image characterImage;
-    public Image glowImage;             // 카드 뒤 글로우 Image
-    public GameObject newBadgeObject;   // New 뱃지
+    public Image glowImage;
+    public GameObject newBadgeObject;
 
-    [Header("성급별 스프라이트 (5성 그라데이션용)")]
-    public Sprite defaultGlowSprite;    // 3성, 4성용 단색 흰색 블러 스프라이트
-    public Sprite gradientGlowSprite5Star; // 5성 전용 그라데이션 블러 스프라이트
+    [Header("카드 배경 스프라이트")]
+    public Sprite defaultCardBgSprite;    // 3, 4성용 기본 9-Sliced 스프라이트
+    public Sprite cardBgSprite5Star;      // 5성용 선명한 그라데이션 스프라이트
 
-    // HEX 컬러 변환 유틸리티
-    private Color ColorFromHex(string hex)
-    {
-        if (ColorUtility.TryParseHtmlString(hex, out Color color))
-            return color;
-        return Color.white;
-    }
+    [Header("성급별 글로우 스프라이트")]
+    public Sprite defaultGlowSprite;      // 3, 4성용 단색 블러 스프라이트 (Frame 4)
+    public Sprite gradientGlowSprite5Star; // 5성용 그라데이션 블러 스프라이트 (Frame 1)
 
-    public void SetupCard(CharacterData data, Sprite defaultIcon = null)
+    public void SetupCard(CharacterData data, bool isNew, Sprite defaultIcon = null)
     {
         if (data == null) return;
 
@@ -47,29 +44,31 @@ public class GachaCard : MonoBehaviour
             }
         }
 
-        // 2. 정확한 HEX 색상 정의
+        // 2. 성급별 색상 정의
         Color color3Star = ColorFromHex("#177FD4");
         Color color4Star = ColorFromHex("#EB50EE");
 
-        // 3. 신규 여부 체크 (보관함 카운트 방식)
-        bool isNew = false;
-        if (CharacterStorageManager.Instance != null)
-        {
-            int count = 0;
-            foreach (var charData in CharacterStorageManager.Instance.ownedCharacters)
-            {
-                if (charData == data) count++;
-            }
-            isNew = (count <= 1);
-        }
-
-        // 4. 성급별 테두리 및 글로우 적용
         Color targetColor = color3Star;
         if (data.rarity == 4) targetColor = color4Star;
 
-        if (cardBgImage != null) cardBgImage.color = targetColor;
+        // 3. 카드 본체 배경(테두리) 스프라이트 및 색상 적용
+        if (cardBgImage != null)
+        {
+            if (data.rarity == 5)
+            {
+                // 5성: 준비한 5성 전용 그라데이션 스프라이트로 교체하고 원본 색 유지
+                if (cardBgSprite5Star != null) cardBgImage.sprite = cardBgSprite5Star;
+                cardBgImage.color = Color.white;
+            }
+            else
+            {
+                // 3성, 4성: 기본 9-Sliced 스프라이트로 복구하고 성급별 색상 적용
+                if (defaultCardBgSprite != null) cardBgImage.sprite = defaultCardBgSprite;
+                cardBgImage.color = targetColor;
+            }
+        }
 
-        // 5. 글로우 연출 처리
+        // 4. 글로우 및 NEW 뱃지 연출 처리
         if (glowImage != null)
         {
             glowImage.gameObject.SetActive(isNew);
@@ -78,16 +77,14 @@ public class GachaCard : MonoBehaviour
             {
                 if (data.rarity == 5)
                 {
-                    // 5성: 미리 만들어둔 그라데이션 글로우 스프라이트 적용
                     if (gradientGlowSprite5Star != null)
                     {
                         glowImage.sprite = gradientGlowSprite5Star;
-                        glowImage.color = Color.white; // 원본 색상 유지
+                        glowImage.color = Color.white;
                     }
                 }
                 else
                 {
-                    // 3성, 4성: 단색 블러 스프라이트에 색상 입히기
                     if (defaultGlowSprite != null) glowImage.sprite = defaultGlowSprite;
                     glowImage.color = targetColor;
                 }
@@ -98,5 +95,14 @@ public class GachaCard : MonoBehaviour
         {
             newBadgeObject.SetActive(isNew);
         }
+    }
+
+    private Color ColorFromHex(string hex)
+    {
+        if (ColorUtility.TryParseHtmlString(hex, out Color color))
+        {
+            return color;
+        }
+        return Color.white;
     }
 }
