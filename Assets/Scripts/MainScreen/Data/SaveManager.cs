@@ -77,6 +77,19 @@ public class SaveManager : MonoBehaviour
         if (!File.Exists(path))
         {
             Debug.Log("세이브 파일이 존재하지 않습니다.");
+
+            // 최초 실행 시 StartScene에서 전달한 플레이어 이름 적용
+            if (PlayerPrefs.HasKey("PendingNickname"))
+            {
+                string pendingNickname = PlayerPrefs.GetString("PendingNickname");
+                if (!string.IsNullOrEmpty(pendingNickname) && playerDataManager != null)
+                {
+                    playerDataManager.SetNickname(pendingNickname);
+                }
+                PlayerPrefs.DeleteKey("PendingNickname");
+                PlayerPrefs.Save();
+            }
+
             Save();
             Debug.Log("첫 세이브 파일 생성");
             return;
