@@ -2570,10 +2570,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2060919604}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -50}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &747572860
 MonoBehaviour:
@@ -6189,6 +6189,7 @@ MonoBehaviour:
   slotPrefab: {fileID: 1199004807618851379, guid: 5a90b2189dce9dd42a7307b5368bc561, type: 3}
   content: {fileID: 2060919604}
   storagePanel: {fileID: 1210503901}
+  reset: "\uC6B0\uD074\uB9AD\uD558\uC5EC \uB9AC\uC14B"
 --- !u!4 &1673870250
 Transform:
   m_ObjectHideFlags: 0
@@ -7099,8 +7100,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -204, y: -104}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -160, y: -104}
+  m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2023847853
 MonoBehaviour:
